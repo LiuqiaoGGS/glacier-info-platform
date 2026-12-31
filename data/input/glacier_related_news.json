@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31 22:25:55",
+ "generatedAt": "2027-01-01 06:02:43",
  "scope": "2026 年 glacier hazards 检索中判定为「非灾害事件」的相关资讯：研究论文、政策/工程项目、评估报告、趋势综述与待核实线索。与 data/glacier_hazards_2026.js 的事件条目互斥。研究论文板块自 2026-11-28 起以 Google Scholar 检索最新学术成果（同行评议论文/权威综述），通过 relatedEvent 关联到事件库中的对应事件。",
  "categories": {
   "research": "研究论文",
@@ -1577,6 +1577,57 @@
    "url": "https://www.theaustralian.com.au/world/high-in-the-himalayas-engineers-tackle-a-plumbing-puzzle-to-avert-deadly-floods/news-story/0193be8a6fcf4a89b9d694850f065fa4",
    "note": "Google Alert（as-it-happens）经 Apps Script 桥接自动接入；按现有口径去重。",
    "location": {}
+  },
+  {
+   "id": "RN-HT-WWA-YEARENDER-20261231",
+   "date": "2026-12-31",
+   "title": "Hindustan Times 年度灾害复盘引 WWA 归因：8·26 朗塘里隆峰约 2 km² 岩冰崩，气候变暖为「既有地质脆弱性上的失稳因子」而非可量化主因",
+   "category": "assessment",
+   "source": "Hindustan Times Explainers（2026-12-31 10:48 IST）；引世界天气归因组织（WWA）2026 年度报告及 9 月 17 日发布的 8·26 事件归因研究、IOM 统计",
+   "summary": "年度极端天气与灾害复盘指出，WWA 对 2026 年 24 起重大极端事件的研究中 19 起因气候变暖更严重或更可能，其中含 8 月 26 日尼泊尔拉苏瓦县朗塘里隆峰（Langtang Lirung）岩冰崩触发的致命洪水。约 2 km² 岩壁与冰川冰崩落约 1,400 m 进入 Lhende 河谷，转化为水、冰与碎屑高速洪水，据国际移民组织（IOM）造成数千人死亡、逾 84,000 人受影响。WWA 认为变暖可能通过高海拔多年冻土融化（削弱裂隙岩体胶结）、冰川变薄改变周边岩体应力、以及 0℃ 高度在季风/季后风季每十年上升约 100 m 致更多降水以雨形式渗入裂隙抬升孔隙水压等途径降低坡体稳定性；但坡体本已具备失稳地质条件且 2015 年地震可能削弱岩体，故将气候变化定性为「作用于既有地质 predisposition 的失稳因子，而非崩塌的根本原因」。因驱动因素交互复杂，WWA 未给出气候变化的量化贡献比例，也无法确定若无变暖崩塌是否仍会发生；报告据此指出坡体崩塌类事件的归因难度高于热浪（欧洲夏季 50,391 例热死亡中 32,619 例归因于人为变暖）。",
+   "url": "https://origin-pre-prod.hindustantimes.com/ht-explainers/year-ender-2026-on-disasters-nepal-flash-floods-venezuela-colombia-earthquake-europe-heatwave-impact-humanitarian-crisis-explained-101798623188311.html",
+   "relatedEvent": "NP-RASUWA-20260826",
+   "note": "1b 年度灾害综述定向补检命中（含明确冰川/岩冰崩灾害段落与 WWA 归因结论）；属年度盘点与归因评估，仅入资讯库、不新增事件。",
+   "location": {
+    "lat": 28.3,
+    "lng": 85.62,
+    "zoom": 7,
+    "label": "尼泊尔拉苏瓦县朗塘里隆峰—Lhende 河谷"
+   }
+  },
+  {
+   "id": "RN-HT-KASHMIR-STORM-AVALANCHE-20261231",
+   "date": "2026-12-31",
+   "title": "Hindustan Times 气象复盘：克什米尔 4 天近 10 英尺暴雪与 DGRE 五级预警触发 12·26 以来至少 60 死雪崩群",
+   "category": "assessment",
+   "source": "Hindustan Times（2026-12-31 20:32 IST，记者 Ashiq Hussain、Jasjeev Gandhiok）；引印度气象局（IMD）总干事 M Mohapatra、斯利那加气象中心主任 Mukhtar Ahmad、Skymet 的 Mahesh Palawat 与 DGRE 预警公报",
+   "summary": "对 12 月 25—28 日引发印控克什米尔与拉达克雪崩群的极端天气过程作权威气象复盘：Gurez 4 天降雪 302 cm（3 天 306 cm，近 10 英尺）、Sonamarg 274 cm、Gulmarg 137 cm，为 50 年资料中仅次于 1990 与 1986 年的 12 月强过程；新雪叠在前期积雪上使 Bandipora 与 Sonamarg 积雪达 12—13 英尺，远超文献中「3 天 100 cm」的最高雪崩风险阈值，且缺乏逐层固结时间。同期低海拔降雨异常：Srinagar 3 天 204 mm、Qazigund 330 mm，两站 24 小时雨量均破 12 月纪录（111 mm / 126.6 mm），接近 2014 年洪水量级。过程由连续西风扰动持续 72—96 小时并自阿拉伯海与孟加拉湾输送水汽造成，为 12 月 8 次西风扰动之一（常年 5—7 次，El Niño 年偏多）。斯利那加气象中心 12-23 提前约 48 小时发布橙至红色预警；DGRE 对 12-27 17 时起 24 小时 Bandipora 2,400 m 以上发布最高级 5 级雪崩预警并建议撤离。自 12-26 以来克什米尔与拉达克至少 60 人死亡、多数死于雪崩，其中 Gund Gul Sheikh 村（12-27/28 夜被埋）确认 31 人遇难、25 人仍失踪（与后续 >65 人遇难口径构成演进）。",
+   "url": "https://www.hindustantimes.com/india-news/nearly-10-feet-in-4-days-the-storm-behind-kashmirs-avalanches-101798727224311.html",
+   "relatedEvent": "IN-GUREZ-GGSHEIKH-20261227",
+   "note": "A 区 d2 检索命中；属同轮雪崩群气象成因与预警评估，事件已入库，仅入资讯库。",
+   "location": {
+    "lat": 34.7,
+    "lng": 74.7,
+    "zoom": 8,
+    "label": "印控克什米尔 Bandipora 县 Gurez 谷、Sonamarg、Gulmarg"
+   }
+  },
+  {
+   "id": "RN-THEHINDU-KASHMIR-AVALANCHES-20261231",
+   "date": "2026-12-31",
+   "title": "The Hindu 解析：克什米尔一周逾两打起雪崩与 DGRE 分级预警，GG Sheikh 村 31 具遗体、死亡或达 60—65 人",
+   "category": "assessment",
+   "source": "The Hindu（2026-12-31 22:02 IST，Vasudevan Mukunth）；引 DGRE、斯利那加气象中心与 J&K 首席部长/国务部长通报",
+   "summary": "针对 12 月 31 日 G.G. Sheikh 村雪崩的成因与备灾解析：当日已寻获至少 31 具遗体，首席部长 Omar Abdullah 称死亡或达 60 人、国务部长 Jitendra Singh 称 65 人；该村此前已因强降雪道路中断、通信失联，延误灾情上报。仅过去一周 Sonamarg、Gurez、Machil 已报告逾两打（>24）起雪崩，Pahalgam 与拉达克 Drass 附近亦发生雪崩；DGRE 此前对 Bandipora、Ganderbal 海拔 2.2 km 以上与 Kargil 海拔 2.75 km 以上发布最高级雪崩预警。12 月 25—28 日晨 Sonamarg 降雪近 2.74 m、Gulmarg 1.37 m、Pahalgam 近 1 m，由连续西风扰动触发，文章同时解释雪板雪崩的弱层破裂机制与气候变化/区域备灾问题。",
+   "url": "https://www.thehindu.com/sci-tech/energy-and-environment/why-kashmir-is-reeling-against-a-succession-of-avalanches-explained/article71877583.ece",
+   "relatedEvent": "IN-GUREZ-GGSHEIKH-20261227",
+   "note": "A 区 d2 检索命中；属区域雪崩群的机制与备灾解析，仅入资讯库、不新增点位。",
+   "location": {
+    "lat": 34.7,
+    "lng": 74.7,
+    "zoom": 8,
+    "label": "印控克什米尔 Gurez/Sonamarg/Machil 与拉达克 Drass"
+   }
   }
  ]
 }
