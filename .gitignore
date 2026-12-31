@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 data/platform_data.json
 data/gmail_bridge_samples/
+push_github.ps1
