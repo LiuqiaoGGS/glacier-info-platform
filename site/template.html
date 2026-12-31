@@ -700,7 +700,7 @@ const provName=v=>{if(!v)return '';const i=PROVINCES.indexOf(v);return(LANG==='e
 const origBar=o=>(LANG==='en'&&o&&o.en)?'<div class="orig-bar"><button type="button" id="origToggleBtn">'+(showOriginal?'Show English translation':'Show original (中文)')+'</button></div>':'';
 function bindOrigToggle(o,kind,id){
   const b=$('origToggleBtn');if(!b)return;
-  b.addEventListener('click',()=>{showOriginal=!showOriginal;if(kind==='event')showEvent(id,true);else showNews(id);});
+  b.addEventListener('click',()=>{showOriginal=!showOriginal;if(kind==='event')showEvent(id,true);else if(kind==='paper')showPaper(id);else showNews(id);});
 }
 function applyLang(){
   document.documentElement.lang=LANG==='en'?'en':'zh-CN';
@@ -1143,7 +1143,7 @@ function filteredPapers(){
   const q=$('paperSearch').value.trim().toLowerCase();
   const rf=$('paperReadFilter')?$('paperReadFilter').value:'all';
   return papers().filter(x=>(!t||paperTopic(x)===t)
-    &&(!q||[x.title,x.source,x.authors,x.summary,x.doi,x.id].join(' ').toLowerCase().includes(q))
+    &&(!q||[x.title,x.source,x.authors,x.summary,x.doi,x.id,txt(x,'title'),txt(x,'source'),txt(x,'authors'),txt(x,'summary'),txt(x,'authorsPlain')].join(' ').toLowerCase().includes(q))
     &&(rf==='all'||(rf==='unread'?!isRead(x.id):isRead(x.id))));
 }
 function renderPapers(){
@@ -1156,13 +1156,13 @@ function renderPapers(){
   // 电脑版：与最新资讯一致的行式列表（日期-类别-标题-作者-来源），不分组。
   const row=x=>{
     const tp=TOPICS[paperTopic(x)]||TOPICS.risk;
-    return '<div class="paper-row'+(isRead(x.id)?' is-read':'')+'" data-id="'+esc(x.id)+'"><span class="date">'+esc(x.date||'')+'</span><span class="cat" style="background:'+tp.color+'">'+esc(topicLabel(paperTopic(x)))+'</span><span class="title">'+esc(x.title)+'</span><span class="authors">'+esc(x.authors||'')+'</span><span class="src">'+esc(x.source||'')+'</span></div>';
+    return '<div class="paper-row'+(isRead(x.id)?' is-read':'')+'" data-id="'+esc(x.id)+'"><span class="date">'+esc(x.date||'')+'</span><span class="cat" style="background:'+tp.color+'">'+esc(topicLabel(paperTopic(x)))+'</span><span class="title">'+esc(txt(x,'title'))+'</span><span class="authors">'+esc(txt(x,'authors')||txt(x,'authorsPlain')||'')+'</span><span class="src">'+esc(txt(x,'source'))+'</span></div>';
   };
   // 手机版：保留原有卡片式单行布局与方向分组。
   const card=x=>{
     const tp=TOPICS[paperTopic(x)]||TOPICS.risk;
-    const meta=[x.date||'',(x.source||'').slice(0,72),x.cites!=null?t('paper.cited')+x.cites:''].filter(Boolean).join(' · ');
-    return '<article class="paper-card'+(isRead(x.id)?' is-read':'')+'" data-id="'+esc(x.id)+'" style="border-left-color:'+tp.color+'"><div class="t">'+esc(x.title)+'</div><div class="m"><span>'+esc(meta)+'</span></div><div class="s">'+esc(x.summary||'')+'</div></article>';
+    const meta=[x.date||'',String(txt(x,'source')||'').slice(0,72),x.cites!=null?t('paper.cited')+x.cites:''].filter(Boolean).join(' · ');
+    return '<article class="paper-card'+(isRead(x.id)?' is-read':'')+'" data-id="'+esc(x.id)+'" style="border-left-color:'+tp.color+'"><div class="t">'+esc(txt(x,'title'))+'</div><div class="m"><span>'+esc(meta)+'</span></div><div class="s">'+esc(txt(x,'summary'))+'</div></article>';
   };
   let mobile='';
   if(!topic){
@@ -1372,30 +1372,34 @@ async function addToZotero(id,kind){
 function showResearchNews(id){
   const x=NEWS.find(v=>v.id===id); if(!x)return;
   const tp=TOPICS[paperTopic(x)]||TOPICS.risk;
-  const affs=Array.isArray(x.affiliations)?x.affiliations:(x.affiliations?String(x.affiliations).split(/[；、,]/):[]);
-  const rows=[[t('paper.dir'),tp.cn+' / '+tp.en],[t('paper.pub'),x.date],[t('paper.authors'),x.authors],
-    [t('paper.affs'),affs.slice(0,6).join('；')+(affs.length>6?t('paper.et'):'')],[t('paper.area'),x.studyArea],
-    [t('paper.journal'),x.source],['DOI',doiOf(x)]].filter(r=>r[1]);
+  const affRaw=txt(x,'affiliations');
+  const affs=Array.isArray(affRaw)?affRaw:(affRaw?String(affRaw).split(/[；、,]/):[]);
+  const rows=[[t('paper.dir'),tp.cn+' / '+tp.en],[t('paper.pub'),x.date],[t('paper.authors'),txt(x,'authors')],
+    [t('paper.affs'),affs.slice(0,6).join('；')+(affs.length>6?t('paper.et'):'')],[t('paper.area'),txt(x,'studyArea')],
+    [t('paper.journal'),txt(x,'source')],['DOI',doiOf(x)]].filter(r=>r[1]);
   let detail='<h4>'+t('paper.details')+'</h4><div class="paper-detail">'+
-    pdRow(t('pd.methods'),x.methods)+pdRow(t('pd.results'),x.results)+
-    pdRow(t('pd.conclusion'),x.conclusion)+pdRow(t('pd.abstract'),x.abstract)+
-    pdRow(t('paper.newssum'),x.summary)+pdRow(t('news.rel'),x.relatedEvent);
+    pdRow(t('pd.methods'),txt(x,'methods'))+pdRow(t('pd.results'),txt(x,'results'))+
+    pdRow(t('pd.conclusion'),txt(x,'conclusion'))+pdRow(t('pd.abstract'),txt(x,'abstract'))+
+    pdRow(t('paper.newssum'),txt(x,'summary'))+pdRow(t('news.rel'),txt(x,'relatedEvent'));
   if(!x.methods&&!x.results&&!x.conclusion&&!x.abstract)detail+=pdRow(t('paper.note'),t('paper.note.text'));
   detail+='</div>';
-  openModal(x.title,'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t('news.origin')+'</a></p>':'')+paperLinks(x,'news'),id);
+  openModal(txt(x,'title'),'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t('news.origin')+'</a></p>':'')+paperLinks(x,'news')+origBar(x),id);
+  bindOrigToggle(x,'news',id);
 }
 function showPaper(id){
   const x=PAPERS.find(v=>v.id===id);
   if(!x){showResearchNews(id);return;}
   const tp=TOPICS[x.topic]||TOPICS.risk;
-  const affs=x.affiliations||[];
+  const affRaw=txt(x,'affiliations');
+  const affs=Array.isArray(affRaw)?affRaw:(affRaw?String(affRaw).split(/[；、,]/):[]);
   const aff=affs.slice(0,6).join('；')+(affs.length>6?t('paper.et'):'');
-  const rows=[[t('paper.dir'),tp.cn+' / '+tp.en],[t('paper.pub'),x.date],[t('paper.authors'),x.authors],[t('paper.affs'),aff],[t('paper.area'),x.studyArea],[t('paper.journal'),x.source],[t('paper.cites'),x.cites!=null?x.cites:'—'],['DOI',x.doi],[t('paper.origin'),x.origin]].filter(r=>r[1]||r[1]===0);
+  const rows=[[t('paper.dir'),tp.cn+' / '+tp.en],[t('paper.pub'),x.date],[t('paper.authors'),txt(x,'authors')],[t('paper.affs'),aff],[t('paper.area'),txt(x,'studyArea')],[t('paper.journal'),txt(x,'source')],[t('paper.cites'),x.cites!=null?x.cites:'—'],['DOI',x.doi],[t('paper.origin'),txt(x,'origin')]].filter(r=>r[1]||r[1]===0);
   let detail='<h4>'+t('paper.details')+'</h4><div class="paper-detail">'+
-    pdRow(t('pd.methods'),x.methods)+pdRow(t('pd.results'),x.results)+pdRow(t('pd.conclusion'),x.conclusion)+pdRow(t('pd.abstract'),x.abstract);
-  if(!x.methods&&!x.results&&!x.conclusion&&!x.abstract)detail+=pdRow(t('paper.note'),x.summary);
+    pdRow(t('pd.methods'),txt(x,'methods'))+pdRow(t('pd.results'),txt(x,'results'))+pdRow(t('pd.conclusion'),txt(x,'conclusion'))+pdRow(t('pd.abstract'),txt(x,'abstract'));
+  if(!x.methods&&!x.results&&!x.conclusion&&!x.abstract)detail+=pdRow(t('paper.note'),txt(x,'summary'));
   detail+='</div>';
-  openModal(x.title,'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t('news.origin')+'</a></p>':'')+paperLinks(x,'scholar'),id);
+  openModal(txt(x,'title'),'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t('news.origin')+'</a></p>':'')+paperLinks(x,'scholar')+origBar(x),id);
+  bindOrigToggle(x,'paper',id);
 }
 function syncBarHeight(){
   // Sticky topbar height on mobile: used by the map (sticky) and the detail sheet.
