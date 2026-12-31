@@ -122,6 +122,66 @@ window.GLACIER_EVENTS_2017 = {
           "url": "http://geochina.cgs.gov.cn/geochina/html/2019/2/20190201.htm"
         }
       ]
+    },
+    {
+      "id": "IT-RIGOPIANO-20170118",
+      "date": "2017-01-18",
+      "dateText": "2017-01-18 16:48（意大利当地时间）",
+      "name": "意大利 Rigopiano 酒店雪崩",
+      "place": "意大利阿布鲁佐大区佩斯卡拉省 Farindola 镇 Rigopiano，Gran Sasso d'Italia 山体坡面，海拔约 1,200 m",
+      "country": "意大利",
+      "lat": 42.431,
+      "lng": 13.783,
+      "coordNote": "Rigopiano 酒店坐标 42°25′52″N, 13°46′58″E（Wikipedia/SABO）",
+      "type": "地震与创纪录降雪叠加触发雪崩 → 掩埋四星级酒店",
+      "category": "snow_avalanche",
+      "process": "2017 年 1 月 18 日，阿布鲁佐地区连续发生多次 5 级以上地震，当日 16:48 一层约 4–6 万吨积雪沿 Gran Sasso 山体下滑（撞击速度约 100 km/h），将 Rigopiano 四星级酒店推离原位约 10 m 并整体掩埋。酒店内共 40 人（28 名住客、12 名员工）。暴雪与倒木阻断道路，首批救援人员次日凌晨 04:30 才滑雪抵达；幸存者于 1 月 20 日中午在坍塌屋顶形成的气腔中被发现。",
+      "impact": "29 人死亡、11 人受伤/生还（含 9 名被困 30 余小时后获救者），为 1916 年「白色星期五」以来意大利最致命雪崩、1999 年 Galtür 以来欧洲最致命雪崩。",
+      "deaths": 29,
+      "sourceCount": 3,
+      "heat": 3,
+      "authority": "意大利民防部门、SABO International 2017 年灾害数据集、Wikipedia（2017 Rigopiano avalanche）",
+      "dedupNote": "与 2017 年库内 Piz Cengalo 冰岩崩、色东普沟冰崩碎屑流及 Gurez 雪崩均为不同地点与机制。",
+      "sources": [
+        {
+          "name": "Wikipedia：2017 Rigopiano avalanche（29 死、11 伤、40,000–60,000 t 积雪）",
+          "url": "https://en.wikipedia.org/wiki/2017_Rigopiano_avalanche"
+        },
+        {
+          "name": "International SABO Network：Sediment-related Disasters in the world 2017（Jan. 18 Italy Avalanche）",
+          "url": "https://sabo-int.org/data/2017-2"
+        }
+      ]
+    },
+    {
+      "id": "AF-PK-BORDER-20170204",
+      "date": "2017-02-04",
+      "dateText": "2017-02-04 至 02-07（阿富汗—巴基斯坦边境）",
+      "name": "2017年2月阿富汗—巴基斯坦边境暴雪系列雪崩",
+      "place": "阿富汗努里斯坦、巴达赫尚、南加哈尔、帕尔万省及巴基斯坦开伯尔-普什图省边境山区",
+      "country": "阿富汗 / 巴基斯坦",
+      "lat": 35.2,
+      "lng": 70.5,
+      "coordNote": "阿巴边境兴都库什山区近似中心；跨国多省系列雪崩，误差可能数十公里",
+      "type": "大范围强降雪触发多起雪崩",
+      "category": "snow_avalanche",
+      "process": "2017 年 2 月 4—7 日，阿富汗与巴基斯坦边境广大山区遭遇强降雪，触发跨省多起雪崩，摧毁 245 栋房屋。SABO 2017 数据集统计阿富汗巴达赫尚 14 死、努里斯坦至少 50 死、南加哈尔 1 死、帕尔万 7 死，巴基斯坦开伯尔-普什图省 15 死。",
+      "impact": "阿巴两国合计 194 人死亡、90 人受伤、6,752 户失去住所（SABO 2017；新华社 2-5 另报努里斯坦单起 ≥50 死 10 余伤）。",
+      "deaths": 194,
+      "sourceCount": 3,
+      "heat": 3,
+      "authority": "International SABO Network（2017 数据集）、新华社、Wikipedia（List of avalanches by death toll）",
+      "dedupNote": "与 2017-01-18 意大利 Rigopiano 酒店雪崩、2017-01-25 Gurez 谷地雪崩及 2012 年努里斯坦雪崩均为不同日期/年份事件；跨国系列雪崩作单一条目合并。",
+      "sources": [
+        {
+          "name": "International SABO Network：Sediment-related Disasters in the world 2017（Feb. 4–7 Afghanistan and Pakistan Avalanche，194 死）",
+          "url": "https://sabo-int.org/data/2017-2"
+        },
+        {
+          "name": "新华网专题：阿富汗雪崩（2017-02-05 努里斯坦至少 50 死）",
+          "url": "https://www.xinhuanet.com/topicnews/201702/0053.htm"
+        }
+      ]
     }
   ]
 };

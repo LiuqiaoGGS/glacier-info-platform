@@ -73,6 +73,32 @@ window.GLACIER_EVENTS_2005 = {
           "url": "https://news.sina.com.cn/o/2005-07-09/05486389304s.shtml"
         }
       ]
+    },
+    {
+      "id": "NP-KANGURU-20051020",
+      "date": "2005-10-20",
+      "dateText": "2005-10-20 下午茶后（尼泊尔当地时间）",
+      "name": "尼泊尔 Kang Guru 峰法国登山队大本营雪崩",
+      "place": "尼泊尔甘达基省马南县（Manang）Kang Guru 峰（6,981 m）大本营",
+      "country": "尼泊尔",
+      "lat": 28.633,
+      "lng": 84.083,
+      "coordNote": "Kang Guru 峰近似坐标 28°38′N, 84°05′E；大本营位于 Annapurna Himal 东段，误差可能数公里",
+      "type": "粉雪雪崩掩埋大本营",
+      "category": "snow_avalanche",
+      "process": "2005 年 10 月 20 日下午，持续数十小时强降雪后，Kang Guru 峰大本营上方 35–40° 坡面发生高速粉雪雪崩（powder-snow avalanche），将 7 名法国队员与 11 名尼泊尔雇员的帐篷整体扫入下方深谷。大本营位于常规营地位置，但四周被陡坡包围；雪崩后余震式二次雪崩阻碍初期遗体搜寻，法国派出血迹搜寻犬与专业队，至 11 月中旬仅寻回 3 具遗体。",
+      "impact": "18 人全部遇难（7 名法国人、11 名尼泊尔向导/搬运工），为当时尼泊尔登山史上单次远征队最惨重雪崩事故；营地数名在外搬运工幸存并徒步至 Meta 村报警。",
+      "deaths": 18,
+      "sourceCount": 2,
+      "heat": 2,
+      "authority": "American Alpine Club（AAC Publications, Vol. 48 No. 408, Elizabeth Hawley 编）",
+      "dedupNote": "与 2005 年库内既有条目（ gorge 冰川泥石流）及 2014 珠峰昆布冰瀑冰崩、2014 安纳普尔纳暴雪雪崩、2019 Gurja Himal 雪崩均为不同地点与年份事件；按「地点+日期+机制」独立入库。",
+      "sources": [
+        {
+          "name": "American Alpine Club：Asia, Nepal, Annapurna Himal, Peri Himal, Kang Guru, Avalanche Tragedy to French Expedition（2005）",
+          "url": "https://publications.americanalpineclub.org/articles/12200640800"
+        }
+      ]
     }
   ]
 };

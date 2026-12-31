@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31 06:18:04",
+ "generatedAt": "2026-12-31 22:25:55",
  "scope": "2026 年 glacier hazards 检索中判定为「非灾害事件」的相关资讯：研究论文、政策/工程项目、评估报告、趋势综述与待核实线索。与 data/glacier_hazards_2026.js 的事件条目互斥。研究论文板块自 2026-11-28 起以 Google Scholar 检索最新学术成果（同行评议论文/权威综述），通过 relatedEvent 关联到事件库中的对应事件。",
  "categories": {
   "research": "研究论文",
@@ -9,6 +9,34 @@
   "watch": "待核实线索"
  },
  "items": [
+  {
+   "id": "RN-CN-QTP-ECOLAW-REPORT-20261230",
+   "date": "2026-12-30",
+   "title": "全国人大常委会审议青藏高原生态保护法实施报告：要求强化冰川、冰湖遥感监测与冰崩、GLOF、雪崩预警预案",
+   "category": "policy",
+   "source": "Xinhua English（2026-12-30，BEIJING Dec. 29 电）/ 全国人大常委会会议《关于青藏高原生态保护法实施情况的报告》",
+   "summary": "《中华人民共和国青藏高原生态保护法》自 2023-09-01 施行以来，中央与地方加强执法监督与司法保障；六省区及新疆生产建设兵团法院累计受理环境与自然资源案件 16.49 万件、审结 16.22 万件。报告指出生态风险防控体系仍需完善，建议加强高原旅游与山地户外运动管控、改进气候变化对高原生态影响的监测评估及生态风险报告预警机制，并明确要求加强对冰川、冰湖与雪山的遥感监测，完善冰崩、冰湖溃决洪水（GLOF）与雪崩等自然灾害的预警和应急响应预案。属政策/评估报告，不计为灾害事件。",
+   "url": "https://english.news.cn/20261230/af72e1c07c5a42de86073261852cf994/c.html",
+   "relatedEvent": "",
+   "note": "C 区 d2 检索命中；经 WebFetch 核验发布时间 2026-12-30 00:37:45、报告提交全国人大常委会审议及冰川/冰湖/冰崩/GLOF/雪崩预警原文表述。政策/评估类，不设灾害点位；与西藏丁青、江孜县级冰川保护公告（已入库）为不同层级文件，不重复。"
+  },
+  {
+   "id": "RN-SCHOLAR-ARXIV-GYRONG826-EVAC-20261230",
+   "date": "2026-12-30",
+   "title": "arXiv（12-30）8·26 喜马拉雅级联灾害疏散模拟：预警时机与路线可达性共同决定生还，吉隆—拉苏瓦走廊 48% 暴露居民未完成撤离",
+   "category": "research",
+   "source": "arXiv:2612.48382 [physics.geo-ph]，DOI 10.48550/arXiv.2612.48382；Yingzheng Wang、Yuanming Hu（共同一作）等 62 人，Xin Li 通讯（含 Jeffrey S. Kargel、Soroosh Sorooshian、Pema Gyamtsho 等）；2026-12-30 提交",
+   "summary": "针对 2026-08-26 跨境岩冰崩级联灾害（近 1,500 人死亡、逾 5,000 人失踪）的疏散可达性研究：在同一时间轴上耦合水动力模型与基于智能体（agent-based）模型，逐一检验 8,354 名暴露居民能否在灾害到达前的可用时间窗内完成逃生。吉隆—拉苏瓦加迪（Gyirong–Rasuwagadhi）走廊有 48% 居民未完成撤离，多数因逃生路线不完整；若在模拟第 4 分钟发出预警并配合路线引导，完成率可由 52% 升至 63%；距源区超过 50 km 后，更早的预警不再带来增益。另对 6 条喜马拉雅走廊的对比显示，制约因素沿谷地各异——道路中断、预警滞后与缺少引导在不同河段分别成为决定性瓶颈。全文 82 页（23 页正文 + 59 页补充材料）。属对已入库 8·26 事件的复盘模拟研究，非新发灾害事件。",
+   "url": "https://doi.org/10.48550/arXiv.2612.48382",
+   "relatedEvent": "NP-RASUWA-20260826",
+   "note": "1b 站点/题材定向补检命中 arXiv 预印本；经 WebFetch 核验标题、62 位作者、提交日 2026-12-30、DOI 与完整摘要。按既有规则论文只入资讯库（research，heat 2），不新增灾害点位、不改变 8·26 事件伤亡主值。",
+   "location": {
+    "lat": 28.3,
+    "lng": 85.62,
+    "zoom": 9,
+    "label": "吉隆—拉苏瓦加迪（Gyirong–Rasuwagadhi）走廊"
+   }
+  },
   {
    "id": "RN-SCHOLAR-IMJA-BARUN-EWS-20261203",
    "date": "2026-12-03",
@@ -55,9 +83,9 @@
    "category": "policy",
    "source": "Xinhua / China View",
    "summary": "项目周期 2026–2033，计划降低 Thulagi、Lumding Tsho、Hongu 2、Lower Barun 四个高危冰湖水位，强化监测与预警、建设下游防护设施。在 8 月 26 日尼泊尔冰岩崩山洪之后启动。属防治工程，不计为灾害事件。",
-   "url": "http://chinaview.cn/20261126/5187af797e8f4ae1a5950b7beb1eca68/c.html",
+   "url": "https://www.livemint.com/global/high-in-the-himalayas-engineers-tackle-a-plumbing-puzzle-to-avert-deadly-floods-11798679340183.html",
    "relatedEvent": "NP-RASUWA-20260826",
-   "note": "政策/工程类，不设地图点位。"
+   "note": "政策/工程类，不设地图点位。 12-30/31 纽约时报系深度报道（经 livemint / WSJ 转发）跟进同一 GLOF-Sanjibani 项目：尼泊尔 UNDP/ICIMOD 排名共列 21 个较高风险冰湖，四座目标湖含 Lumding Tsho（一侧受悬冰川威胁）与 Lower Barun（尼泊尔最深湖，下游水电设施暴露）；尼泊尔水文学与水资源研究中心 Rajan Bhattarai 称 2027 年春季将与 UNDP 专家在四湖驻扎勘测，设计虹吸/闸槽降湖方案并完善监测预警；2016 年 Imja Tsho 降湖约 11 英尺（约 3.4 m）为既往经验。属同项目后续细节，不另设条目。"
   },
   {
    "id": "RN-CAM-LAKE-202611",

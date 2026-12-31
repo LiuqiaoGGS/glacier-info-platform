@@ -35,6 +35,32 @@ window.GLACIER_EVENTS_2011 = {
           "url": "https://baike.so.com/doc/430676-456086.html"
         }
       ]
+    },
+    {
+      "id": "CH-SAINTPIERRE-20110326",
+      "date": "2011-03-26",
+      "dateText": "2011-03-26（瑞士瓦莱州）",
+      "name": "瑞士瓦莱州 Saint-Pierre 附近雪地越野队雪崩",
+      "place": "瑞士瓦莱州圣皮埃尔（Saint-Pierre）附近阿尔卑斯山区",
+      "country": "瑞士",
+      "lat": 46.23,
+      "lng": 7.7,
+      "coordNote": "Saint-Pierre（Valais）近似坐标 46.23, 7.70",
+      "type": "雪地越野队遭雪板雪崩（slab avalanche）",
+      "category": "snow_avalanche",
+      "process": "2011 年 3 月 26 日，一支 11 人雪地越野（snowshoe）队行经瑞士瓦莱州 Saint-Pierre 附近山坡时遭遇雪崩，5 人被困雪下。",
+      "impact": "4 人死亡、5 人受伤，另有 1 人一度被埋下落不明；为当年瑞士阿尔卑斯较严重的一次集体雪崩事故。",
+      "deaths": 4,
+      "sourceCount": 1,
+      "heat": 1,
+      "authority": "新华社/央视网《背景资料：近年来全球主要雪崩灾害》（2012-04-07）",
+      "dedupNote": "与 2011 年库内嘎隆拉山雪崩（中国西藏）地点与机制不同；单一权威汇总来源，heat 记 1。",
+      "sources": [
+        {
+          "name": "新华网/央视网：背景资料·近年来全球主要雪崩灾害（2011年3月26日瑞士瓦莱州）",
+          "url": "https://news.cntv.cn/20120408/103597.shtml"
+        }
+      ]
     }
   ]
 };

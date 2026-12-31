@@ -8,8 +8,8 @@
 window.GLACIER_EVENTS_2020 = {
   year: 2020,
   generatedAt: "2026-11-29",
-  scope: "2020-01-01 至 2020-12-31 全球冰川/冰岩/冰湖相关灾害事件",
-  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2020-01-01 before:2021-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除普通雪崩与非冰川相关洪水、仅预警未溃决事件、论文发表于 2020 但事件发生在早年的复盘（如 2014 年 Ladakh Gya GLOF）。与 2021/2023/2024/2025/2026 数据集分库存放，网页端按年份切换。",
+  scope: "2020-01-01 至 2020-12-31 全球冰川/冰岩/冰湖/雪崩相关灾害事件（2026-12-31 起纳入重大雪崩）",
+  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2020-01-01 before:2021-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除非冰川相关洪水、仅预警未溃决事件、论文发表于 2020 但事件发生在早年的复盘（如 2014 年 Ladakh Gya GLOF）。2026-12-31 按统一放宽口径回溯补录重大雪崩（死亡 ≥3 人，或死亡 ≥1 且涉及集体营地/军事单位/标志性高山事故、重大设施损毁），按「地点+日期+机制」与冰川型事件统一去重；同轮多村/多峰按独立点位与伤亡分别计数，伤亡取权威最终口径并保留早期确认数演进；不穷举散发的单人滑雪/徒步事故。与 2021/2023/2024/2025/2026 数据集分库存放，网页端按年份切换。",
   events: [
     {
       id: "PE-SALKANTAY-20200223",
@@ -131,6 +131,109 @@ window.GLACIER_EVENTS_2020 = {
       sources: [
         {name: "Communications Earth & Environment：Abrupt drainage of Lago Greve observed by satellite in 2020（DOI 10.1038/s43247-022-00531-5）", url: "https://doi.org/10.1038/s43247-022-00531-5"},
         {name: "AGRI064：Lago Greve 2020 排水论文著录", url: "https://agris.fao.org/search/en/providers/122436/records/6970df7fbd789e57df2d9bf0"}
+      ]
+    },
+    {
+      id: "PK-NEELUM-20200114",
+      date: "2020-01-14",
+      dateText: "2020-01-14 至 01-16（巴控克什米尔，持续救援至 01-17）",
+      name: "巴控克什米尔 Neelum Valley 1·14 系列雪崩",
+      place: "巴基斯坦控制的克什米尔 Neelum Valley（尼勒姆谷）多个村庄，及邻近 Gilgit-Baltistan 路段",
+      country: "巴基斯坦",
+      lat: 34.65,
+      lng: 74.65,
+      coordNote: "Neelum Valley 近似中心（Muzaffarabad 东北），多村连续雪崩，误差可能数十公里",
+      type: "持续降雨与强降雪致积雪失稳 → 多村连续雪崩",
+      category: "snow_avalanche",
+      process: "2020 年 1 月 13—14 日，巴控克什米尔经历持续降雨与暴雪，雨水下渗削弱雪层强度，在 Neelum Valley 触发多起雪崩掩埋民房；巴军连续三天出动直升机搜救，Rescue 1122 与 NDMA 协同。1 月 15 日另在 Gilgit-Baltistan 有 5 名陆军工程兵在执行清障救援时遭雪崩殉职。",
+      impact: "Neelum Valley 死亡 73 人、全区雪崩死亡 76 死 53 伤（新华社 1-15/17 最终口径；Wikipedia ≥74 死、路透 1-16 报 77 死、ABC 引 NDMA 全国雨雪滑坡 100 死）；84 栋房屋全毁、94 栋部分损毁、17 间商铺被毁，约 19 名同一家族成员遇难。",
+      volumeM3: null,
+      deaths: 76,
+      sourceCount: 6,
+      heat: 4,
+      authority: "巴控克什米尔灾害管理局、巴基斯坦 NDMA、新华社、路透社、Wikipedia（2020 Neelum Valley avalanche）",
+      dedupNote: "与同轮 1-14 印控克什米尔北部雪崩（另立 IN-KASHMIR-20200114）为不同行政区域与独立伤亡统计，按 2026 年同轮多村分别计点原则分列；与 2017 Gurez 雪崩相隔三年。",
+      sources: [
+        {name: "新华网英文：Death toll in Pakistan-controlled Kashmir's avalanches rises to 76（2020-01-15）", url: "https://www.xinhuanet.com/english/2020-01/15/c_138707614.htm"},
+        {name: "新华网英文：76 killed, 53 injured as avalanches hit Pakistan-controlled Kashmir（2020-01-17）", url: "https://www.xinhuanet.com/english/2020-01/17/c_138712307.htm"},
+        {name: "Reuters：Rescuers hunt for survivors as Pakistan landslide death toll rises（2020-01-16）", url: "https://www.reuters.com/article/uk-pakistan-disaster-idUKKBN1ZF22E"},
+        {name: "Wikipedia：2020 Neelum Valley avalanche（≥74 死、84 房全毁）", url: "https://en.wikipedia.org/wiki/2020_Neelum_Valley_avalanche"}
+      ]
+    },
+    {
+      id: "IN-KASHMIR-20200114",
+      date: "2020-01-14",
+      dateText: "2020-01-13 至 01-14（印控克什米尔北部）",
+      name: "印控克什米尔北部 1·14 系列雪崩",
+      place: "印度控制的克什米尔北部高海拔山区（近印巴控制线）",
+      country: "印度",
+      lat: 34.55,
+      lng: 74.35,
+      coordNote: "印控克什米尔北部山区近似中心，公开报道未给出精确雪崩点位",
+      type: "强降雪触发多点雪崩",
+      category: "snow_avalanche",
+      process: "2020 年 1 月 13—14 日，与巴控克什米尔 Neelum Valley 同一轮雨雪天气系统亦在印控克什米尔北部触发多次雪崩，造成军民伤亡。",
+      impact: "至少 10 人死亡（其中 5 名士兵；百度百科/路透/Dunya News 口径）。",
+      volumeM3: null,
+      deaths: 10,
+      sourceCount: 2,
+      heat: 2,
+      authority: "路透社、百度百科「1·14克什米尔雪崩」、抖音百科",
+      dedupNote: "与同日 PK-NEELUM-20200114 为控制线两侧的独立事件与独立统计，分别计点；不合并入巴控侧伤亡。",
+      sources: [
+        {name: "百度百科：1·14克什米尔雪崩（印控克什米尔至少10人遇难，含5名士兵）", url: "https://baike.baidu.com/item/1%E2%97%B614%E5%85%8B%E4%BB%80%E7%B1%B3%E5%B0%94%E9%9B%AA%E5%B4%A9/24269490"},
+        {name: "China Daily：61 killed, scores trapped as avalanches hit Pakistan-controlled Kashmir（2020-01-14，含印控侧 10 死）", url: "https://www.chinadaily.com.cn/a/202001/14/WS5e1d8a1aa310128217270faf.html"}
+      ]
+    },
+    {
+      id: "TR-VAN-20200204",
+      date: "2020-02-04",
+      dateText: "2020-02-04 傍晚至 02-05 正午（土耳其东部凡省）",
+      name: "土耳其凡省 Bahçesaray 两次雪崩（第二次掩埋救援队）",
+      place: "土耳其东部凡省 Bahçesaray 区山口（İhtiyar Şahap 山脉），38°07′43″N, 42°48′27″E",
+      country: "土耳其",
+      lat: 38.129,
+      lng: 42.808,
+      coordNote: "Wikipedia 给出的 Bahçesaray 雪崩坐标 38.12861, 42.80750",
+      type: "强降雪山口雪崩 → 二次雪崩掩埋救援队伍",
+      category: "snow_avalanche",
+      process: "2020 年 2 月 4 日傍晚，凡省 Bahçesaray 山口雪崩掩埋除雪车与小型客车（5 死）；AFAD/UMKE 与宪兵共约 425 人展开救援期间，2 月 5 日正午第二次雪崩冲击现场并掀翻救援车辆，导致大量救援人员殉职。此后以受控爆破降低再次雪崩风险。",
+      impact: "两次雪崩合计 41 人死亡（2-4 为 5 死、2-5 为 36 死）、84 人受伤（6 人重伤），含 23 名宪兵、9 名村卫队与 2 名消防员；为土耳其现代最致命雪崩之一。",
+      volumeM3: null,
+      deaths: 41,
+      sourceCount: 2,
+      heat: 2,
+      authority: "土耳其灾害与应急管理署（AFAD）、凡省省政府、Wikipedia（2020 Van avalanches）",
+      dedupNote: "非冰川机制但属重大积雪型雪崩，按统一放宽口径纳入；与 2020 年其他雪崩事件地点不同。",
+      sources: [
+        {name: "Wikipedia：2020 Van avalanches（4–5 Feb，41 死、84 伤，含二次雪崩掩埋救援队）", url: "https://en.wikipedia.org/wiki/2020_Van_avalanches"},
+        {name: "中文维基百科：2020年2月（2月4日土耳其东部凡省雪崩41死）", url: "https://zh.wikipedia.org/wiki/2020%E5%B9%B42%E6%9C%88"}
+      ]
+    },
+    {
+      id: "AT-DACHSTEIN-20200308",
+      date: "2020-03-08",
+      dateText: "2020-03-08 09:15—09:30（奥地利当地时间）",
+      name: "奥地利 Dachstein 山捷克雪鞋徒步团雪崩",
+      place: "奥地利上奥地利州 Dachstein 山 Seethalerhütte 附近（近 Hallstatt），海拔约 2,800 m",
+      country: "奥地利",
+      lat: 47.475,
+      lng: 13.9,
+      coordNote: "Dachstein / Seethalerhütte 近似坐标 47°28′N, 13°54′E",
+      type: "雪板雪崩掩埋雪鞋徒步团",
+      category: "snow_avalanche",
+      process: "2020 年 3 月 8 日上午，一支 5 人捷克雪鞋徒步团在 Dachstein 山约 2,800 m 处遭遇整片坡面下滑的雪崩。目击者用雪崩信标定位，山地救援出动了 6 架直升机与 2 只搜救犬，约两小时后定位全部 5 人，但复苏无效。同日大格洛克纳山另有 1 名奥地利警察在 alpine 培训中遭雪崩身亡。",
+      impact: "5 名捷克公民（3 女 2 男，27–46 岁）全部遇难；同日奥地利全国雪崩死亡 6 人。",
+      volumeM3: null,
+      deaths: 5,
+      sourceCount: 4,
+      heat: 3,
+      authority: "上奥地利州警方、新华社、AFP/Daily Sabah、Volksstimme（dpa）",
+      dedupNote: "与 2020 年其他入库事件地点不同；同日 Großglockner 单独 1 死事故不另列点位，在 impact 中说明。",
+      sources: [
+        {name: "新华网英文：Five killed in avalanche in Austria（2020-03-08）", url: "https://www.xinhuanet.com/english/2020-03/08/c_138855785.htm"},
+        {name: "Daily Sabah / AFP：Avalanche kills 5 in Austria: police（2020-03-08）", url: "https://www.dailysabah.com/world/europe/avalanche-kills-5-in-austria-police"},
+        {name: "Volksstimme / dpa：Sechs Menschen sterben nach Lawinenabgängen in Österreich（2020-03-08）", url: "https://www.volksstimme.de/panorama/sechs-menschen-sterben-nach-lawinenabgangen-in-osterreich-1038046"}
       ]
     }
   ]

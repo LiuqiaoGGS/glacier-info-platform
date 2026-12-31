@@ -8,8 +8,8 @@
 window.GLACIER_EVENTS_2021 = {
   year: 2021,
   generatedAt: "2026-11-29",
-  scope: "2021-01-01 至 2021-12-31 全球冰川/冰岩/冰湖相关灾害事件",
-  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2021-01-01 before:2022-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除普通雪崩与非冰川相关洪水、仅预警未成灾事件。与 2020/2023/2024/2025/2026 数据集分库存放，网页端按年份切换。",
+  scope: "2021-01-01 至 2021-12-31 全球冰川/冰岩/冰湖/雪崩相关灾害事件（2026-12-31 起纳入重大雪崩）",
+  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2021-01-01 before:2022-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除非冰川相关洪水、仅预警未成灾事件。2026-12-31 按统一放宽口径回溯补录重大雪崩（死亡 ≥3 人，或死亡 ≥1 且涉及集体营地/军事单位/标志性高山事故、重大设施损毁），按「地点+日期+机制」与冰川型事件统一去重；同轮多村/多峰按独立点位与伤亡分别计数，伤亡取权威最终口径并保留早期确认数演进；不穷举散发的单人滑雪/徒步事故。与 2020/2023/2024/2025/2026 数据集分库存放，网页端按年份切换。",
   events: [
     {
       id: "IN-CHAMOLI-20210207",
@@ -159,6 +159,107 @@ window.GLACIER_EVENTS_2021 = {
       sources: [
         {name: "The Watchers：Another glacial outburst flood at Vatnajökull — Skaftá river（2021-09-06）", url: "https://watchers.news/2021/09/06/glacier-outburst-flood-in-skaft-river-civil-protection-s-alert-phase-in-force-more/"},
         {name: "Icelandic Met Office：Glacial outburst flood advisories（Skaftá/Grímsvötn）", url: "https://en.vedur.is/"}
+      ]
+    },
+    {
+      id: "IN-CHAMOLI-NITI-20210423",
+      date: "2021-04-23",
+      dateText: "2021-04-23 傍晚约 16 时（印度当地时间）",
+      name: "印度北阿肯德邦尼蒂河谷 4·23 冰川崩塌触发雪崩掩埋筑路营地",
+      place: "印度北阿肯德邦查莫利县尼蒂河谷（Niti Valley），近中印边境的两个边境道路组织（BRO）施工营地",
+      country: "印度",
+      lat: 30.75,
+      lng: 79.9,
+      coordNote: "尼蒂河谷近似坐标，公开报道未给出精确雪崩源区，误差可能数公里",
+      type: "冰川崩塌引发雪崩 → 掩埋两处道路施工营地",
+      category: "ice_avalanche",
+      process: "2021 年 4 月 23 日傍晚，查莫利县尼蒂河谷一处冰川发生崩塌并触发雪崩，掩埋两个 BRO 扫雪/筑路施工营地的 8 个集装箱与 1 座棚屋，现场约 430 名工人。持续雨雪与多处塌方阻断道路，印度陆军出动直升机转运伤员并搜救；4 月 24 日 22 时累计发现 10 具遗体、384 人获救，约 36 人一度失踪。",
+      impact: "10 人死亡（早期口径 8 死 6 重伤 38 失踪，央视/印度军方 4-24 最终初步口径 10 死、约 36 失踪、384 获救），是 2021 年 2 月 7 日 Ronti 峰冰岩崩之后同一县内又一起冰川相关伤亡事故。",
+      volumeM3: null,
+      deaths: 10,
+      sourceCount: 5,
+      heat: 3,
+      authority: "印度国防部、印度陆军、央视新闻、路透社/ANI、中国日报香港版",
+      dedupNote: "与已入库 `IN-CHAMOLI-20210207`（2·7 Ronti 峰冰岩崩—碎屑流—堵江灾害链，200 死）同属查莫利县但相隔两个多月、不同河谷、不同源区与机制，按「地点+日期+机制」独立入库；与 2025-02-28 同县 BRO 营地雪崩亦不同年。",
+      sources: [
+        {name: "百度百科：4·24印度雪崩事故（10 死、约 36 失踪、384 获救，约 430 名工人）", url: "https://baike.baidu.com/item/4%C2%B724%E5%8D%B0%E5%BA%A6%E9%9B%AA%E5%B4%A9%E4%BA%8B%E6%95%85/56829330"},
+        {name: "Reuters Screenocean：At least 8 dead in India glacier avalanche（2021-04-24）", url: "https://reuters.screenocean.com/record/1612988"},
+        {name: "China Daily HK：At least 8 dead in glacier avalanche in India's Uttarakhand", url: "https://chinadailyhk.com/hk/article/164202"}
+      ]
+    },
+    {
+      id: "FR-UPPERALPS-20210503",
+      date: "2021-05-03",
+      dateText: "2021-05-03（法国上阿尔卑斯省与伊泽尔省）",
+      name: "法国上阿尔卑斯省与伊泽尔省 5·3 雪崩",
+      place: "法国东南部上阿尔卑斯省 Villard-Rey（维拉达雷恩，约 3,200 m）及邻近伊泽尔省山区",
+      country: "法国",
+      lat: 44.6,
+      lng: 6.5,
+      coordNote: "上阿尔卑斯省 Villard-Rey 近似位置；同日伊泽尔省另一起位于其西北侧",
+      type: "升温导致积雪松动 → 两省同日雪崩",
+      category: "snow_avalanche",
+      process: "2021 年 5 月 3 日，法国气象部门对阿尔卑斯山区发布黄色雪崩预警；当日上阿尔卑斯省 Villard-Rey 海拔约 3,200 m 处雪崩致 2 名登山者与 1 名向导死亡，伊泽尔省同日另一雪崩致 2 名登山者死亡、1 人受伤。当局出动直升机救援，检方介入。",
+      impact: "两省同日合计 5 人死亡（3+2）、1 人受伤；与 5 月 8 日萨瓦省两起雪崩合计构成当周法国阿尔卑斯 12 死。",
+      volumeM3: null,
+      deaths: 5,
+      sourceCount: 3,
+      heat: 2,
+      authority: "法国气象局（Météo-France）、中新网、中国网/中新社、France 24/AFP",
+      dedupNote: "与 2021-05-08 萨瓦省两起雪崩（另立 FR-SAVOIE-20210508）同属当周升温雪崩序列但不同省份与日期，分别计点。",
+      sources: [
+        {name: "中国新闻网：法国阿尔卑斯山区发生雪崩造成至少3人丧生（2021-05-03）", url: "https://news.youth.cn/jsxw/202105/t20210504_12912498.htm"},
+        {name: "中国网/中新社：法国阿尔卑斯山区本周接连发生雪崩 已造成12人丧生（2021-05-08 汇总）", url: "https://big5.china.com.cn/gate/big5/news.china.com.cn/2021-05/09/content_77476112.htm"}
+      ]
+    },
+    {
+      id: "FR-SAVOIE-20210508",
+      date: "2021-05-08",
+      dateText: "2021-05-08 11 时许与 14 时许（法国萨瓦省）",
+      name: "法国萨瓦省 5·8 两起雪崩",
+      place: "法国萨瓦省 Valloire（Col du Galibier 附近，2,642 m）与 Mont Pourri（近 Les Arcs，3,779 m）",
+      country: "法国",
+      lat: 45.3,
+      lng: 6.45,
+      coordNote: "以第一起 Valloire 位置近似定位；第二起 Mont Pourri 在其东北约 150 km",
+      type: "升温与降雪交替后积雪失稳 → 两起独立雪崩",
+      category: "snow_avalanche",
+      process: "2021 年 5 月 8 日上午 11 时左右，Valloire 村附近一支 5 人徒步组遭雪崩，4 人死亡、1 人幸存；下午 2 时左右，Mont Pourri 附近另一起雪崩造成 3 人遇难。省政府此前已就积雪结构不稳定发布「特别高」风险警示，宪兵山地救援与两架直升机参与搜救。",
+      impact: "两起雪崩共 7 人死亡（4+3）；结合 5 月 3 日两省 5 死，当周法国阿尔卑斯雪崩累计 12 死。",
+      volumeM3: null,
+      deaths: 7,
+      sourceCount: 3,
+      heat: 2,
+      authority: "法国萨瓦省政府、法新社（France 24）、新华社/央视网",
+      dedupNote: "与 2021-05-03 上阿尔卑斯/伊泽尔雪崩、2020 年 Armancette 误标稿及 2023-04-09 Armancette 冰川崩塌均不同日/不同事件。",
+      sources: [
+        {name: "France 24 / AFP：Several killed in two separate avalanches in the French Alps（2021-05-08）", url: "http://www.m.france24.com/en/europe/20210508-two-avalanches-in-french-alps-kill-seven-after-local-authorities-warned-of-risk"},
+        {name: "中国网/中新社：法国阿尔卑斯山区本周接连发生雪崩 已造成12人丧生（2021-05-08）", url: "https://big5.china.com.cn/gate/big5/news.china.com.cn/2021-05/09/content_77476112.htm"},
+        {name: "百度百科：5·8阿尔卑斯山雪崩事件", url: "https://baike.baidu.com/item/5%C2%B78%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E5%B1%B1%E9%9B%AA%E5%B4%A9%E4%BA%8B%E4%BB%B6/56947230"}
+      ]
+    },
+    {
+      id: "AT-LACKENSPIITZE-20211204",
+      date: "2021-12-04",
+      dateText: "2021-12-04 13:35（奥地利当地时间）",
+      name: "奥地利萨尔茨堡州 Lackenspitze 雪崩",
+      place: "奥地利萨尔茨堡州伦高地区（Lungau）Lackenspitze 峰，海拔约 2,400 m",
+      country: "奥地利",
+      lat: 47.48,
+      lng: 10.9,
+      coordNote: "Lackenspitze 近似坐标，萨尔茨堡州南部伦高地区",
+      type: "峰顶附近雪板雪崩（宽约 600 m、长 200 m、最大深 4.5 m）",
+      category: "snow_avalanche",
+      process: "2021 年 12 月 4 日 13:35，Lackenspitze 峰海拔约 2,400 m 处突发雪崩，宽约 600 m、长 200 m、最大深度 4.5 m。一支 11 人滑雪上坡队中 8 人遭袭，3 人被完全掩埋、2 人部分掩埋；救援队据信标定位救出 2 人但均不治，第 3 名未携带信标者于 17:27 寻获时已死亡。",
+      impact: "3 名奥地利籍男性遇难（19 岁、19 岁、24 岁，含越野摩托车手 René Hofer），2 人受伤送医；为萨尔茨堡地区近 20 年波及滑雪游客最严重的雪崩。",
+      volumeM3: null,
+      deaths: 3,
+      sourceCount: 2,
+      heat: 2,
+      authority: "萨尔茨堡州警方、百度百科「12·4奥地利阿尔卑斯山雪崩」",
+      dedupNote: "与 2021 年其他雪崩点位不同；按集体滑雪事故纳入口径。",
+      sources: [
+        {name: "百度百科：12·4奥地利阿尔卑斯山雪崩（萨尔茨堡警方口径，3 死 2 伤）", url: "https://baike.baidu.com/item/12%C2%B74%E5%A5%A5%E5%9C%B0%E5%88%A9%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E5%B1%B1%E9%9B%AA%E5%B4%A9/59398070"}
       ]
     }
   ]

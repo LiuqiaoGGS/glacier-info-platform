@@ -96,6 +96,92 @@ window.GLACIER_EVENTS_2012 = {
           "url": "http://www.bcdt.ac.cn/article/2021/1000-0240/1000-0240-2021-43-6-1673/T2.html"
         }
       ]
+    },
+    {
+      "id": "AF-NURISTAN-20120312",
+      "date": "2012-03-12",
+      "dateText": "2012-03-12（阿富汗东部努里斯坦省）",
+      "name": "阿富汗努里斯坦省雪崩",
+      "place": "阿富汗东部努里斯坦省（Nuristan）山区",
+      "country": "阿富汗",
+      "lat": 35.0,
+      "lng": 70.8,
+      "coordNote": "努里斯坦省近似中心，公开报道未给出精确雪崩点位",
+      "type": "山区村落/道路雪崩",
+      "category": "snow_avalanche",
+      "process": "2012 年 3 月 12 日，阿富汗东部努里斯坦省遭遇强降雪后发生雪崩，掩埋山区村落与通行人员。",
+      "impact": "至少 45 人死亡；属 2012 年阿富汗系列雪崩（全年约 201 死）中最严重单起之一。",
+      "deaths": 45,
+      "sourceCount": 2,
+      "heat": 2,
+      "authority": "新华社/央视网、Wikipedia（List of avalanches by death toll：2012 Afghanistan avalanches 201 死）",
+      "dedupNote": "与 2012-04-07 巴基斯坦锡亚琴 Gayari 军事基地雪崩（已入库，140 死）为不同国家、日期与地点。",
+      "sources": [
+        {
+          "name": "新华网/央视网：背景资料·近年来全球主要雪崩灾害（2012年3月12日努里斯坦）",
+          "url": "https://news.cntv.cn/20120408/103597.shtml"
+        },
+        {
+          "name": "Wikipedia：List of avalanches by death toll",
+          "url": "https://en.wikipedia.org/wiki/List_of_avalanches_by_death_toll"
+        }
+      ]
+    },
+    {
+      "id": "US-STEVENSPASS-20120219",
+      "date": "2012-02-19",
+      "dateText": "2012-02-19（美国华盛顿州史蒂文斯帕斯）",
+      "name": "美国华盛顿州 Stevens Pass 附近两起雪崩",
+      "place": "美国华盛顿州 Stevens Pass 滑雪场附近野雪区",
+      "country": "美国",
+      "lat": 47.44,
+      "lng": -121.42,
+      "coordNote": "Stevens Pass 近似坐标 47.44, -121.42",
+      "type": "两起独立雪崩（野外滑雪者触发）",
+      "category": "snow_avalanche",
+      "process": "2012 年 2 月 19 日，华盛顿州 Stevens Pass 滑雪场附近发生两起雪崩，涉及野外滑雪者；同月 20 日附近另一起雪崩造成 3 死、8 失踪（百度百科口径）。",
+      "impact": "两起雪崩共造成 4 人死亡；该周为美国太平洋西北部雪崩高发期。",
+      "deaths": 4,
+      "sourceCount": 2,
+      "heat": 2,
+      "authority": "新华社/央视网、百度百科「雪崩」词条",
+      "dedupNote": "与 2012 年其他入库事件（Gayari 军事基地雪崩、果子沟雪崩）在地点与机制上不同。",
+      "sources": [
+        {
+          "name": "新华网/央视网：背景资料·近年来全球主要雪崩灾害（2012年2月19日两场雪崩4死）",
+          "url": "https://news.cntv.cn/20120408/103597.shtml"
+        },
+        {
+          "name": "百度百科：雪崩（2012年2月20日 Stevens Pass 附近3死8失踪）",
+          "url": "https://baike.baidu.com/item/%E9%9B%AA%E5%B4%A9/33995"
+        }
+      ]
+    },
+    {
+      "id": "NO-NORDLAND-20120319",
+      "date": "2012-03-19",
+      "dateText": "2012-03-19（挪威北部）",
+      "name": "挪威北部雪崩",
+      "place": "挪威北部（Nordland / Troms 一带）山区",
+      "country": "挪威",
+      "lat": 68.2,
+      "lng": 13.8,
+      "coordNote": "挪威北部山区近似定位，公开汇总未给出精确点位",
+      "type": "强降雪雪崩",
+      "category": "snow_avalanche",
+      "process": "2012 年 3 月 19 日，挪威北部山区发生雪崩，造成人员被埋。",
+      "impact": "至少 5 人死亡。",
+      "deaths": 5,
+      "sourceCount": 1,
+      "heat": 1,
+      "authority": "新华社/央视网《背景资料：近年来全球主要雪崩灾害》（2012-04-07）",
+      "dedupNote": "与库内其他 2012 年事件地点不同；单一权威汇总来源，heat 记 1。",
+      "sources": [
+        {
+          "name": "新华网/央视网：背景资料·近年来全球主要雪崩灾害（2012年3月19日挪威北部）",
+          "url": "https://news.cntv.cn/20120408/103597.shtml"
+        }
+      ]
     }
   ]
 };

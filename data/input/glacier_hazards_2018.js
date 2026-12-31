@@ -108,6 +108,40 @@ window.GLACIER_EVENTS_2018 = {
           "url": "http://tibet.cn/cn/news/zx/201810/t20181030_6360303.html"
         }
       ]
+    },
+    {
+      "id": "NP-GURJAHIMAL-20181012",
+      "date": "2018-10-12",
+      "dateText": "2018-10-12 傍晚（尼泊尔当地时间）",
+      "name": "尼泊尔 Gurja Himal（格加山）韩国登山队大本营雪崩",
+      "place": "尼泊尔中西部 Gurja Himal（格加山，7,193 m）海拔约 3,500 m 大本营",
+      "country": "尼泊尔",
+      "lat": 28.52,
+      "lng": 83.26,
+      "coordNote": "Gurja Himal 峰近似坐标 28°31′N, 83°16′E；大本营海拔约 3,500 m",
+      "type": "暴风雪与雪崩/坡面崩塌掩埋大本营",
+      "category": "snow_avalanche",
+      "process": "2018 年 10 月 12 日傍晚，由 5 名韩国登山者与 4 名尼泊尔向导组成的「韩国之路」新路线登山队在大本营等待天气好转时遭遇猛烈暴风雪及雪崩/山体崩塌，营地全毁。10 月 13 日直升机发现 8 具遗体，14 日寻获全部 9 具；1 名因病留在山下村庄的韩国队员幸存。遇难者包括首个无氧速登 14 座 8,000 m 峰的韩国登山家金昌镐（Kim Chang-ho）。",
+      "impact": "9 人全部遇难（5 名韩国人、4 名尼泊尔向导），是尼泊尔自 2015 年以来最严重的登山事故之一。",
+      "deaths": 9,
+      "sourceCount": 4,
+      "heat": 3,
+      "authority": "尼泊尔警方、中国新闻社、澎湃新闻/环球时报、CNN、The Korea Times",
+      "dedupNote": "与 2018 年库内色东普沟冰崩碎屑流堵江事件、2019 年安纳普尔纳大本营雪崩均为不同年份/地点；与 2014 安纳普尔纳暴风雪雪崩亦不同年。",
+      "sources": [
+        {
+          "name": "中国新闻网：9名登山者在尼泊尔因暴风雪遇难（2018-10-13）",
+          "url": "https://m.chinanews.com/wap/detail/cht/zw/8649027.shtml"
+        },
+        {
+          "name": "澎湃新闻/环球时报：韩国登山队在喜马拉雅山不幸全体遇难（2018-10）",
+          "url": "https://m.thepaper.cn/rss_newsDetail_2534282"
+        },
+        {
+          "name": "搜狗百科：10·12韩国登山队遇难事件",
+          "url": "https://baike.sogou.com/v176545830.htm"
+        }
+      ]
     }
   ]
 };

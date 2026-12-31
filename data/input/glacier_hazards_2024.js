@@ -9,8 +9,8 @@
 window.GLACIER_EVENTS_2024 = {
   year: 2024,
   generatedAt: "2026-11-28",
-  scope: "2024-01-01 至 2024-12-31 全球冰川/冰岩/冰湖相关灾害事件",
-  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2024-01-01 before:2025-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除普通雪崩与非冰川相关洪水。与 2023/2025/2026 数据集分库存放，网页端按年份切换。",
+  scope: "2024-01-01 至 2024-12-31 全球冰川/冰岩/冰湖/雪崩相关灾害事件（2026-12-31 起纳入重大雪崩）",
+  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2024-01-01 before:2025-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。2026-12-31 按统一放宽口径回溯补录重大雪崩（死亡 ≥3 人，或死亡 ≥1 且涉及集体营地/军事单位/标志性高山事故、重大设施损毁），按「地点+日期+机制」与冰川型事件统一去重；同轮多村/多峰按独立点位与伤亡分别计数，伤亡取权威最终口径并保留早期确认数演进；不穷举散发的单人滑雪/徒步事故。与 2023/2025/2026 数据集分库存放，网页端按年份切换。",
   events: [
     {
       id: "NP-BIRENDRA-20240421",
@@ -323,6 +323,57 @@ window.GLACIER_EVENTS_2024 = {
         {name: "Phys.org：One of world's largest glacier floods triggered in Greenland（2024-12-12）", url: "https://phys.org/news/2024-12-world-largest-glacier-triggered-greenland.html"},
         {name: "University of Copenhagen：One of the world's largest glacier floods（新闻稿）", url: "https://www.ku.dk/english/"},
         {name: "Aslak Grinsted（Bluesky）：Catalina lake 3.4 km³ / 7200 m³/s 实时观测记录", url: "https://bsky.app/profile/glaciology.net/post/3ld4aea6jfc2w"}
+      ]
+    },
+    {
+      id: "CH-ZERMATT-20240402",
+      date: "2024-04-02",
+      dateText: "2024-04-02 约 14:00（瑞士当地时间）",
+      name: "瑞士采尔马特 Riffelberg 雪崩",
+      place: "瑞士瓦莱州采尔马特（Zermatt）Riffelberg 野雪区，马特洪峰下方",
+      country: "瑞士",
+      lat: 46.0,
+      lng: 7.75,
+      coordNote: "Riffelberg 近似坐标（采尔马特上方）",
+      type: "离道滑雪区（off-piste）板雪崩",
+      category: "snow_avalanche",
+      process: "2024 年 4 月 2 日下午约 14:00，采尔马特 Riffelberg 马特洪峰下方一处离道滑雪区发生雪崩，4 人被卷入。近期强降雪与大风使瓦莱州雪崩风险显著升高；瓦莱州警方出动救援，1 名 20 岁瑞士男子重伤直升机送医。",
+      impact: "3 人死亡：1 名 15 岁美国高中生（Alex Beiga）、1 名 25 岁加拿大女性、1 名 58 岁瑞士男性；1 人重伤。SLF 统计 2023/24 冬季瑞士共 14 人死于 12 起雪崩事故。",
+      volumeM3: null,
+      deaths: 3,
+      sourceCount: 4,
+      heat: 3,
+      authority: "瓦莱州警方、AP、Sky News、中国日报香港版、WSL-SLF",
+      dedupNote: "与 2024-12-23 瑞士 Arosa 单人雪崩（1 死，未达回溯门槛）及 2024 年库内冰塔崩塌/冰川型事件点位不同。",
+      sources: [
+        {name: "China Daily HK：Three killed in avalanche near Swiss resort of Zermatt（AP）", url: "https://www.chinadailyhk.com/article/383762"},
+        {name: "Sky News：US teenager among three killed in Swiss Alps avalanche（2024-04-02）", url: "https://news.sky.com/story/us-teenager-among-three-killed-in-swiss-alps-avalanche-13106524"},
+        {name: "Chicago Tribune：Naperville Central student killed in Swiss avalanche（2024-04-03）", url: "https://www.chicagotribune.com/2024/04/03/naperville-central-student-dies-in-avalanche-during-spring-break-ski-trip-in-switzerland/"}
+      ]
+    },
+    {
+      id: "IN-GULMARG-20240222",
+      date: "2024-02-22",
+      dateText: "2024-02-22（印控克什米尔 Gulmarg）",
+      name: "印控克什米尔 Gulmarg Kongdoori 滑雪区雪崩",
+      place: "印度控制的克什米尔古尔马尔格（Gulmarg）Kongdoori 滑雪区山峰",
+      country: "印度",
+      lat: 34.05,
+      lng: 74.35,
+      coordNote: "Gulmarg 近似坐标 34.05, 74.35",
+      type: "强降雪后野雪滑雪雪崩",
+      category: "snow_avalanche",
+      process: "2024 年 2 月 22 日，Gulmarg 一周内降雪约 1.5 m、当局已发布雪崩预警后，Kongdoori 一带发生雪崩，掩埋多名外国滑雪者；救援队救出 6 人（含向导），1 名俄罗斯滑雪者遇难。",
+      impact: "1 名俄罗斯滑雪者死亡，6 人获救（轻伤）；路透指出自 2021 年以来印度喜马拉雅雪崩已致逾 120 人死亡，并提及 2023 年 2 月同一区域 2 名波兰滑雪者遇难。",
+      volumeM3: null,
+      deaths: 1,
+      sourceCount: 3,
+      heat: 2,
+      authority: "古尔马尔格发展局（GDA）、路透社、The Straits Times",
+      dedupNote: "与 2026 年放宽口径后收录的 1 死集体/高关注雪崩同尺度；与 2022 年同区域 2 名波兰滑雪者事故（缺精确日期、未单列）不重复。",
+      sources: [
+        {name: "Reuters / The Star：Avalanche in Indian Kashmir kills one foreign skier, traps several others（2024-02-22）", url: "https://www.thestar.com.my/aseanplus/aseanplus-news/2024/02/22/avalanche-in-indian-kashmir-kills-one-foreign-skier-traps-several-others"},
+        {name: "The Straits Times：Avalanche in India's Kashmir leaves one Russian skier dead; 6 rescued", url: "https://www.straitstimes.com/asia/avalanche-in-indian-kashmir-kills-one-foreign-skier-traps-several-others"}
       ]
     }
   ]

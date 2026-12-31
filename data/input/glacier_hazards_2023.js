@@ -8,8 +8,8 @@
 window.GLACIER_EVENTS_2023 = {
   year: 2023,
   generatedAt: "2026-11-28",
-  scope: "2023-01-01 至 2023-12-31 全球冰川/冰岩/冰湖相关灾害事件",
-  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2023-01-01 before:2024-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除普通雪崩与非冰川相关洪水。与 2024/2025/2026 数据集分库存放，网页端按年份切换。",
+  scope: "2023-01-01 至 2023-12-31 全球冰川/冰岩/冰湖/雪崩相关灾害事件（2026-12-31 起纳入重大雪崩）",
+  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2023-01-01 before:2024-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。2026-12-31 按统一放宽口径回溯补录重大雪崩（死亡 ≥3 人，或死亡 ≥1 且涉及集体营地/军事单位/标志性高山事故、重大设施损毁），按「地点+日期+机制」与冰川型事件统一去重；同轮多村/多峰按独立点位与伤亡分别计数，伤亡取权威最终口径并保留早期确认数演进；不穷举散发的单人滑雪/徒步事故。与 2024/2025/2026 数据集分库存放，网页端按年份切换。",
   events: [
     {
       id: "IN-SOUTHLHONAK-20231003",
@@ -179,6 +179,84 @@ window.GLACIER_EVENTS_2023 = {
       sources: [
         {name: "Science：A rock-ice avalanche and tsunami in Dickson Fjord, Greenland（2024，DOI 10.1126/science.adi8145）", url: "https://doi.org/10.1126/science.adi8145"},
         {name: "GEUS：Dickson Fjord landslide-tsunami 2023", url: "https://www.geus.dk/"}
+      ]
+    },
+    {
+      id: "AT-ALPS-20230203",
+      date: "2023-02-03",
+      dateText: "2023-02-03 至 02-05（奥地利蒂罗尔/福拉尔贝格及意大利南蒂罗尔）",
+      name: "2023年2月奥地利—意大利阿尔卑斯山区系列雪崩",
+      place: "奥地利西部蒂罗尔州（厄茨塔尔山谷、齐勒河谷、小瓦尔瑟河谷）与福拉尔贝格州、意大利南蒂罗尔利莫山口附近",
+      country: "奥地利 / 意大利",
+      lat: 47.2,
+      lng: 10.8,
+      coordNote: "蒂罗尔州西部近似中心；同轮跨国多山谷雪崩，误差可能数十公里",
+      type: "持续强降雪与大风 → 野雪区多起雪崩",
+      category: "snow_avalanche",
+      process: "2023 年 2 月 3 日起，奥地利西部持续强降雪与大风使雪崩风险升至 4 级（5 级制），蒂罗尔州控制中心单周六即收到 30 起雪崩报告。厄茨塔尔山谷一名 32 岁中国滑雪者离开标记雪道拍摄视频时触发约 150 m 宽雪崩遇难；齐勒河谷一名 17 岁新西兰滑雪冠军 Will Cousins 遇难；另有一名铲雪车司机、一名 55 岁德国男子及意大利南蒂罗尔一名 31 岁德国女子等遇难。",
+      impact: "奥地利 8 人死亡（新华社 2-5 口径，含 1 名中国公民），连同意大利南蒂罗尔 1 死合计 9 死（AP/参考消息；部分综合报道称 11 死）；中国驻奥地利大使馆 2 月 5 日确认中国公民遇难并发布安全提醒。",
+      volumeM3: null,
+      deaths: 9,
+      sourceCount: 5,
+      heat: 3,
+      authority: "奥地利警方、中国驻奥地利大使馆、新华社、AP/参考消息、杭州网综合",
+      dedupNote: "与 2022-02-04 奥地利系列雪崩相隔一年，属不同冬季事件；与 2023-04-09 Armancette 冰川崩塌（已入库）地点与机制不同。",
+      sources: [
+        {name: "新华社/央视网：奥地利发生多次雪崩致8人死亡（含1名中国公民，2023-02-05）", url: "https://big5.cctv.com/gate/big5/news.cctv.com/2023/02/06/ARTI9VwXkWTGIQDXpbjM1iKn230206.shtml"},
+        {name: "参考消息/腾讯新闻：阿尔卑斯山区遭遇强降雪，意大利、奥地利发生多起雪崩已致9人死亡（2023-02-06）", url: "https://news.qq.com/rain/a/20230206A03JRX00"},
+        {name: "百度百科：2·3阿尔卑斯山区雪崩", url: "https://baike.baidu.com/item/2%C2%B73%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E5%B1%B1%E5%8C%BA%E9%9B%AA%E5%B4%A9/62641432"}
+      ]
+    },
+    {
+      id: "PK-SHOUNTER-20230527",
+      date: "2023-05-27",
+      dateText: "2023-05-26 深夜至 05-27 凌晨（巴基斯坦当地时间）",
+      name: "巴基斯坦 Shounter Pass 游牧民雪崩",
+      place: "巴基斯坦吉尔吉特-巴尔蒂斯坦 Astore 县 Shounter Pass（4,420 m）Chambeli 一带，连接阿扎德克什米尔",
+      country: "巴基斯坦",
+      lat: 34.85,
+      lng: 74.55,
+      coordNote: "Shounter Pass 近似坐标；海拔 4,420 m（路透/AP）",
+      type: "强降雨与晚季降雪触发雪崩掩埋游牧队伍",
+      category: "snow_avalanche",
+      process: "2023 年 5 月 26 日深夜至 27 日凌晨，一支将山羊群从阿扎德克什米尔 Kel 赶往 Astore 夏季牧场、以旁遮普游牧民为主的队伍在 Shounter Pass Chambeli 一带遭雪崩掩埋。两架军用直升机与当地救援队在 4,270–4,420 m 复杂地形中施救，地区政府宣布医院进入紧急状态。",
+      impact: "11 人死亡（含 4 名妇女与 1 名 4 岁男童），13–25 人受伤（路透 13 伤、AP 25 伤）；巴总理夏巴兹·谢里夫称此类事件与气候变化导致的降雪模式推迟有关。",
+      volumeM3: null,
+      deaths: 11,
+      sourceCount: 4,
+      heat: 3,
+      authority: "巴基斯坦国家灾害管理局（NDMA）、吉尔吉特-巴尔蒂斯坦信息部、路透社、AP、EFE",
+      dedupNote: "与 2026-12-27 同县 Astore 雪崩（IN-GUREZ/PK-ASTORE-20261227）年份不同；与 2023 年 Shishper GLOF（已入库）地点与机制均不同。",
+      sources: [
+        {name: "Reuters：Avalanche in northern Pakistan kills 11 members of nomadic tribe（2023-05-27）", url: "https://www.reuters.com/world/asia-pacific/avalanche-kills-11-members-nomadic-tribe-northern-pakistan-2023-05-27/"},
+        {name: "AP / CTV News：Avalanche kills 11 members of nomadic tribe in northern Pakistan（2023-05-27）", url: "https://www.ctvnews.ca/climate-and-environment/article/avalanche-in-northern-pakistan-kills-11-members-of-nomadic-tribe"},
+        {name: "EFE：Shounter Pass avalanche in northern Pakistan kills 11（2023-05-28）", url: "https://pre.efe.com/en/latest-news/2023-05-28/shounter-pass-avalanche-in-northern-pakistan-kills-11/"}
+      ]
+    },
+    {
+      id: "CN-XISHABANGMA-20231007",
+      date: "2023-10-07",
+      dateText: "2023-10-07 下午（西藏自治区日喀则市聂拉木县）",
+      name: "中国西藏希夏邦马峰 10·7 登山雪崩",
+      place: "中国西藏自治区日喀则市聂拉木县希夏邦马峰（8,027 m）海拔约 7,600 m 与 8,000 m 处",
+      country: "中国",
+      lat: 28.35,
+      lng: 85.78,
+      coordNote: "希夏邦马峰近似坐标 28°21′N, 85°47′E；雪崩发生于高海拔登山线路",
+      type: "高海拔登山雪崩",
+      category: "snow_avalanche",
+      process: "2023 年 10 月 7 日下午，希夏邦马峰海拔 7,600 余米与 8,000 m 处发生雪崩，登山者被卷入。西藏自治区体育局随即暂停该峰登山活动并组织救援；重伤者伤情稳定，其余登山者有序下撤至大本营，轻伤者与重伤者分别于 10 月 9 日、10 日经吉隆口岸返回尼泊尔。",
+      impact: "2 人遇难（1 名美国籍、1 名尼泊尔籍登山者）、2 人失踪（1 美、1 尼）、1 名尼泊尔籍登山者重伤。",
+      volumeM3: null,
+      deaths: 2,
+      sourceCount: 4,
+      heat: 3,
+      authority: "西藏自治区体育局、央视新闻、中国新闻网、央广网、光明网",
+      dedupNote: "与 2026 年吉隆—拉苏瓦 8·26 冰岩崩级联灾害不同年份与机制；本条为高海拔登山积雪型雪崩。",
+      sources: [
+        {name: "中国新闻网：西藏希夏邦马峰发生雪崩 登山者2人遇难2人失踪1人重伤（2023-10-07）", url: "https://m.chinanews.com/wap/detail/cht/zw/10090534.shtml"},
+        {name: "央广网/央视新闻：西藏希夏邦马峰发生雪崩（2023-10-08）", url: "https://news.cnr.cn/native/gd/20231008/t20231008_526443553.shtml"},
+        {name: "百度百科：10·7希夏邦马峰雪崩", url: "https://baike.baidu.com/item/10%C2%B77%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%E9%9B%AA%E5%B4%A9/63565202"}
       ]
     }
   ]

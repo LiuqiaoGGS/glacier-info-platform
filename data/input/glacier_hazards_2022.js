@@ -8,8 +8,8 @@
 window.GLACIER_EVENTS_2022 = {
   year: 2022,
   generatedAt: "2026-11-29",
-  scope: "2022-01-01 至 2022-12-31 全球冰川/冰岩/冰湖相关灾害事件",
-  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2022-01-01 before:2023-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除普通雪崩与非冰川相关洪水、纯风险评估/诉讼/科普报道（如 Huaraz Palcacocha 气候诉讼）。与 2020/2021/2023/2024/2025/2026 数据集分库存放，网页端按年份切换。",
+  scope: "2022-01-01 至 2022-12-31 全球冰川/冰岩/冰湖/雪崩相关灾害事件（2026-12-31 起纳入重大雪崩）",
+  methodology: "按全球主要冰川作用山区 A–H 八分区独立检索（after:2022-01-01 before:2023-01-01），每组至少 1 次，通用词仅作补充；对命中事件逐条核验权威来源、坐标、伤亡与机制，同一事件多家报道合并。排除非冰川相关洪水、纯风险评估/诉讼/科普报道（如 Huaraz Palcacocha 气候诉讼）。2026-12-31 按统一放宽口径回溯补录重大雪崩（死亡 ≥3 人，或死亡 ≥1 且涉及集体营地/军事单位/标志性高山事故、重大设施损毁），按「地点+日期+机制」与冰川型事件统一去重；同轮多村/多峰按独立点位与伤亡分别计数，伤亡取权威最终口径并保留早期确认数演进；不穷举散发的单人滑雪/徒步事故。与 2020/2021/2023/2024/2025/2026 数据集分库存放，网页端按年份切换。",
   events: [
     {
       id: "CH-GRANDCOMBIN-20220527",
@@ -132,6 +132,108 @@ window.GLACIER_EVENTS_2022 = {
       dedupNote: "Google Scholar 检索触发补录。论文记录北湖 1993/2002/2012/2022 四次溃决：GlaHaz 融合库已有 GlaHaz-04518（Lake North, 2002-09）与 GlaHaz-04519/04520（Lake South, 2003/2007），但无 2022 年事件，七个年份库亦无；本条仅补 2022-09 北湖事件，不拆分同湖历史溃决。1993/2012 属 2020 年前事件，当前七年库不覆盖，留待人工决定是否扩展年份范围。与冰岛 Grímsvötn jökulhlaup（IS-GRIMSVOTN-20211124/20221004）机制不同（冰坝湖而非火山冰下湖），不合并。",
       sources: [
         {name: "Nature Communications：Cyclical high-magnitude lake drainage slows Greenland ice sheet motion（Wang et al., 2026-11-24，DOI 10.1038/s41467-026-79659-3）", url: "https://doi.org/10.1038/s41467-026-79659-3"}
+      ]
+    },
+    {
+      id: "CN-ZANGNAN-20220206",
+      date: "2022-02-06",
+      dateText: "2022-02-06 上午（中国藏南地区，海拔约 4,420 m）",
+      name: "中国藏南地区西卡门一带印度巡逻队雪崩",
+      place: "中国藏南地区（印方所谓「阿鲁纳恰尔邦」西卡门地区），海拔约 4,200–4,420 m 高海拔巡逻线",
+      country: "中国",
+      lat: 28.6,
+      lng: 94.6,
+      coordNote: "中国藏南西卡门地区近似坐标；公开报道未给出精确点位，误差可能数公里",
+      type: "持续大风雪触发高海拔巡逻队雪崩",
+      category: "snow_avalanche",
+      process: "2022 年 2 月 6 日上午，7 名印度陆军巡逻队员在中国藏南地区海拔 4,200 m 以上区域执勤时遭遇雪崩失踪。印军出动专业搜救队空运现场，2 月 8 日确认找到全部 7 具遗体，无一生还。",
+      impact: "7 名印度士兵全部遇难；当地政府向每名遇难者家属发放 40 万卢比抚恤金。",
+      volumeM3: null,
+      deaths: 7,
+      sourceCount: 3,
+      heat: 2,
+      authority: "印度陆军声明、人民日报客户端/《印度快报》、文汇报",
+      dedupNote: "与 2016 年锡亚琴冰川印军基地雪崩、2019 年锡亚琴巡逻队雪崩均为不同年份与点位；名称按中国官方地理表述。",
+      sources: [
+        {name: "人民日报客户端：印媒·6日在巡逻时遭遇雪崩的7名士兵已被确认全部死亡（2022-02-08）", url: "https://www.peopleapp.com/rmharticle/30026346361"},
+        {name: "文汇报/网易：印媒·7名在藏南地区遭遇雪崩的印度士兵已被确认全部死亡", url: "https://www.163.com/dy/article/GVQ5OE1P05506BEH.html"}
+      ]
+    },
+    {
+      id: "AT-TYROL-20220204",
+      date: "2022-02-04",
+      dateText: "2022-02-04 至 02-06（奥地利蒂罗尔州及福拉尔贝格州）",
+      name: "奥地利蒂罗尔/福拉尔贝格 2·4 系列雪崩",
+      place: "奥地利蒂罗尔州 Ischgl/Spiss（近瑞士边境）、Auffach、Schmirn 及福拉尔贝格州多地",
+      country: "奥地利",
+      lat: 47.0,
+      lng: 10.3,
+      coordNote: "蒂罗尔州西部近似中心；同轮覆盖多山谷，误差可能数十公里",
+      type: "强降雪后回暖 → 野雪区多起雪板雪崩",
+      category: "snow_avalanche",
+      process: "2022 年 2 月 4—6 日，奥地利西部遭遇异常降雪，随后回暖触发逾 100 起雪崩（蒂罗尔州称需 70 次救援干预，态势「史无前例」）。2 月 4 日 Spiss/Ischgl 一带 1 名奥地利高山向导与 4 名瑞典滑雪者被埋遇难（仅 1 人幸存报警），同日 Auffach 一对 60/61 岁奥地利夫妇在越野滑雪时遇难；2 月 5 日 Schmirn 一名 58 岁当地人遇难、4 伤；同日福拉尔贝格另 1 名 43 岁滑雪者遇难。",
+      impact: "2 月 4—6 日累计 9 人死亡（路透 2-5 报两天 8 死，France 24 2-6 报三天 9 死）、多人受伤；瑞士同期亦有多起致命雪崩。",
+      volumeM3: null,
+      deaths: 9,
+      sourceCount: 3,
+      heat: 3,
+      authority: "蒂罗尔州救援控制中心、奥地利警方、路透社、France 24/AP",
+      dedupNote: "与 2023-02-03 奥地利/意大利阿尔卑斯系列雪崩、2021 年 Lackenspitze 雪崩均不同年份与日期。",
+      sources: [
+        {name: "Reuters：Eight killed in two days after third deadly avalanche hits Austria（2022-02-05）", url: "https://www.reuters.com/world/europe/two-skiers-killed-second-deadly-avalanche-austria-2022-02-05/"},
+        {name: "France 24 / AP：Nine killed in three days as a hundred avalanches hit Austria（2022-02-06）", url: "http://iphone.france24.com/en/europe/20220207-nine-killed-in-three-days-as-a-hundred-avalanches-hit-austria"}
+      ]
+    },
+    {
+      id: "NP-MANASLU-20220926",
+      date: "2022-09-26",
+      dateText: "2022-09-26 11:30 左右（尼泊尔当地时间）",
+      name: "尼泊尔马纳斯鲁峰 9·26 登山雪崩",
+      place: "尼泊尔廓尔喀县马纳斯鲁峰（8,163 m）第 3 营地（约 6,700 m）与第 4 营地（约 7,360 m）之间及大本营一带",
+      country: "尼泊尔",
+      lat: 28.55,
+      lng: 84.56,
+      coordNote: "马纳斯鲁峰近似坐标 28°33′N, 84°33′E",
+      type: "高海拔营地间雪崩",
+      category: "snow_avalanche",
+      process: "2022 年 9 月 26 日上午约 11:30，马纳斯鲁峰 C3 与 C4 之间发生雪崩，并波及大本营一带；9 月 23 日该峰已有小规模雪崩。事发时 38 支登山队共 404 人持秋季许可，Simrik Air、Kailash Air、Heli Everest 等直升机参与救援但受恶劣天气阻碍。",
+      impact: "2 人死亡（含尼泊尔向导 Anup Rai，34 岁；早期 1 死），12–15 人受伤（5 人重伤），另有十余人一度失联，后 12 名失踪者全部获救。",
+      volumeM3: null,
+      deaths: 2,
+      sourceCount: 4,
+      heat: 3,
+      authority: "廓尔喀县警方、尼泊尔旅游局、The Himalayan Times、中国报/加德满都邮报、央视新闻",
+      dedupNote: "与 2024-04-21 同峰 Birendra Tal 冰崩涌浪漫顶（已入库，非溃坝型）为不同年份、位置与机制；不入 2024 库。",
+      sources: [
+        {name: "The Himalayan Times：Manaslu Avalanche Update（Anup Rai 死亡、12 伤）", url: "https://thehimalayantimes.com/nepal/manaslu-avalanche-update-one-of-five-critically-injured-dead-another-evacuated-from-camp-iii"},
+        {name: "The Himalayan Times：Avalanche victim's body airlifted to Kathmandu（2022-09-27）", url: "https://thehimalayantimes.com/ampArticle/1015484"},
+        {name: "中国报：世界第八高峰大雪崩 2死 数十人活埋（2022-09-26）", url: "https://www.chinapress.com.my/20220926/%E4%B8%96%E7%95%8C%E7%AC%AC%E5%85%AB%E9%AB%98%E5%B3%B0%E5%A4%A7%E9%9B%AA%E5%B4%A9-2%E6%AD%BB%E6%95%B0%E5%8D%81%E4%BA%BA%E6%B4%BB%E5%9F%8B/"}
+      ]
+    },
+    {
+      id: "IN-DRAUPADI-20221004",
+      date: "2022-10-04",
+      dateText: "2022-10-04 08:45（印度当地时间）",
+      name: "印度北阿肯德邦 Draupadi ka Danda II 峰登山训练队雪崩",
+      place: "印度北阿肯德邦 Uttarkashi 县加瓦尔喜马拉雅甘哥特利山脉 Draupadi ka Danda II 峰（5,670 m）近顶区",
+      country: "印度",
+      lat: 30.9,
+      lng: 79.1,
+      coordNote: "Draupadi ka Danda II 峰近似位置，公开报道未给出精确经纬度，误差可能数公里",
+      type: "登山训练队遭大规模板雪崩并坠入冰裂缝",
+      category: "snow_avalanche",
+      process: "2022 年 10 月 4 日 8:45，尼赫鲁登山研究所（NIM）34 名学员与 7 名教官共 41 人从 5,670 m 峰顶下撤途中，在距峰顶 50–100 m 处遭遇雪崩并被绳索拖入冰裂缝。印度空军、国家灾难响应部队与陆军持续搜救 4 天，恶劣天气一度中断搜索。",
+      impact: "最终确认 26 人死亡（24 名学员、2 名教官，VOA/AFP 10-7；早期 10 死、3 失踪，百度百科记 16 死约 15 失踪），32 人获救；为印度登山训练史上最严重雪崩事故。",
+      volumeM3: null,
+      deaths: 26,
+      sourceCount: 5,
+      heat: 3,
+      authority: "尼赫鲁登山研究所、北阿肯德邦灾害管理局、AFP/VOA、CNN、百度百科",
+      dedupNote: "Wikipedia 死亡数列表记为「2022 Uttarakhand avalanche 27 死」，与 AFP 26 死 3 失踪口径存在 1 人差异；主值采用可逐项拆分的 26 具遗体口径并保留其他来源演进。与 2021-04-23 尼蒂河谷雪崩、2025-02-28 BRO 营地雪崩均为不同年份与点位。",
+      sources: [
+        {name: "VOA / AFP：Death Toll in Indian Himalayas Avalanche Rises to 26（2022-10-07）", url: "https://voa.gov/a/death-toll-in-indian-himalayas-avalanche-rises-to-26/6781383.html"},
+        {name: "CNN：Avalanche kills at least 4 mountaineers in Indian Himalayas（2022-10-05）", url: "https://us.cnn.com/2022/10/05/asia/india-himalayas-avalanche-uttarakhand-intl-hnk/index.html"},
+        {name: "百度百科：10·4印度北阿肯德邦雪崩事故", url: "https://baike.baidu.com/item/10%C2%B74%E5%8D%B0%E5%BA%A6%E5%8C%97%E9%98%BF%E8%82%AF%E5%BE%B7%E9%82%A6%E9%9B%AA%E5%B4%A9%E4%BA%8B%E6%95%85/62050549"}
       ]
     }
   ]

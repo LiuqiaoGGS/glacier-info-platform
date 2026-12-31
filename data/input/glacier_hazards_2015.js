@@ -93,6 +93,40 @@ window.GLACIER_EVENTS_2015 = {
           "url": "http://www.mwr.gov.cn/zzsc/tjgb/zgshzhgb/2015/files/basic-html/page80.html"
         }
       ]
+    },
+    {
+      "id": "AF-PANJSHIR-20150224",
+      "date": "2015-02-24",
+      "dateText": "2015-02-24 夜间至 02-28（阿富汗潘杰希尔省）",
+      "name": "阿富汗潘杰希尔省连续雪崩",
+      "place": "阿富汗东部潘杰希尔省（Panjshir）山区村落",
+      "country": "阿富汗",
+      "lat": 35.25,
+      "lng": 69.5,
+      "coordNote": "潘杰希尔河谷近似坐标 35.25, 69.50；多村连续雪崩，误差可能数十公里",
+      "type": "暴风雪触发多村连续雪崩",
+      "category": "snow_avalanche",
+      "process": "2015 年 2 月 24 日夜间起，强暴风雪导致潘杰希尔省近 1 m 积雪并引发连续雪崩，掩埋山区房屋；阿富汗政府调派约千名军人救援，但厚重积雪阻断道路。GLIDE 编号 AV-2015-000016-AFG。",
+      "impact": "政府最终口径 308 人死亡、187 人受伤、4,776 栋房屋完全损毁（ADRC/ECHO 2015-03-06；Wikipedia/中文百科记 ≥310 死、129 伤）；为阿富汗近 30 年最严重雪崩灾害。",
+      "deaths": 308,
+      "sourceCount": 4,
+      "heat": 3,
+      "authority": "阿富汗政府、ECHO、ADRC（GLIDE AV-2015-000016-AFG）、新华社、Wikipedia",
+      "dedupNote": "与 2010 年萨朗山口雪崩、2012 年努里斯坦雪崩、2017 年阿巴边境系列雪崩均为不同年份与点位；与 2015 年珠峰地震雪崩（已入库）国家与机制不同。",
+      "sources": [
+        {
+          "name": "ADRC / ECHO：Afghanistan Snow Avalanche 2015/02/25（308 死、187 伤、4,776 房全毁）",
+          "url": "https://www.adrc.asia/view_disaster_en.php?NationCode=&Lang=en&Key=1949"
+        },
+        {
+          "name": "新华网专题：阿富汗雪崩（2015-02 系列报道）",
+          "url": "https://www.xinhuanet.com/topicnews/201702/0053.htm"
+        },
+        {
+          "name": "百度百科：2015年阿富汗雪崩",
+          "url": "https://baike.baidu.com/item/2015%E5%B9%B4%E9%98%BF%E5%AF%8C%E6%B1%97%E9%9B%AA%E5%B4%A9/17012802"
+        }
+      ]
     }
   ]
 };

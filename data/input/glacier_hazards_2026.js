@@ -3,14 +3,16 @@
  *   同日 Google News 频道再检索新增：奥地利 Stubai 冰川雪崩致死、新西兰 Aoraki 冰川区雪崩，
  *   并补充不丹 Sintaphu GLOF 的 11-06 次生湖溃决后续）
  * 说明：同一事件的多家报道已合并，以官方机构 / 通讯社 / 权威百科为准。
+ * 2026-12-31 口径放宽：在冰川/冰缘灾害基础上，纳入纯积雪型雪崩（含人员伤亡或重大设施损毁的实发事件）；
+ *   历史口径下被过滤的 12 月印控克什米尔、拉达克、巴基斯坦 Astore 与加拿大 BC 雪崩已按同口径补录。
  * heat（热度）依据本轮检索中独立报道来源数量分档：
  *   1: 1 条  2: 2-3 条  3: 4-6 条  4: 7-12 条  5: >12 条
  */
 window.GLACIER_EVENTS_2026 = {
   year: 2026,
   generatedAt: "2026-11-27",
-  scope: "2026-01-01 至 2026-11-27 全球冰川/冰岩/冰湖相关灾害事件",
-  methodology: "Google 风格多轮检索 glacier hazards / GLOF / ice avalanche 等关键词，并以 Google News 频道（tbm=nws）复核 2026-11 新增事件；按事件合并重复报道；优先采用 Reuters、AP、官方机构（NDRRMA、NCHM、NDMA、NWS、NPS、USGS、ICIMOD）与百科全书的最终统计；热度按独立来源数分档。坐标为地点近似定位，灾害源区坐标误差可能为数公里。",
+  scope: "2026-01-01 至 2026-12-31 全球冰川/冰岩/冰湖/雪崩相关灾害事件（2026-12-31 起纳入纯积雪型雪崩）",
+  methodology: "Google 风格多轮检索 glacier hazards / GLOF / ice avalanche 等关键词，并以 Google News 频道（tbm=nws）复核 2026-11 新增事件；按事件合并重复报道；优先采用 Reuters、AP、官方机构（NDRRMA、NCHM、NDMA、NWS、NPS、USGS、ICIMOD）与百科全书的最终统计；热度按独立来源数分档。2026-12-31 起放宽口径纳入纯积雪型雪崩，按「地点+日期+机制」与冰川型事件统一去重，同轮多村雪崩按独立点位/伤亡分别计数，伤亡取权威最终口径并保留早期确认数演进。坐标为地点近似定位，灾害源区坐标误差可能为数公里。",
   events: [
     {
       id: "NP-RASUWA-20260826",
@@ -365,7 +367,7 @@ window.GLACIER_EVENTS_2026 = {
       sourceCount: 8,
       heat: 4,
       authority: "巴基斯坦开伯尔-普什图省 Rescue 1122（总干事 Dr Khateer Ahmad、斯瓦特发言人 Niaz Khan）、Upper Swat Development Authority (USDA)、PDMA KP 12-21 情势报告、Upper Swat 副专员 Shehryar Qamar（Section 144 管制）、PMD 气象预警；QOM News、Pakistan Today、TNN English、BurakDigital、Nukta",
-      dedupNote: "新事件，按地点+日期+机制去重：2026 事件库内巴基斯坦仅有吉尔吉特-巴尔蒂斯坦 Ghizer（07-08）与 Hispar（06-05）两起 GLOF，本起位于开伯尔-普什图省斯瓦特县、为冰川区崩塌/雪崩，地点、日期、机制均不同。QOM News 两篇为同一事件的不同报道阶段，Pakistan Today/TNN/BurakDigital 所述 Lal Glacier、Osho Baluga、Paloga—Matiltan 均为 12-20 Ushu 谷同一强降雪引发的冰川区崩塌/雪崩序列，合并计 1 起；媒体在『glacier collapse』与『avalanche』表述上不一致，按冰川区冰体/积雪崩塌收录并注明措辞差异，与纯野外登山雪崩（非冰川机制）区分。同日 Malam Jabba Zero Point 雪崩（12-22 Nukta 更新：5 人被埋、2 人死亡，搜救结束）为滑雪旅游区积雪型雪崩、无冰川机制，与前 12-21 判定一致，不单列、也不并入本事件 2 死统计。12-22 新增 Nukta、Pakistan Today（Paloga Glacier 10 人受阻/PDMA 情势报告）、QOM News（通行管制与 Kalam 25 英寸降雪）三篇权威后续，属同事件属性更新，不新增点位。",
+      dedupNote: "新事件，按地点+日期+机制去重：2026 事件库内巴基斯坦仅有吉尔吉特-巴尔蒂斯坦 Ghizer（07-08）与 Hispar（06-05）两起 GLOF，本起位于开伯尔-普什图省斯瓦特县、为冰川区崩塌/雪崩，地点、日期、机制均不同。QOM News 两篇为同一事件的不同报道阶段，Pakistan Today/TNN/BurakDigital 所述 Lal Glacier、Osho Baluga、Paloga—Matiltan 均为 12-20 Ushu 谷同一强降雪引发的冰川区崩塌/雪崩序列，合并计 1 起；媒体在『glacier collapse』与『avalanche』表述上不一致，按冰川区冰体/积雪崩塌收录并注明措辞差异，与纯野外登山雪崩（非冰川机制）区分。同日 Malam Jabba Zero Point 雪崩（12-22 Nukta 更新：5 人被埋、2 人死亡，搜救结束）为滑雪旅游区积雪型雪崩、无冰川机制，不并入本事件 2 死统计；2026-12-31 口径放宽后已单列为 PK-MALAMJABBA-20261220（2 死），本事件统计仍仅含冰川区崩塌 2 死。12-22 新增 Nukta、Pakistan Today（Paloga Glacier 10 人受阻/PDMA 情势报告）、QOM News（通行管制与 Kalam 25 英寸降雪）三篇权威后续，属同事件属性更新，不新增点位。",
       sources: [
         {name: "QOM News：Ten rescued, two missing after glacier collapse in Kalam", url: "https://www.qom.news/latest/ten-rescued-two-missing-after-glacier-collapse-in-kalam"},
         {name: "QOM News：Tourists trapped after glacier collapse in Kalam, 10 rescued", url: "https://www.qom.news/latest/tourists-trapped-after-glacier-collapse-in-kalam-10-rescued"},
@@ -376,11 +378,288 @@ window.GLACIER_EVENTS_2026 = {
         {name: "Nukta（12-22）：Swat Valley avalanche death toll rises to four（Rescue 1122 发言人 Niaz Khan 复盘 Ushu Baloga 与 Malam Jabba 两起独立雪崩）", url: "https://nukta.com/swat-avalanche-death-toll-four"},
         {name: "QOM News（12-22）：Snowfall isolates Leepa Valley（Kalam 25 英寸降雪、Mahodand Road 2 名居民遇难）", url: "https://www.qom.news/latest/snowfall-isolates-leepa-valley-rain-washes-away-railway-track-in-chaman"}
       ]
+    },
+    {
+      id: "IN-DARMA-20261229",
+      date: "2026-12-29",
+      dateText: "2026-12-29 上午（印度时间）；12-30/31 道路清障与滞留人数更新",
+      name: "印度北阿肯德邦达尔马谷 Chalkham 一带道路侧冰川滑动阻断公路",
+      place: "印度北阿肯德邦皮托拉加尔县 Dharchula 分区 Darma Valley：Chalkham 附近 Sobla–Dhakar 公路，以及 Sanghar、Using nullah、Galthin、Dangyar 路段；邻近 Vyans 谷 Garbyang 附近 Adi Kailash 路",
+      country: "印度",
+      lat: 30.230, lng: 80.550,
+      coordNote: "达尔马谷 Dantu 村附近道路走廊近似位置（Dantu 30.2534/80.5423，海拔约 3,318 m）；Chalkham、Sanghar、Dangyar 等滑冰点无公开精确坐标，源区误差可达数公里",
+      type: "道路侧新形成冰川滑动/冰崩（glacier slide）→ 阻断 Sobla–Dhakar 公路与 Adi Kailash 路",
+      category: "ice_avalanche",
+      process: "PTI 12-29 报道：此前两日强降雪使达尔马谷高处形成多处道路侧新冰川/积冰，12-29 上午 Chalkham 附近一处冰川滑动（glacier slide）阻断连接 Dharchula 分区的 Sobla–Dhakar 公路，Sanghar、Using nullah、Galthin、Dangyar 沿线亦报告冰川滑动；本季已出现五次降雪过程，路边冰川形成与滑动频率上升。邻近 Vyans 谷 Adi Kailash 路线也因新形成冰川滑至 Garbyang 村附近路面而关闭。NDTV 12-29 称 Panchachuli 徒步返程游客夜间被阻于 Chalkham 路段，当地居民协助脱困。Bhaskar English 12-30/31 汇总称『a glacier broke in the Darma Valley』致道路阻断、逾 150 人滞留；The New Indian Express 12-31 报道约 60 名游客（含 1 岁与 7 岁儿童）在 Baling 村滞留近 36 小时，Dharchula 分区行政官（SDM）Ashish Joshi 称共有 5 处雪崩/滑冰阻断路线，其中 3 处已清除，BRO 预计 12-31 下午清除剩余 2 处。",
+      impact: "无人员伤亡报告。12-29 PTI 与 Times Now 报道逾 100 名国内游客滞留于 Dantu、Duktu 两村，由民宿安置且均安全；Bhaskar English 更新为逾 150 人滞留；12-31 The New Indian Express 报道约 60 名游客滞留 Baling 村近 36 小时，遭遇断电、衣物湿透、8 人共用一张床，游客徒手清雪步行约 5 km 抵达庇护点。边境道路组织（BRO）与地方政府联合清障；皮托拉加尔县行政官（DM）Ashish Bhatgai 发布高山旅游与徒步管控警报，暂停 Adi Kailash 朝圣线下 Inner Line Permit 发放，高海拔旅游活动一度中止。",
+      deaths: 0,
+      sourceCount: 6,
+      heat: 2,
+      authority: "PTI（经 The Week / Times Now 转发）、Dharchula 分区行政官 Ashish Joshi、皮托拉加尔县行政官 Ashish Bhatgai、BRO；NDTV、Bhaskar English、The New Indian Express、Vajiram & Ravi、The Times of India",
+      dedupNote: "新事件，按地点+日期+机制去重：2026 事件库内印度仅 8·26 尼泊尔—西藏跨境事件波及印度一侧、无北阿肯德邦达尔马谷点位；2021-02-07 Chamoli Raini 冰岩崩洪水（2021 库）为不同地点与年份。PTI 的『glacier slide』、Bhaskar English 的『a glacier broke』与部分媒体『avalanche』表述指向同一 12-29 Chalkham 路段阻断序列，合并为 1 起；Dantu/Duktu、Baling、Sanghar/Using nullah/Galthin/Dangyar 及 Vyans 谷 Garbyang 属同一轮强降雪引发的路侧冰川滑动群，不另设点位。与同期印控克什米尔/拉达克纯积雪型雪崩为不同机制与不同点位；2026-12-31 口径放宽后后者已按同口径单独收录。",
+      sources: [
+        {name: "PTI（经 The Week，12-29）：Over 100 tourists stranded in Pithoragarh's Darma Valley after glacier slides in Uttarakhand", url: "https://www.theweek.in/wire-updates/national/2026/12/29/over-100-tourists-stranded-in-pithoragarh-s-darma-valley-after-glacier-slides-in-uttarakhand.html"},
+        {name: "Times Now（12-29）：Avalanche Warning For Five Districts In Uttarakhand, Over 100 Tourists Stranded In Pithoragarh's Darma Valley", url: "https://www.timesnownews.com/india/avalanche-warning-for-five-districts-in-uttarakhand-over-100-tourists-stranded-in-pithoragarhs-darma-valley-article-156738551"},
+        {name: "NDTV（12-29）：On Camera, Tourists Forced To Brave Snow As Avalanche Hits Uttarakhand（Chalkham 路段阻断）", url: "https://www.ndtv.com/india-news/on-camera-tourists-forced-to-brave-snow-as-avalanche-hits-uttarakhand-12527977"},
+        {name: "Bhaskar English（12-30/31）：Glacier collapse traps 150 in Uttarakhand", url: "https://www.bhaskarenglish.in/national/news/srinagar-dal-lake-freeze-air-force-rescue-kashmir-ladakh-cold-wave-140141400.html"},
+        {name: "The New Indian Express（12-31）：2 kids among 60 tourists stranded in Uttarakhand hills（Baling 村、SDM Ashish Joshi 清障进展）", url: "https://www.newindianexpress.com/india/2026/Dec/31/2-kids-among-60-tourists-stranded-in-uttarakhand-hills"},
+        {name: "The Times of India：Heavy snowfall blocks roads to Adi Kailash; trekking and tourism activities suspended", url: "https://timesofindia.indiatimes.com/articleshowprint/136686608.cms"}
+      ]
+    },
+    {
+      id: "IN-GUREZ-GGSHEIKH-20261227",
+      date: "2026-12-27",
+      dateText: "2026-12-27 夜（发生时间存 12-26 / 12-27 夜 / 12-28 夜多源差异；12-30 晚幸存者报信、12-31 公开）",
+      name: "印控克什米尔 Gurez 谷 Gund Gul Sheikh 村大规模雪崩掩埋全村",
+      place: "印控克什米尔（印度查谟和克什米尔）Bandipora 县 Gurez 谷 Tulail 分区 Gund Gul Sheikh（GG Sheikh / GiGi Sheikh）村，近印巴实际控制线（LoC），距斯利那加约 140–200 km",
+      country: "印度",
+      lat: 34.700, lng: 74.700,
+      coordNote: "Gurez/Tulail 谷近似坐标；Gurez 谷地约 34.60/74.85、Tulail 位于其北侧，公开报道未给出 Gund Gul Sheikh 村精确经纬度，源区误差可达数公里",
+      type: "强降雪积雪型大规模雪板雪崩 → 掩埋村庄民居与军方设施",
+      category: "snow_avalanche",
+      process: "12 月 25—28 日接连西风扰动袭击印控克什米尔，印度气象局（IMD）记录 Gurez 3—4 天降雪 302—306 cm（近 10 英尺）、Sonamarg 274 cm、Gulmarg 137 cm，为 36 年来 12 月最强雨雪过程；新雪叠在 12 月前期积雪上形成 12—13 英尺不稳定雪层，且 72—96 小时持续补给使雪层来不及固结。国防地理信息研究机构（DGRE）于 12-27 17 时对 Bandipora 2,400 m 以上发布 5 级（最高级）雪崩预警。约 12-27 夜间，大规模积雪型雪崩自村周山坡冲下，掩埋 Gund Gul Sheikh 全村多栋民居及一处印度军方设施；Razdan Top 山口积雪 15—16 英尺、通往 Gurez 道路 6—7 英尺积雪，通信塔损毁致灾情延误数日。12-30 晚一名幸存者徒步约 3 km 抵达有手机信号高处向 Gurez 议员 Nazir Ahmad Gurezi 报信，12-31 方为外界知晓。Gurez MLA 称雪崩或发生于 12-26，中央社引法新社称 12-27 晚，Hindustan Times 称 12-27/28 夜，印度国务部长 Jitendra Singh 称『约两三日前』，本条以 12-27 夜为近似日期并保留多源差异。",
+      impact: "伤亡数字经历明显演进：12-31 早间 PTI/AP/The Hindu 与副首席部长 Surinder Choudhary 通报 28 人死亡、63 人失踪（用户所附微信公众号《突发：印控克什米尔地区发生大规模雪崩，『已造成28人死亡』》即此早期口径）；当日午後印度总理办公室国务部长 Jitendra Singh 向 ANI/路透表示『逾 65 人遇难、遗体搜寻困难』，首席部长 Omar Abdullah 亦称迹象指向约 60 人；J&K 警方现场通报已寻获 31 具遗体、25 人仍失踪、1 名儿童 Suhail 生还，15 人受伤。印度空军成立救援特遣队、截至 12-31 14 时已从 Gurez 转移 36 人，NDRF、陆军、BRO 与警方联合搜救；因持续降雪及直升机旋翼下洗气流可能诱发二次雪崩，空运一度暂停。总理莫迪宣布每名遇难者近亲属 20 万卢比、伤者 5 万卢比补助。本条死亡主值取 65（最新权威口径），并注明 28 死为早期确认数。",
+      deaths: 65,
+      sourceCount: 10,
+      heat: 5,
+      authority: "印度总理办公室国务部长 Jitendra Singh、J&K 首席部长 Omar Abdullah、副首席部长 Surinder Choudhary、J&K 警方、印度空军（IAF）、印度气象局（IMD）/国防地理信息研究机构（DGRE）；新华社、AP、路透、The Hindu、The Indian Express、India Today、Hindustan Times、Firstpost、半岛电视台、中央社、微信公众号",
+      dedupNote: "新事件，按地点+日期+机制去重：2017-01-25 印控克什米尔 Gurez 谷连续雪崩（IN-GUREZ-20170125，24 死）为九年前不同事件；本轮 12-26—30 Gurez/Tulail 谷其他村落雪崩（IN-GUREZ-TULAIL-20261226）、拉达克 Minamarg（IN-MINAMARG-20261226）与 Kupwara Machil 哨所（IN-MACHIL-20261228）为同轮西风扰动下的不同地点、不同事件，伤亡分开统计。28 死 / 63 失踪为 12-31 早间早期确认数，>65 死为当日午後印度中央部级官员口径，按既有规则采权威最终口径并保留演进记录。GG Sheikh、Gund Gul Sheikh、GiGi Sheikh、Gigi Sheikh 为同一村的拼写变体，合并计 1 起。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      sources: [
+        {name: "微信公众号《突发：印控克什米尔地区发生大规模雪崩，\"已造成28人死亡\"》（12-31 早期口径）", url: "https://mp.weixin.qq.com/s/vu7YQTPTTQtmytVBc19dcw"},
+        {name: "新华社英文（12-31）：Over 65 killed as massive avalanche struck Indian-controlled Kashmir", url: "https://english.news.cn/20261231/07588220bd8944689c06e3ec91e6655d/c.html"},
+        {name: "新华社中文（12-31）：印控克什米尔地区雪崩已致超65人死亡", url: "https://news.qq.com/rain/a/20261231A0FFOG00"},
+        {name: "AP（12-31）：At least 28 people killed by avalanche in Himalayan village in Kashmir", url: "https://apnews.com/article/kashmir-avalanche-gurez-village-india-ee2e7bd2c5f334c38507dff66905db9a"},
+        {name: "The Hindu（12-31）：Jammu and Kashmir avalanche LIVE（28 死 63 失踪、IAF 撤离 195 人）", url: "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece"},
+        {name: "The Indian Express（12-31）：Kashmir Gurez Avalanche LIVE（Jitendra Singh >65 死、警方 28 具遗体）", url: "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-live-updates-deaths-omar-abdullah-mehbooba-mufti-11028170/"},
+        {name: "India Today（12-31）：Over 65 dead in Gurez avalanche（31 具遗体、25 失踪、1 儿童生还）", url: "https://www.indiatoday.in/india/story/jammu-and-kashmir-gurez-avalanche-buries-tulail-valley-village-army-base-several-feared-missing-signal-cut-one-of-the-biggest-3072479-2026-12-31"},
+        {name: "Hindustan Times（12-31）：Nearly 10 feet in 4 days: The storm behind Kashmir's avalanches（302 cm 降雪、DGRE 5 级预警）", url: "https://www.hindustantimes.com/india-news/nearly-10-feet-in-4-days-the-storm-behind-kashmirs-avalanches-101798727224311.html"},
+        {name: "Hindustan Times（12-31 LIVE）：31 bodies recovered, 1 child rescued alive（J&K 警方遗体名单、4 级红色预警）", url: "https://www.hindustantimes.com/india-news/jammu-kashmir-gurez-avalanche-live-rescue-operations-bandipora-omar-abdullah-101798703904337.html"},
+        {name: "Firstpost（12-31）：Over 65 feared dead in Gurez avalanche（发生日 12-26 说法、Razdan Top 积雪、救援细节）", url: "https://www.firstpost.com/explainers/over-65-feared-dead-in-gurez-avalanche-kashmirs-history-of-devastating-snow-disasters-14070235.html"}
+      ]
+    },
+    {
+      id: "IN-GUREZ-TULAIL-20261226",
+      date: "2026-12-26",
+      dateText: "2026-12-26 至 12-30 连续雪崩序列（不含 12-27 夜 Gund Gul Sheikh 村事件）",
+      name: "印控克什米尔 Gurez/Tulail 谷 12 月下旬多村连续雪崩",
+      place: "印控克什米尔 Bandipora 县 Gurez 谷 Tulail 分区：Tulail 村、Angaiekoot、Budugam、Majgund、Namrat Achoora 等村落",
+      country: "印度",
+      lat: 34.660, lng: 74.780,
+      coordNote: "Gurez 谷 Tulail 分区近似坐标；各村落无公开精确坐标，误差可达数公里",
+      type: "强降雪积雪型雪崩群 → 掩埋民居、阻断道路",
+      category: "snow_avalanche",
+      process: "12-25—28 持续强降雪期间，Gurez/Tulail 谷多个村庄接连发生积雪型雪崩：12-26 Tulail 谷一处村庄遭雪崩袭击，3 人死亡（含一名妇女与幼童）、8 栋房屋受损，至少 15 人获救；同日 Angaiekoot 村雪崩致 3 人死亡（含 5 岁 Azan Khan、21 岁 Nazeera Banoo、35 岁 Ashaya Begum），7 岁女童 Shuguftta 被埋 4 天后于 12-29/30 寻获遗体；12-27 与 12-28 Budugam、Majgund 一带雪崩再致 4 人死亡（含 21 岁 Usman Amir 与 17 岁 Shazia 兄妹、24 岁 Arifia Begum 等）；12-30 Namrat Achoora 村再遭雪崩。当地副县长 Indu Kanwal 称图莱尔、布杜加姆、尼鲁、曼兹贡德等地接连发生破坏性雪崩。",
+      impact: "Bandipora 县/Gurez 谷本轮（不含 Gund Gul Sheikh 村）累计 11—12 人死亡：ET Now 与 National Herald 均记 Gurez 11 死（含 Budugam 5 人、Angaiekoot 3 人等），腾讯新闻引副县长口径记 Bandipora 县 12 死（其中 1 例为屋顶滑雪压塌，非雪崩），故本条取雪崩致死 11 人。印度空军与陆军向图莱尔等村空投救援物资，28 名滞留 Dawar 村民（含 8 名妇女与 1 名危重病人）经直升机撤离，26 名古雷斯居民空运至 Bandipora 救治。",
+      deaths: 11,
+      sourceCount: 5,
+      heat: 3,
+      authority: "Bandipora 县副县长 Indu Kanwal、J&K 警方、印度空军/陆军；Free Press Journal、National Herald、ET Now、Firstpost、腾讯新闻（PTI/UNI 汇总）",
+      dedupNote: "新事件，按地点+日期+机制合并：Tulail、Angaiekoot、Budugam、Majgund、Namrat Achoora 同属 Gurez/Tulail 谷 12-25—28 同一强降雪过程下的多村雪崩群，合并计 1 起；与同谷 Gund Gul Sheikh 村大规模掩埋事件（IN-GUREZ-GGSHEIKH-20261227，≥65 死）为不同村落与独立伤亡统计，不合并。与 2017-01-25 Gurez 雪崩（IN-GUREZ-20170125）年份不同。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      sources: [
+        {name: "Free Press Journal（12-31）：Massive Avalanche Strikes J&K's Gurez（12-26/27/28/30 各村雪崩时间线）", url: "https://www.freepressjournal.in/india/massive-avalanche-strikes-jks-gurez-heaviest-snowfall-in-valley-in-decades-kills-25-within-days"},
+        {name: "National Herald（12-30）：Snow toll climbs to 28 across hill states（Gurez 11 死、Budugam 与 Angaiekoot 遇难者名单）", url: "https://www.nationalheraldindia.com/opinion/national/snowfall-deaths-kashmir-ladakh-himachal-minimarg-driver-rescued"},
+        {name: "ET Now（12-30）：Help from skies（26 死统计、Gurez 11 死、Dawar 28 人直升机撤离）", url: "https://www.etnownews.com/news/help-from-skies-army-iaf-launch-rescue-operations-in-kashmir-ladakh-amid-snow-fury-463-tourists-evacuated-from-sonamarg-26-dead-in-weather-related-incidents-article-156740212/amp"},
+        {name: "腾讯新闻（12-30）：克什米尔暴雪致24人遇难（PTI/UNI，Bandipora 副县长 Indu Kanwal、Angaiekoot 与 Budugam 细节）", url: "https://news.qq.com/rain/a/20261230A055NP00"},
+        {name: "Firstpost（12-31）：Gurez avalanche 背景与 12-26 起雪崩序列", url: "https://www.firstpost.com/explainers/over-65-feared-dead-in-gurez-avalanche-kashmirs-history-of-devastating-snow-disasters-14070235.html"}
+      ]
+    },
+    {
+      id: "IN-MINAMARG-20261226",
+      date: "2026-12-26",
+      dateText: "2026-12-26（12-30 搜救进入第五天、卡车司机被埋近 100 小时获救）",
+      name: "拉达克 Drass 地区 Minamarg 沿 Srinagar–Leh 国道连续雪崩",
+      place: "印度拉达克 Kargil 县 Drass 分区 Minamarg（Meenamarg），Srinagar–Leh 国道沿线，邻近 Matayen",
+      country: "印度",
+      lat: 34.285, lng: 75.720,
+      coordNote: "Minamarg / Drass 附近近似坐标；梅纳马尔格无公开精确坐标，误差可达数公里",
+      type: "强降雪积雪型连续雪崩 → 掩埋国道滞留车辆与司机",
+      category: "snow_avalanche",
+      process: "12-26 拉达克 Drass 地区 Minamarg 沿 Srinagar–Leh 国道发生一系列积雪型雪崩，掩埋滞留卡车司机与道路施工人员。印度陆军『烈焰与怒火军团』（Fire and Fury Corps）投入专业雪崩救援队（ART），协同印度空军（Cheetal 与 Chinook 直升机）、NDRF、UTDRF、拉达克警察与地方政府连续搜救 5 天；拉达克首席秘书 Ashish Kundra 于 12-30 主持视频会议督导撤离。",
+      impact: "4 人死亡（含 Parvaiz Ahmad、Nazir Ahmad 等；另有报道称 2 名卡车司机遇难，统计口径略有差异），65 人获救、约 10 人一度失踪，53 名平民经直升机撤离；Doda 县居民 Nawaz 被埋 3 天、Budgam 县卡车司机 Fayaz Ahmad Tantray 被埋近 100 小时（4 天）后均生还获救。6 名重伤者由 IAF Cheetal 直升机转运至 Drass / Bhimbat 直升机坪。",
+      deaths: 4,
+      sourceCount: 4,
+      heat: 3,
+      authority: "拉达克首席秘书 Ashish Kundra、Drass 副专员 Rakesh Kumar、印度陆军 Fire and Fury Corps、印度空军；The Hindu、National Herald、ET Now、Free Press Journal",
+      dedupNote: "新事件，按地点+日期+机制去重：与同轮印控克什米尔 Gurez/Tulail 谷雪崩（IN-GUREZ-TULAIL-20261226）及 GG Sheikh 村事件（IN-GUREZ-GGSHEIKH-20261227）分属拉达克与查谟和克什米尔两个 UT、不同河谷与独立伤亡统计；2026 事件库此前无拉达克 Minamarg 点位。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      sources: [
+        {name: "The Hindu（12-30）：Ladakh Chief Secretary reviews avalanche rescue ops（12-26 系列雪崩 4 死、65 获救、约 10 失踪）", url: "https://www.thehindu.com/news/national/ladakh/ladakh-chief-secretary-reviews-avalanche-rescue-ops-directs-swift-evacuation-of-stranded-persons/article71872881.ece"},
+        {name: "The Hindu（12-30）：Ladakh snowfall: Army, IAF intensify rescue operations in avalanche-hit Minamarg（ART 投入、53 人直升机撤离、Fayaz Ahmad Tantray 被埋 4 天获救）", url: "https://www.thehindu.com/news/national/ladakh/ladakh-snowfall-avalanche-minamarg-rescue-search-operations/article71872307.ece"},
+        {name: "National Herald（12-30）：Snow toll climbs to 28 across hill states; miracle rescue at Minimarg after 4 days", url: "https://www.nationalheraldindia.com/opinion/national/snowfall-deaths-kashmir-ladakh-himachal-minimarg-driver-rescued"},
+        {name: "ET Now（12-30）：Help from skies（Minamarg 4 死、IAF 空运 6 名重伤者）", url: "https://www.etnownews.com/news/help-from-skies-army-iaf-launch-rescue-operations-in-kashmir-ladakh-amid-snow-fury-463-tourists-evacuated-from-sonamarg-26-dead-in-weather-related-incidents-article-156740212/amp"}
+      ]
+    },
+    {
+      id: "IN-MACHIL-20261228",
+      date: "2026-12-28",
+      dateText: "2026-12-28（12-29 寻获 4 名军人遗体）",
+      name: "印控克什米尔 Kupwara 县 Machil 前沿哨所雪崩致 4 名军人殉职",
+      place: "印控克什米尔 Kupwara 县 Machil 分区沿印巴实际控制线（LoC）前沿哨所",
+      country: "印度",
+      lat: 34.650, lng: 74.050,
+      coordNote: "Machil 分区近似坐标；前沿哨所具体位置未公开，误差可达数公里",
+      type: "强降雪积雪型雪崩 → 掩埋前沿军事哨所",
+      category: "snow_avalanche",
+      process: "12 月 25—28 日强降雪与西风扰动期间，12-28 Kupwara 县 Machil 分区沿 LoC 一处前沿哨所遭雪崩掩埋，4 名印度陆军人员失踪；12-29 军方完成搜救并寻获全部 4 具遗体。",
+      impact: "4 名军人殉职：Subedar Narmendar Singh、Naib Subedar Hanumat Lal、Havildar Deepak Kumar、Agniveer Nepal Solanki（India Today 引印度陆军名单）。此前 12-22 同县 Naugam 军营另有 1 死 1 伤雪崩，属不同日期与地点事件。",
+      deaths: 4,
+      sourceCount: 4,
+      heat: 3,
+      authority: "印度陆军（遗体身份确认）、J&K 警方；India Today、The Hindu、National Herald、半岛电视台、腾讯新闻（PTI/UNI）",
+      dedupNote: "新事件，按地点+日期+机制去重：与 12-22 Kupwara Naugam 军营雪崩（1 死 1 伤）及 Gurez/Tulail、Minamarg 雪崩均为不同日期与点位；与 2017-01-25 Gurez 雪崩年份不同。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      sources: [
+        {name: "India Today（12-31）：Over 65 dead in Gurez avalanche（16 KILLED IN RECENT SNOW-RELATED INCIDENTS，含 Machil 4 名军人姓名）", url: "https://www.indiatoday.in/india/story/jammu-and-kashmir-gurez-avalanche-buries-tulail-valley-village-army-base-several-feared-missing-signal-cut-one-of-the-biggest-3072479-2026-12-31"},
+        {name: "National Herald（12-30）：Snow toll climbs to 28 across hill states（Machil 前沿哨所 4 名军人殉职）", url: "https://www.nationalheraldindia.com/opinion/national/snowfall-deaths-kashmir-ladakh-himachal-minimarg-driver-rescued"},
+        {name: "Al Jazeera（12-31 LIVE）：Kashmir's second deadly avalanche in a week（周一 4 名士兵遇难）", url: "https://www.aljazeera.com/news/liveblog/2026/12/31/live-about-60-feared-dead-as-avalanche-hits-india-administered-kashmir"},
+        {name: "腾讯新闻（12-30）：克什米尔暴雪致24人遇难（12-28 库普瓦拉马奇尔前沿哨所 4 名士兵殉职）", url: "https://news.qq.com/rain/a/20261230A055NP00"}
+      ]
+    },
+    {
+      id: "PK-ASTORE-20261227",
+      date: "2026-12-27",
+      dateText: "2026-12-27（周日）至 12-29 雪停；12-30 官方汇总",
+      name: "巴基斯坦吉尔吉特-巴尔蒂斯坦 Astore 县强降雪雪崩致 3 死",
+      place: "巴基斯坦吉尔吉特-巴尔蒂斯坦 Astore 县 Parashing、Gorikot 一带及 Astore Valley Road",
+      country: "巴基斯坦",
+      lat: 35.370, lng: 74.820,
+      coordNote: "Astore 谷近似坐标；Parashing 与 Gorikot 无公开精确坐标，误差可达数公里",
+      type: "强降雪积雪型雪崩 → 掩埋民居、损毁水电设施并阻断道路",
+      category: "snow_avalanche",
+      process: "12 月 26—29 日四天破纪录强降雪席卷吉尔吉特-巴尔蒂斯坦，Astore 上游 Minimarg、Chilum、Kamri、Rattu 等地积雪 8—10 英尺（部分居民向 Dawn 称超过 13 英尺，超过 1981 年大雪），NASA/气象部门预警 1 月 2—6 日再有降雪。雪崩于 Parashing 冲毁民居致一名母亲与儿子遇难，周日（12-27）Gorikot 附近另有一名男子遭雪崩遇难；Rama Meadows 一处 2 MW 水电站被雪崩严重损毁、数栋房屋受损、6 头牲畜死亡。",
+      impact: "Astore 县 3 人死于雪崩、1 人受伤；巴基斯坦国家灾害管理局（NDMA）统计吉尔吉特-巴尔蒂斯坦天气相关事件共 4 死 2 伤（Astore 3 死、Ghanche 1 死）。Astore Valley Road 与 Jaglot–Skardu 路（Basho 附近约 4 km 受雪崩影响）封闭，Baltistan 分区录得 18 年来最强降雪，Thalay Broq 26 名游客经两天救援安全撤离，Ghanche 8 户 20 余人一度被隔离；阿迦汗基金会安排直升机向 Astore 运送救济物资。",
+      deaths: 3,
+      sourceCount: 5,
+      heat: 3,
+      authority: "巴基斯坦国家灾害管理局（NDMA）、吉尔吉特-巴尔蒂斯坦灾害管理局（GBDMA）、Astore 县行政当局；The Indus Compass（引 Dawn）、Qatar Tribune（引 Dawn/Radio Pakistan）、The News Pakistan、Skardu Times（引 Daily Times）、Dunya News",
+      dedupNote: "新事件，按地点+日期+机制去重：2026 事件库内巴基斯坦吉尔吉特-巴尔蒂斯坦点位为 Ghizer（07-08）与 Hispar（06-05）两起 GLOF，开伯尔-普什图省斯瓦特县为 PK-SWAT-20261220，本起位于 Astore 县、为强降雪积雪型雪崩，地点、日期、机制均不同。NDMA 所报 Ghanche 1 死与 Astore 3 死分属不同县，本条仅计 Astore 3 死。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      sources: [
+        {name: "The Indus Compass（12-30）：Families in Astore are cut off by snow（Parashing 母子、Gorikot 男子遇难、8—10 英尺积雪）", url: "https://www.theinduscompass.com/pakistan/gilgit-baltistan-snow-astore-avalanche-three-dead-kkh-baltistan-road-skardu-flights-new-snow-january-2"},
+        {name: "Qatar Tribune（12-30）：Heavy snowfall, deadly avalanches kill several in Pakistan, India（引 Dawn：Astore 3 死）", url: "https://www.qatar-tribune.com/article/271972/world/heavy-snowfall-deadly-avalanches-kill-several-in-pakistan-india"},
+        {name: "The News Pakistan（12-30）：GB intensifies relief efforts（引 NDMA 4 死 2 伤、GBDMA 道路通报）", url: "https://www.thenews.pk/print/1457604-gb-intensifies-relief-efforts-as-heavy-snowfall-disrupts-road-connectivity"},
+        {name: "Skardu Times（12-30）：Snowfall kills three, strands tourists across GB, AJK and KP（Rama Meadows 2 MW 水电站受损、18 年最强降雪）", url: "https://skardutimes.com/news/snowfall-kills-three-strands-tourists-across-gb-ajk-and-kp-77c828"},
+        {name: "Dunya News（12-30）：Severe cold grips Pakistan as snowfall blocks roads and disrupts daily life（Ghanche 雪崩阻路、Thalay Broq 26 人获救）", url: "https://webpr.dunyanews.tv/en/Pakistan/991140-severe-cold-grips-pakistan-as-snowfall-blocks-roads-and-disrupts-daily"}
+      ]
+    },
+    {
+      id: "CA-BC-20261206",
+      date: "2026-12-06",
+      dateText: "2026-12-06",
+      name: "加拿大不列颠哥伦比亚省东部近阿尔伯塔边界雪崩致死",
+      place: "加拿大不列颠哥伦比亚省东部、近阿尔伯塔省边界的 BC 内陆山区",
+      country: "加拿大",
+      lat: 52.500, lng: -118.200,
+      coordNote: "BC 内陆近阿尔伯塔边界山区近似坐标；公开报道未给出确切地点，误差可达数十公里",
+      type: "弱雪层型积雪雪崩（野外活动致死）",
+      category: "snow_avalanche",
+      process: "2026 年 12 月 BC 内陆山区形成被厚积雪覆盖的脆性弱雪层，Avalanche Canada 对 BC 内陆与艾伯塔西部.backcountry 发布特别公共警告（延至 2027-01-04），提示自然或人为触发的广泛雪崩风险。12-06 于近阿尔伯塔边界处发生一起雪崩致死事故（Canadian Press 12-29 稿件回顾）。",
+      impact: "1 人死亡；与 12-19 Golden 附近另一起雪崩致死事故同属 12 月 BC 弱雪层型雪崩，分开计数。",
+      deaths: 1,
+      sourceCount: 1,
+      heat: 1,
+      authority: "Canadian Press / Yahoo News Canada（12-29 首刊，引 Avalanche Canada 特别公共警告）",
+      dedupNote: "新事件，按地点+日期+机制去重：与 12-19 Golden 附近雪崩（CA-BC-GOLDEN-20261219）日期与地点不同；与 11-14 奥地利 Stubai 冰川冰缘雪崩（AT-STUBAI-20261114）、11-07 新西兰 Aoraki 冰川区雪崩（NZ-AORAKI-20261107）分属不同地区与机制。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录；来源仅 Canadian Press 一篇综述，地点精度有限，已在 coordNote 注明。",
+      sources: [
+        {name: "Canadian Press / Yahoo News Canada（12-29）：Storm whips B.C. coast with winds in excess of 100 km/h as another approaches（12 月两起雪崩致死回顾与 Avalanche Canada 警告）", url: "https://ca.news.yahoo.com/storm-whips-b-c-coast-173743247.html"}
+      ]
+    },
+    {
+      id: "CA-BC-GOLDEN-20261219",
+      date: "2026-12-19",
+      dateText: "2026-12-19",
+      name: "加拿大不列颠哥伦比亚省 Golden 附近雪崩致 14 岁雪地摩托少年遇难",
+      place: "加拿大不列颠哥伦比亚省 Golden 附近 Backcountry 山区",
+      country: "加拿大",
+      lat: 51.050, lng: -116.920,
+      coordNote: "Golden 镇近似坐标；雪崩确切坡面未公开，误差可达数十公里",
+      type: "弱雪层型积雪雪崩（雪地摩托活动致死）",
+      category: "snow_avalanche",
+      process: "2026 年 12 月 BC 内陆山区弱雪层被厚雪覆盖，Avalanche Canada 发布特别公共警告。12-19 一名 14 岁少年在 Golden 附近驾驶雪地摩托时遭雪崩掩埋遇难（Canadian Press 12-29 稿件回顾）。",
+      impact: "1 人死亡（14 岁雪地摩托少年）；与 12-06 近阿尔伯塔边界雪崩为两起独立事故。",
+      deaths: 1,
+      sourceCount: 1,
+      heat: 1,
+      authority: "Canadian Press / Yahoo News Canada（12-29 首刊，引 Avalanche Canada 特别公共警告）",
+      dedupNote: "新事件，按地点+日期+机制去重：与 CA-BC-20261206 日期、地点不同，不合并；按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录；来源仅 Canadian Press 一篇综述，地点精度有限，已在 coordNote 注明。",
+      sources: [
+        {name: "Canadian Press / Yahoo News Canada（12-29）：Storm whips B.C. coast with winds in excess of 100 km/h as another approaches（12-19 Golden 雪崩致死回顾）", url: "https://ca.news.yahoo.com/storm-whips-b-c-coast-173743247.html"}
+      ]
+    },
+    {
+      id: "IN-KUPWARA-NAUGAM-20261222",
+      date: "2026-12-22",
+      dateText: "2026-12-22 约 02:30",
+      name: "印控克什米尔 Kupwara 县 Naugam 前沿哨所雪崩致 1 名军人死亡",
+      place: "印控克什米尔 Kupwara 县 Handwara / Naugam（Nowgam）分区沿印巴实际控制线（LoC）前沿陆军哨所",
+      country: "印度",
+      lat: 34.560, lng: 74.020,
+      coordNote: "Naugam / Handwara 分区近似坐标；前沿哨所具体位置未公开，误差可达数公里",
+      type: "强降雪积雪型雪崩 → 掩埋前沿军事哨所",
+      category: "snow_avalanche",
+      process: "12 月 20—22 日两天强降雪后，12-22 约 02:30 Naugam 分区近 LoC 一处陆军前沿哨所遭雪崩掩埋，2 名士兵被埋；印度陆军立即展开救援，遗体已寻获，伤者送医。当日 Sonamarg（Ganderbal 县）另有雪崩，无人员伤亡；斯里那加气象局对 2,400 m 以上 Kupwara、Bandipora、Ganderbal 发布中等雪崩危险预警，并预报 12-25—27 将出现本季最强降雪过程。",
+      impact: "1 人死亡（Agniveer Santosh，20 岁）、1 人重伤（Agniveer Arun，20 岁，由 Karnah 分区医院转至 Kupwara 县医院）；印度军方未正式确认伤亡，由当地警方与 Handwara 警方官员证实。",
+      deaths: 1,
+      sourceCount: 4,
+      heat: 3,
+      authority: "Handwara 警方、印度陆军救援行动；新华社英文、The Hindu、Hindustan Times、The Tribune、Deccan Herald",
+      dedupNote: "新事件，按地点+日期+机制去重：与 12-28 Machil 前沿哨所雪崩（IN-MACHIL-20261228，4 死）日期与分区不同；与 12-26—31 Gurez/Tulail 与 Minamarg 雪崩分属不同日期与河谷。此前按旧口径（仅收冰川机制）过滤，2026-12-31 口径放宽后按同口径补录。",
+      sources: [
+        {name: "新华社英文（12-22）：1 killed as avalanche hits Indian-controlled Kashmir", url: "https://www.news.cn/english/20261222/88222b7143fd4fadbdcdfa410adb9bae/c.html"},
+        {name: "The Hindu（12-22）：Army post hit by avalanche in Kashmir's Kupwara（约 02:30、近 LoC）", url: "https://www.thehindu.com/news/national/jammu-and-kashmir/jawan-killed-another-injured-in-avalanche-near-loc-in-jk/article71844093.ece"},
+        {name: "Hindustan Times（12-22）：Soldier killed, another hurt as snow avalanches hit J&K（Agniveer Santosh / Agniveer Arun 姓名）", url: "https://www.hindustantimes.com/cities/chandigarh-news/soldier-killed-another-hurt-as-avalanches-hit-j-k-after-heavy-snow-101797926668058.html"},
+        {name: "Deccan Herald（12-22）：Avalanche hits Kashmir's LoC post, Army jawan killed（2,400 m 以上中等雪崩预警、Sonamarg Sarbal 雪崩）", url: "https://www.deccanherald.com/india/jammu-and-kashmir/avalanche-hits-kashmirs-loc-post-army-jawan-killed-4263572"}
+      ]
+    },
+    {
+      id: "PK-MALAMJABBA-20261220",
+      date: "2026-12-20",
+      dateText: "2026-12-20（周日）晚；12-21 完成搜救、12-22 死亡数升至 2",
+      name: "巴基斯坦斯瓦特 Malam Jabba Zero Point 积雪型雪崩致 2 死",
+      place: "巴基斯坦开伯尔-普什图省斯瓦特县 Malam Jabba Zero Point 滑雪旅游区",
+      country: "巴基斯坦",
+      lat: 34.770, lng: 72.580,
+      coordNote: "Malam Jabba 滑雪区近似坐标（约 34.77/72.58）；雪崩坡面未公开，误差可达数百米",
+      type: "强降雪积雪型雪崩（滑雪旅游区）→ 掩埋游客",
+      category: "snow_avalanche",
+      process: "12 月 20 日 Kalam 24 小时降雪 25 英寸、Malam Jabba 9 英寸，同日晚 Malam Jabba Zero Point 发生一起积雪型雪崩，5 人被埋。当地居民先行救出 4 人交由 Rescue 1122 医疗队急救并转院，其中 1 人救治无效死亡；另 1 人失踪。12-21 晨搜救恢复，地区应急官 Syed Shoaib Mansoor 指挥 Rescue 1122、警方与居民搜寻，寻获第 5 人遗体后结束搜救，共 2 人死亡、3 人获救。",
+      impact: "5 人被埋，2 人死亡、3 人获救；与同日 Ushu Baloga / Paloga Glacier 冰川区崩塌（PK-SWAT-20261220，2 死）为两起独立雪崩，Nukta 12-22 标题『Swat Valley avalanche death toll rises to four』即两者合计。Upper Swat 依 Section 144 对 Bahrain–Kalam 与 Kalam–Mahodand 路实施通行限制，并禁止游客 17 时后接近冰川、雪桥与河道。",
+      deaths: 2,
+      sourceCount: 3,
+      heat: 2,
+      authority: "巴基斯坦 Rescue 1122 斯瓦特发言人 Niaz Khan、地区应急官 Syed Shoaib Mansoor、Upper Swat 副专员 Shehryar Qamar、PMD；Nukta、Dawn",
+      dedupNote: "新事件，按地点+日期+机制去重：与同日 PK-SWAT-20261220（Kalam Ushu 谷 Lal/Paloga Glacier 冰川区崩塌，2 死）为不同地点、不同机制（纯积雪型 vs 冰川区冰体/积雪崩塌）， Rescue 1122 明确区分为两起独立事故，不合并计数。此前按旧口径不单列，2026-12-31 口径放宽后按同口径补录。",
+      sources: [
+        {name: "Nukta（12-22）：Swat Valley avalanche death toll rises to four（Malam Jabba 5 人被埋 2 死、Ushu Baloga 2 死，Rescue 1122 发言人复盘）", url: "https://nukta.com/swat-avalanche-death-toll-four"},
+        {name: "Dawn ePaper（12-22）：Two killed as heavy rain, snowfall lash KP for second day（Malam Jabba Zero Point 5 人受困）", url: "https://epaper.dawn.com/DetailImage.php?StoryImage=22_12_2026_181_008"},
+        {name: "Dawn ePaper（12-23）：Body of man trapped under avalanche recovered（Malam Jabba 搜救结束、2 死）", url: "https://epaper.dawn.com/DetailImage.php?StoryImage=23_12_2026_182_006"}
+      ]
+    },
+    {
+      id: "IN-CHAMBA-20261229",
+      date: "2026-12-29",
+      dateText: "2026-12-29（周二）清晨；12-30 搜救第二天、NDRF 加入",
+      name: "印度喜马偕尔邦 Chamba 县 Churah 林区雪崩掩埋 5 名伐木工人",
+      place: "印度喜马偕尔邦 Chamba 县 Churah 分区 Khajua 村 Pindi Nala / Bara 林区（Tissa 方向）",
+      country: "印度",
+      lat: 32.900, lng: 76.100,
+      coordNote: "Churah / Tissa 林区近似坐标；Pindi Nala 无公开精确坐标，误差可达数公里",
+      type: "强降雪积雪型雪崩 → 掩埋林区伐木工人",
+      category: "snow_avalanche",
+      process: "12 月下旬强降雪期间，喜马偕尔邦 Chamba 县 Churah 分区 Khajua gram panchayat 的 Bara 林区 Pindi Nala 附近，约 30 名受雇于喜马偕尔邦国有森林公司（HPSFC）承包商的伐木工多数于周一傍晚返回，6 人于周二清晨返工途中遭雪崩袭击，1 人自救、5 人被埋。Churah 分区行政官最初报警称 5 人被『glacier』围困，后续经 Chamba 县行政官 Mukesh Repaswal 确认系强降雪雪崩；NDRF 20 人于周三加入，联合警方、消防与森林部门共约 50—60 人搜救，因上游积雪仍存二次雪崩风险、地形复杂，截至周三仅完成约 30% 搜索区域，并在附近水中发现部分遗物。",
+      impact: "5 人被埋失踪、截至 12-30 尚未寻获，暂未确认死亡（deaths 记 0，待后续权威通报更新）；喜马偕尔首席部长 Sukhvinder Singh Sukhu 指示加快搜救，县方设 24 小时控制室。失踪 5 人为 Vijay Kumar 及其两子 Rahul、Bhushan（均 Udhampur 县）、Ganesh（Udhampur）与 Manish Kumar（Doda），均来自印控克什米尔。同轮喜马偕尔另有 283—326 条道路封闭、1,192 台变压器受损，Kinnaur 一对古尔冈游客因黑冰坠谷身亡（非雪崩）。",
+      deaths: 0,
+      sourceCount: 3,
+      heat: 2,
+      authority: "Chamba 县行政官（DC）Mukesh Repaswal、Churah 分区行政官、喜马偕尔首席部长 Sukhvinder Singh Sukhu、NDRF；Hindustan Times、新华社（经 Myanmar Digital News 转发）、NDTV",
+      dedupNote: "新事件，按地点+日期+机制去重：与同期印控克什米尔、拉达克、巴基斯坦斯瓦特雪崩分属不同邦/省与河谷；此前按旧口径（仅收冰川机制）过滤，2026-12-31 口径放宽后按同口径补录。5 人失踪尚未确认死亡，deaths 记 0 并在 impact 注明，后续若有权威伤亡更新应修订。",
+      sources: [
+        {name: "Hindustan Times（12-30）：2 days on, no trace of 5 labourers buried in Chamba avalanche; NDRF joins rescue operations（DC Mukesh Repaswal、30% 搜索进度）", url: "https://www.hindustantimes.com/cities/chandigarh-news/2-days-on-no-trace-of-5-labourers-buried-in-chamba-avalanche-ndrf-joins-rescue-operations-101798660144481.html"},
+        {name: "Hindustan Times（12-29）：Five forest workers feared buried in Chamba avalanche（5 人姓名、Bara 林区 Pindi Nala、HPSFC）", url: "https://www.hindustantimes.com/cities/chandigarh-news/five-forest-workers-feared-buried-in-chamba-avalanche-101798570190251.html"},
+        {name: "新华社（12-30，经 Myanmar Digital News 转发）：At least 5 missing after avalanche in India's Himachal Pradesh", url: "https://mdn.gov.mm/en/53/2026-12-30t1328450630"}
+      ]
     }
   ],
   contextNotes: [
     "2026 年瑞士冰川体积减少约 5.5%，为有记录以来第二高；过去五年阿尔卑斯山冰量减少近 20%（Glacier Monitoring Switzerland / BBC）——属趋势背景，非单点灾害事件。",
-    "欧洲阿尔卑斯 2026 年冬季发生多起雪崩（意大利、法国、瑞士、奥地利等），主要为人迹活动区的积雪型雪崩，非冰川冰体失稳，未计入本数据集；例外为 11-14 奥地利 Stubai 冰川冰缘致死事故，因发生在冰川区且被 Google News 列为 glacier hazards 重点报道而单独收录。",
+    "欧洲阿尔卑斯 2026 年冬季发生多起雪崩（意大利、法国、瑞士、奥地利等），主要为人迹活动区的积雪型雪崩，此前按旧口径未计入本数据集（11-14 奥地利 Stubai 冰川冰缘致死事故因发生在冰川区而例外收录）；2026-12-31 起口径已放宽纳入纯积雪型雪崩，欧洲阿尔卑斯冬季雪崩待按同口径回溯补录。",
     "安第斯山 2026 年 8 月的智利、秘鲁、玻利维亚灾害以极端降雨与泥石流为主，未明确由冰川/冰湖失稳触发，未计入本数据集。",
     "2026 年 11 月更新来源：本机 Gmail「Google Alert - glacier hazards」（Google Alerts，ggsmountain@gmail.com）+ Google 网页检索 after:2026-11-01 + Google News 频道（tbm=nws）二次复核；新增新西兰 Waiho 河洪水风险预警（预警类）、塔吉克斯坦 Dehdal 冰川涌动脱离（科研成果类）、奥地利 Stubai 冰川雪崩致死与新西兰 Aoraki 冰川区雪崩（实发事件）。8/26 尼泊尔事件在学术论文中多称 Langtang Lirung 冰崩，与拉苏瓦/错坚河为同一事件，已合并。",
     "2026-11-27 Google News 二次检索过滤项：尼泊尔—UNDP 4,994 万美元 GLOF 防治项目（11-26，工程项目非灾害事件）；剑桥大学危险冰湖需按水库级监管的论文与 COP31 冰川消融综述（研究/政策类）；ICIMOD/ICCI 在 COP31 的联合呼吁（引用已收录事件）；俄罗斯厄尔布鲁士山雪崩（11-02，仅有社交媒体视频、官方未发布伤亡与位置确认，可靠性不足）。以上均未作为新点位纳入。",
@@ -388,6 +667,7 @@ window.GLACIER_EVENTS_2026 = {
     "2026-11-27 每日自动检索过滤项：尼泊尔—UNDP 4,994 万美元 GLOF Sanjibani 项目（11-25/26 新华社、DD News、myRepublica 等多家报道，工程项目非灾害事件；globalincidenttracker 将其自动标为 flood 事件属算法误报）；格陵兰 Isortuarsuup Sermia 冰湖溃决致冰川减速论文（Nature Communications 11-24，研究类）；水利部冰湖监测预警部务会议（11-26）、昌都地质灾害调度会（11-26）、成都山地所与 ICIMOD 发布 CN-RDS 数据集（11-27），均为政策/科研类；中国气象科学研究院吉隆泥石流复盘与光明日报冰川综述为科普综述（其中 8·26 冰岩崩机制专家解读作为该事件来源收录）；hcmtimes.com《Glacier Collapse, Not Earthquake》为旧稿重发、无新增权威数据。均未作为新点位纳入。",
     "2026-11-27 补录（用户提示漏检）：新增 CH-RANDA-20261124 瑞士 Weisshorn 东悬挂冰川 11-24 崩塌（约 10—15 万 m³，无伤亡，Randa 市政府 11-26 解除封闭）。漏检根因：首轮 7 组检索均为 glacier hazards / GLOF / ice avalanche 等通用词，freshness=d2 下前 5 条结果被 8·26 尼泊尔事件垄断，中小规模欧洲事件被挤出；且关键词未含 Weisshorn / Randa / Hängegletscher 等专名。改进：后续检索需增加按区域/山体专名的定点查询（如 Weisshorn、Randa、Alps、hanging glacier），避免通用词单一路径。",
     "2026-11-28 每日自动检索（A–H 八分区 + 通用词补充，共 11 次）：无新增灾害事件。同事件权威更新 1 条——NP-RASUWA-20260826 补入中国气象科学研究院《从气象视角看吉隆泥石流灾害过程》的三条冰川编号与崩塌前流速（1 号 55.99 m/年、2 号 58.08 m/年、3 号较低），process/sources/sourceCount 更新，伤亡与下泄量主值不变。相关资讯更新 1 条——RN-KG-ALAARCHA-20261125 补入吉尔吉斯紧急情况部官方回应与 15% 人口暴露、70+ 次历史溃决数据。过滤项：尼泊尔 $49.94M GLOF Sanjivani 项目（已收录 RN-NEP-UNDP-20261126）、瑞士冰川 5.5%/20% 消融综述（已入 contextNotes）、冰冻圈跨阈值综述（brief.news，与 RN-ICCI-UNEP 重复）、格陵兰旅行Level 2 警告（非灾害）、SnowBrains 类 viral 雪崩视频（地点/日期无法核实）、BC 沿海暴雨洪水（非冰川 GLOF）、2015 阿拉斯加滑坡海啸旧闻、锡亚琴士兵雪崩幸存旧闻。人工关注：8·26 死亡/失踪 1,403–1,500 / 5,000–6,150 口径差异仍未统一。",
-    "2026-12-23 10:00 档（A–H 八分区 + 通用词 + Scholar 补充，共 13 次 WebSearch + 2 次 WebFetch）：无新增灾害事件；同事件权威更新 1 条——PK-SWAT-20261220 补入 PDMA 12-21 情势报告（Paloga Glacier 10 人受阻、8 获救 2 死）、Rescue 1122 发言人 Niaz Khan 12-22 复盘及 Upper Swat Section 144 通行管制，sourceCount 4→8、heat 3→4，死亡数仍 2（Nukta『斯瓦特 4 死』含 Malam Jabba 滑雪区纯积雪雪崩 2 死，不计入本事件）。相关资讯新增 2 条——RN-SCHOLAR-NPJ-NATHAZ-PRECURSOR-20261222（npj Natural Hazards DOI 10.1038/s44304-026-00327-z，南洛纳克 2023 与 Purepu 2025 冰湖前兆对比）、RN-UNU-INWEH-RASUWA-BRIEF-20261222（UNU-INWEH 事件简报 DOI 10.53328/INB26KAU001，8·26 InSAR 源区形变与损失评估）。过滤项：印控克什米尔 Kupwara Naugam 军营雪崩（12-22 1 死 1 伤，纯积雪型）、Sonamarg Sarbal 多次雪崩（无伤亡、积雪型）、秘鲁 Puno San Gabán 泥石流（12-21 23 死，厄尔尼诺强降雨型非冰川机制）、冰岛 Bárðarbunga M5.4 地震（瓦特纳冰原下火山构造地震，无喷发/冰川洪水）、吉尔吉斯 -38℃ 寒潮与雪崩预警、法瑞意奥比利牛斯/阿尔卑斯雪崩预警公报、阿扎德克什米尔 Leepa 谷道路雪崩与冰川移动封路（未成灾）、Bardarbunga/Tungnafellsjökull 地震与道路/海冰公报、8·26 复盘及 rs18234099/J Hydrol FNO 已入库或方法论文。"
+    "2026-12-23 10:00 档（A–H 八分区 + 通用词 + Scholar 补充，共 13 次 WebSearch + 2 次 WebFetch）：无新增灾害事件；同事件权威更新 1 条——PK-SWAT-20261220 补入 PDMA 12-21 情势报告（Paloga Glacier 10 人受阻、8 获救 2 死）、Rescue 1122 发言人 Niaz Khan 12-22 复盘及 Upper Swat Section 144 通行管制，sourceCount 4→8、heat 3→4，死亡数仍 2（Nukta『斯瓦特 4 死』含 Malam Jabba 滑雪区纯积雪雪崩 2 死，不计入本事件）。相关资讯新增 2 条——RN-SCHOLAR-NPJ-NATHAZ-PRECURSOR-20261222（npj Natural Hazards DOI 10.1038/s44304-026-00327-z，南洛纳克 2023 与 Purepu 2025 冰湖前兆对比）、RN-UNU-INWEH-RASUWA-BRIEF-20261222（UNU-INWEH 事件简报 DOI 10.53328/INB26KAU001，8·26 InSAR 源区形变与损失评估）。过滤项：印控克什米尔 Kupwara Naugam 军营雪崩（12-22 1 死 1 伤，纯积雪型）、Sonamarg Sarbal 多次雪崩（无伤亡、积雪型）、秘鲁 Puno San Gabán 泥石流（12-21 23 死，厄尔尼诺强降雨型非冰川机制）、冰岛 Bárðarbunga M5.4 地震（瓦特纳冰原下火山构造地震，无喷发/冰川洪水）、吉尔吉斯 -38℃ 寒潮与雪崩预警、法瑞意奥比利牛斯/阿尔卑斯雪崩预警公报、阿扎德克什米尔 Leepa 谷道路雪崩与冰川移动封路（未成灾）、Bardarbunga/Tungnafellsjökull 地震与道路/海冰公报、8·26 复盘及 rs18234099/J Hydrol FNO 已入库或方法论文。",
+    "2026-12-31 口径放宽（用户指令）：2026 年份库由「冰川/冰缘灾害」扩展为「冰川/冰缘灾害 + 雪崩」，纳入纯积雪型实发雪崩（有明确地点、日期、成因且造成伤亡或重大设施损毁）。据此补录本轮 d2 检索窗口内 7 起雪崩事件：IN-GUREZ-GGSHEIKH-20261227（≥65 死，微信文章 28 死为早期口径）、IN-GUREZ-TULAIL-20261226（11 死）、IN-MINAMARG-20261226（4 死）、IN-MACHIL-20261228（4 死）、PK-ASTORE-20261227（3 死）、CA-BC-20261206（1 死）、CA-BC-GOLDEN-20261219（1 死）。2026 事件库 16→23 条。同轮仅道路阻断/预警类（Sonamarg 13 起雪崩、Ghanche 与 Jaglot–Skardu 路雪崩阻路、J&K/Ladakh 12-31 四级红色雪崩预警、喜马偕尔与北阿肯德 DGRE 预警）不单列点位；12 月此前因旧口径过滤的致死/失踪雪崩已于本轮补齐（12-22 Naugam、12-20 Malam Jabba、12-29 Chamba）；2026-12-31 晚按用户指令将统一回溯口径扩展至 2000—2025 全年份库（死亡 ≥3 人，或死亡 ≥1 且涉及集体营地/军事单位/标志性高山事故、重大设施损毁），共补录 35 起重大雪崩（2005 +1、2010 +3、2011 +1、2012 +3、2015 +1、2017 +2、2018 +1、2020 +4、2021 +4、2022 +4、2023 +3、2024 +2、2025 +6），全部年份库 scope/methodology 已同步修订；散发的单人滑雪/徒步事故不穷举。"
   ]
 };
