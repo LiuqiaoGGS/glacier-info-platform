@@ -374,7 +374,7 @@ html[lang=en] .nav small{display:none}
           <li data-i18n="about.li1">事件库：2000–2026 年共 <b id="aboutEvents">—</b> 条，含 2020 年以来实发灾害事件与 2000—2019 年网络报道历史事件回溯。</li>
           <li data-i18n="about.li2">资讯库：<b id="aboutNews">—</b> 条（以灾害与风险资讯为主），其中研究论文 <b id="aboutPapers">—</b> 条。</li>
           <li data-i18n="about.li3">学术论文：共 <b id="aboutPapersAll">—</b> 篇，其中 Scholar 以 <b>glacier</b> 通用词检索、按 7 个冰川学方向收录 <b id="aboutScholar">—</b> 篇（含题名、作者、期刊、DOI 与被引次数）。</li>
-          <li data-i18n="about.li4">资讯/事件快照时间：<b id="aboutGen">—</b>；论文检索时间：<b id="aboutPaperGen">—</b>。原灾害平台保持独立运行，本平台为其主题扩展副本。</li>
+          <li data-i18n="about.li4">资讯/事件快照时间：<b id="aboutGen">—</b>；论文检索时间：<b id="aboutPaperGen">—</b>。</li>
         </ul>
         <h3 data-i18n="about.mapbox">地图底图 · Mapbox</h3>
         <div class="zset">
@@ -397,7 +397,7 @@ html[lang=en] .nav small{display:none}
         <h3 data-i18n="about.zotero">添加到 Zotero · 跨电脑设置</h3>
         <div class="zset">
           <h4 data-i18n="about.zotero.h4">Zotero 云端直连（推荐外网/其他电脑使用）</h4>
-          <p data-i18n="about.zotero.p1">公网页面无法访问你本机 <code>127.0.0.1:8766</code> 的桥接服务。填写 Zotero API Key 后，论文将直接写入你的在线 Zotero 库，再同步到本机客户端。密钥只保存在当前浏览器的 localStorage，不上传本平台服务器。</p>
+          <p data-i18n="about.zotero.p1">填写 Zotero API Key 后，论文将直接写入你的在线 Zotero 库，再同步到本机客户端。密钥只保存在当前浏览器的 localStorage，不上传本平台服务器。</p>
           <p data-i18n="about.zotero.p2">在 <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener">Zotero 账户设置 → API Keys</a> 创建一把勾选「Allow writes」的密钥；如需写入指定分类，可同时填写 Collection Key。</p>
           <div class="row">
             <input type="password" id="zoteroKey" data-i18n-ph="about.zotero.keyph" placeholder="Zotero API Key（32 位）" autocomplete="off">
@@ -668,7 +668,7 @@ const I18N={
 'about.li1':['事件库：2000–2026 年共 <b id="aboutEvents">—</b> 条，含 2020 年以来实发灾害事件与 2000—2019 年网络报道历史事件回溯。','Event catalogue: <b id="aboutEvents">—</b> records for 2000–2026, including documented hazard events since 2020 and historical web-reported events for 2000–2019.'],
 'about.li2':['资讯库：<b id="aboutNews">—</b> 条（以灾害与风险资讯为主），其中研究论文 <b id="aboutPapers">—</b> 条。','News feed: <b id="aboutNews">—</b> items (mainly hazards and risk), including <b id="aboutPapers">—</b> research papers.'],
 'about.li3':['学术论文：共 <b id="aboutPapersAll">—</b> 篇，其中 Scholar 以 <b>glacier</b> 通用词检索、按 7 个冰川学方向收录 <b id="aboutScholar">—</b> 篇（含题名、作者、期刊、DOI 与被引次数）。','Research papers: <b id="aboutPapersAll">—</b> in total, of which <b id="aboutScholar">—</b> were indexed by the broad <b>glacier</b> search across 7 glaciology directions (title, authors, journal, DOI and citations).'],
-'about.li4':['资讯/事件快照时间：<b id="aboutGen">—</b>；论文检索时间：<b id="aboutPaperGen">—</b>。原灾害平台保持独立运行，本平台为其主题扩展副本。','News/event snapshot: <b id="aboutGen">—</b>; literature index: <b id="aboutPaperGen">—</b>. The source hazard platform runs independently; this site is its thematic extension.'],
+'about.li4':['资讯/事件快照时间：<b id="aboutGen">—</b>；论文检索时间：<b id="aboutPaperGen">—</b>。','News/event snapshot: <b id="aboutGen">—</b>; literature index: <b id="aboutPaperGen">—</b>.'],
 'about.mapbox':['地图底图 · Mapbox','Basemap · Mapbox'],
 'about.mapbox.h4':['Mapbox Public Access Token','Mapbox Public Access Token'],
 'about.mapbox.p1':['填入 <code>pk.</code> 开头的 Public Token 后，事件地图自动切换为 Mapbox 底图；未填写时继续使用 OpenStreetMap。Token 只保存在当前浏览器 localStorage，不上传本平台服务器。','Enter a <code>pk.</code> Public Token to switch the event map to Mapbox; without one, OpenStreetMap is used. The token is stored only in this browser\'s localStorage and is never uploaded.'],
@@ -676,7 +676,7 @@ const I18N={
 'about.mapbox.save':['保存并切换','Save & Apply'],'about.mapbox.clear':['清除（恢复 OSM）','Clear (use OSM)'],
 'about.zotero':['添加到 Zotero · 跨电脑设置','Add to Zotero · Cross-device Setup'],
 'about.zotero.h4':['Zotero 云端直连（推荐外网/其他电脑使用）','Zotero Cloud Direct (recommended off-network / other computers)'],
-'about.zotero.p1':['公网页面无法访问你本机 <code>127.0.0.1:8766</code> 的桥接服务。填写 Zotero API Key 后，论文将直接写入你的在线 Zotero 库，再同步到本机客户端。密钥只保存在当前浏览器的 localStorage，不上传本平台服务器。','A public page cannot reach your local bridge at <code>127.0.0.1:8766</code>. With a Zotero API Key, papers go straight to your online Zotero library and then sync to your desktop client. The key is stored only in this browser\'s localStorage and is never uploaded.'],
+'about.zotero.p1':['填写 Zotero API Key 后，论文将直接写入你的在线 Zotero 库，再同步到本机客户端。密钥只保存在当前浏览器的 localStorage，不上传本平台服务器。','With a Zotero API Key, papers go straight to your online Zotero library and then sync to your desktop client. The key is stored only in this browser\'s localStorage and is never uploaded.'],
 'about.zotero.p2':['在 <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener">Zotero 账户设置 → API Keys</a> 创建一把勾选「Allow writes」的密钥；如需写入指定分类，可同时填写 Collection Key。','Create a key with "Allow writes" at <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener">Zotero Settings → API Keys</a>; optionally add a Collection Key.'],
 'about.zotero.keyph':['Zotero API Key（32 位）','Zotero API Key (32 chars)'],
 'about.zotero.colph':['Collection Key（可选）','Collection Key (optional)'],
