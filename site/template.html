@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="description" content="Glacier Information Platform — glacier events, news, and scholarly papers by glaciology research direction">
+<title>冰川信息平台 · Glacier Information Platform</title>
+<style>
+__LEAFLET_CSS__
+:root{
+  --bg:#f2f7fa; --panel:#ffffff; --ink:#143047; --muted:#61798a;
+  --accent:#0b7a9e; --accent2:#0aa6a0; --line:#dbe8ef; --shadow:0 8px 26px rgba(20,48,71,.08);
+  --radius:14px; --sidebar:232px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:linear-gradient(170deg,#0c4f6b,#0a6e83 60%,#0b8a8a);color:#fff;padding:20px 14px;z-index:1000;display:flex;flex-direction:column;gap:18px;box-shadow:4px 0 20px rgba(0,0,0,.12)}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 6px 12px;border-bottom:1px solid rgba(255,255,255,.18)}
+.brand .mark{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.brand h1{margin:0;font-size:16px;line-height:1.25;letter-spacing:.3px}
+.brand small{display:block;font-size:10px;opacity:.78;font-weight:400;letter-spacing:.5px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.82);padding:11px 12px;text-align:left;transition:.18s}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.16);color:#fff}
+.nav button .ico{width:20px;text-align:center;font-size:15px}
+.side-foot{margin-top:auto;font-size:11px;opacity:.72;padding:0 8px;line-height:1.7}
+.side-foot .scope-note{margin-bottom:8px;padding:7px 8px;border-radius:8px;background:rgba(255,255,255,.12);opacity:1;font-size:10.5px;line-height:1.6}
+.main{margin-left:var(--sidebar);padding:20px 24px 40px}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.topbar h2{margin:0;font-size:20px}
+.topbar .sub{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.badge{background:#e6f4f8;color:#0b6c88;border:1px solid #cbe6ef;border-radius:999px;padding:5px 11px;font-size:11px;white-space:nowrap}
+.menu-btn{display:none;border:0;background:var(--panel);border-radius:10px;padding:9px 12px;box-shadow:var(--shadow)}
+.refresh-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #cbe6ef;background:#e6f4f8;color:#0b6c88;border-radius:999px;padding:5px 11px;font-size:11px;white-space:nowrap}
+.refresh-btn:hover{background:#d6edf4}
+.refresh-btn:disabled{opacity:.6;cursor:default}
+.refresh-btn.err{border-color:#f0d2c8;background:#fbeee9;color:#a3432a}
+.account-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel);color:#0b5c78;border-radius:999px;padding:5px 11px;font-size:11px;white-space:nowrap;cursor:pointer}
+.account-btn:hover{background:#eaf6fb}
+.view{display:none}
+.view.active{display:block}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.toolbar label{font-size:12px;color:var(--muted);margin-right:4px}
+select,input[type=search]{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;outline:none;min-width:120px}
+#paperReadFilter{min-width:82px;flex:0 0 auto}
+select:focus,input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,122,158,.12)}
+input[type=search]{flex:1;min-width:180px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.event-layout{display:grid;grid-template-columns:minmax(320px,42%) 1fr;gap:14px}
+.list-panel,.map-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.list-panel{max-height:calc(100vh - 230px);overflow-y:auto}
+.map-panel{height:calc(100vh - 230px);min-height:480px;position:relative}
+#eventMap{height:100%;width:100%;background:#e8f1f5}
+/* 事件卡片：两行紧凑布局（第一行 时间+标题；第二行 关键数据） */
+.event-card{padding:10px 13px;border-bottom:1px solid var(--line);cursor:pointer;transition:.15s}
+.event-card:hover{background:#f6fbfd}
+.event-card:last-child{border-bottom:0}
+.ev-row1{display:flex;gap:9px;align-items:baseline;min-width:0}
+.ev-date{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ev-name{font-weight:650;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.tag{font-size:9px;padding:2px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+.ev-row2{display:flex;gap:8px;align-items:center;margin-top:6px;min-width:0;font-size:11px;color:var(--muted);flex-wrap:nowrap}
+.ev-row2 .tag{flex:0 0 auto}
+.ev-place{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-meta{display:flex;gap:9px;flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 地图图例：右下角悬浮，颜色=事件类型，圆点大小=热度；横向 4 列 2 行 */
+.map-legend{position:absolute;right:10px;bottom:10px;z-index:500;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:8px 11px;box-shadow:var(--shadow);font-size:11px;line-height:1.5;width:max-content;max-width:calc(100% - 20px)}
+.map-legend .ml-head{display:flex;align-items:center;gap:14px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.map-legend .ml-title{font-weight:700;font-size:11px;color:var(--ink);white-space:nowrap}
+#mlTypes{display:grid;grid-template-columns:repeat(4,auto);column-gap:13px;row-gap:3px}
+.map-legend .ml-row{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.map-legend .ml-row i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.16)}
+.map-legend .ml-size{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.map-legend .ml-size b{display:inline-block;border-radius:50%;background:#8e9ba3;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.16)}
+.map-legend .ml-size .d1{width:8px;height:8px}
+.map-legend .ml-size .d3{width:13px;height:13px}
+.map-legend .ml-size .d5{width:18px;height:18px}
+/* 地图快速视野切换：默认全球，可一键缩放到 HMA */
+.map-quick{position:absolute;right:10px;top:10px;z-index:500;display:flex;gap:6px}
+.map-quick .chip{background:rgba(255,255,255,.95);box-shadow:var(--shadow);padding:5px 10px;font-size:11px}
+.map-quick .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.news-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.news-row{display:grid;grid-template-columns:96px 78px 1fr 170px;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.news-row:last-child{border-bottom:0}
+.news-row:hover{background:#f6fbfd}
+.news-row .date{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.news-row .title{font-weight:600;line-height:1.45}
+.news-row .src{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.news-row .cat{font-size:10px;color:#fff;border-radius:999px;padding:3px 9px;text-align:center;white-space:nowrap}
+/* 已读 / 未读：未读显示小圆点，已读整行置灰 */
+.news-row:not(.is-read) .title::before,
+.paper-row:not(.is-read) .title::before,
+.paper-card:not(.is-read) .t::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:2px}
+.news-row.is-read,.paper-row.is-read,.paper-card.is-read{opacity:.52;filter:grayscale(1)}
+.news-row.is-read:hover,.paper-row.is-read:hover,.paper-card.is-read:hover{opacity:.78}
+/* 电脑版论文列表：与最新资讯同一行式布局（日期-类别-标题-作者-来源） */
+.paper-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.paper-row{display:grid;grid-template-columns:96px 88px minmax(0,1fr) 230px 170px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.paper-row:last-child{border-bottom:0}
+.paper-row:hover{background:#f6fbfd}
+.paper-row .date{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper-row .cat{font-size:10px;color:#fff;border-radius:999px;padding:3px 9px;text-align:center;white-space:nowrap}
+.paper-row .title{font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paper-row .authors{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paper-row .src{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paper-mobile{display:none}
+.paper-group{margin-bottom:18px}
+.paper-group h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:14px}
+.paper-group h3 .dot{width:9px;height:9px;border-radius:50%}
+.paper-group h3 .n{font-size:11px;color:var(--muted);font-weight:400}
+.paper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.paper-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);cursor:pointer}
+.paper-card:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(20,48,71,.12)}
+.paper-card .t{font-size:14px;font-weight:600;line-height:1.45;margin-bottom:7px}
+.paper-card .m{font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.paper-card .s{font-size:12px;color:var(--muted);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.paper-detail{margin-top:14px}
+.paper-detail h4{margin:16px 0 8px;font-size:14px;color:var(--accent)}
+.pd-row{margin:8px 0;padding:9px 11px;background:#f7fafc;border:1px solid var(--line);border-radius:8px}
+.pd-row b{font-size:12px;color:var(--accent)}
+.pd-row p{margin:5px 0 0;font-size:12.5px;line-height:1.7;color:#334}
+.paper-links a{margin-right:12px;font-weight:600}
+.zstatus{margin-top:9px;font-size:12px;color:var(--muted);min-height:16px}
+.about{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);max-width:980px}
+.about h3{margin-top:0}
+.about li{margin:5px 0}
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.scope-grid>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#f7fafc}
+.scope-grid h4{margin:0 0 6px;font-size:13px}
+.scope-grid p{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+.zset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#f7fafc;margin:14px 0}
+.zset h4{margin:0 0 8px;font-size:14px}
+.zset p{margin:5px 0;font-size:12px;color:var(--muted);line-height:1.6}
+.zset .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.zset input[type=password]{flex:1;min-width:220px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.zset select{padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;min-width:190px}
+.zset button{padding:9px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:13px;cursor:pointer}
+.zset button.ghost{background:#e7edf3;color:#334}
+.zset .zmsg{font-size:12px;color:#256;min-height:18px}
+.paper-links a{color:var(--accent);text-decoration:none;margin-right:10px;font-size:12.5px}
+.paper-links a:hover{text-decoration:underline}
+.zstatus{font-size:12px;color:var(--muted);margin-top:6px}
+.kw{display:inline-block;background:#eef7fa;border:1px solid #cfe6ee;border-radius:999px;padding:4px 10px;font-size:11px;margin:3px 5px 3px 0;color:#0b6c88}
+.orig-bar{margin:14px 0 2px;padding-top:10px;border-top:1px solid var(--line,#dde5ea);text-align:right}
+.orig-bar button{border:1px solid var(--line,#c8d6df);background:transparent;color:var(--accent,#0b6fb8);border-radius:6px;padding:5px 11px;font-size:12px;cursor:pointer}
+.orig-bar button:hover{background:rgba(11,111,184,.08)}
+.overlay{position:fixed;inset:0;background:rgba(9,30,45,.52);display:none;z-index:2000;align-items:center;justify-content:center;padding:22px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:min(860px,100%);max-height:86vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.modal-head{position:sticky;top:0;background:linear-gradient(120deg,#0c5674,#0b8a8a);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;z-index:2}
+.modal-head h3{margin:0;font-size:17px;line-height:1.45;flex:1}
+.modal-close{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:8px;width:30px;height:30px;font-size:18px;line-height:1}
+.modal-body{padding:18px 22px 26px}
+.modal-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-foot button{border:1px solid var(--line);background:#f5f9fb;color:#0b5c78;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer}
+.modal-foot button:hover:not(:disabled){background:#e8f4f8}
+.modal-foot button:disabled{opacity:.4;cursor:default}
+.modal-foot .pos{font-size:12px;color:var(--muted);white-space:nowrap}
+.auth-modal{background:#fff;border-radius:16px;width:min(400px,100%);box-shadow:0 24px 70px rgba(0,0,0,.28);overflow:hidden}
+.auth-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.auth-role{font-size:12px;color:var(--muted);background:#f2f8fa;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:4px}
+.auth-label{font-size:12px;color:var(--muted);margin-top:4px}
+.auth-body input{border:1px solid var(--line);border-radius:9px;padding:10px 11px;outline:none;font-size:14px}
+.auth-body input:focus{border-color:var(--accent)}
+.auth-msg{font-size:12px;min-height:18px;color:#a3432a}
+.auth-actions{display:flex;gap:8px;margin-top:2px}
+.auth-actions button{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;cursor:pointer}
+.auth-login{background:#0b8a8a;color:#fff;border-color:#0b8a8a!important}
+.auth-reg{background:#eaf6fb;color:#0b5c78}
+.auth-out{background:#fbeee9;color:#a3432a}
+.auth-note{font-size:11px;line-height:1.6;color:var(--muted);margin:6px 0 0}
+.detail-grid{display:grid;grid-template-columns:120px 1fr;gap:9px 16px;font-size:13px}
+.detail-grid dt{color:var(--muted)}
+.detail-grid dd{margin:0;white-space:pre-wrap}
+.src-links{margin:8px 0 0;padding-left:18px}
+.src-links li{margin:4px 0;font-size:12px}
+.mobile-bar{display:none}
+.mobile-only{display:none}
+@media(max-width:900px){
+  :root{--sidebar:260px}
+  .sidebar{transform:translateX(-100%);transition:transform .22s ease}
+  .sidebar.open{transform:none}
+  .main{margin-left:0;padding:8px 10px calc(150px + env(safe-area-inset-bottom, 0px))}
+  .topbar{position:sticky;top:0;z-index:900;margin:-14px -10px 8px;padding:5px 10px;gap:7px;flex-wrap:nowrap;background:rgba(242,247,250,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .menu-btn{display:inline-grid;place-items:center;padding:5px 8px}
+  .topbar h2{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .sub{display:none}
+  .topbar .badge{font-size:9px;padding:3px 6px;white-space:nowrap}
+  .refresh-btn{font-size:11px;padding:5px 8px;white-space:nowrap}
+  .account-btn{font-size:11px;padding:5px 8px}
+  .topbar .btn-label{display:none}
+  .auth-body{padding:16px}
+  .main{padding-top:8px}
+  .toolbar{padding:8px 10px;gap:6px}
+  .toolbar label{display:none}
+  /* 手机地图图例：横向 4 列 2 行，缩小字号避免遮挡视野 */
+  .map-legend{right:6px;bottom:6px;padding:6px 7px;font-size:9px;max-width:calc(100% - 12px)}
+  .map-legend .ml-head{gap:9px;padding-bottom:4px;margin-bottom:4px}
+  .map-legend .ml-title{font-size:9px}
+  #mlTypes{column-gap:7px;row-gap:2px}
+  .map-legend .ml-row{gap:3px}
+  .map-legend .ml-row i{width:6px;height:6px}
+  .map-legend .ml-size{gap:3px}
+  .map-legend .ml-size .d1{width:5px;height:5px}
+  .map-legend .ml-size .d3{width:8px;height:8px}
+  .map-legend .ml-size .d5{width:12px;height:12px}
+  .map-quick{right:6px;top:6px;gap:4px}
+  .map-quick .chip{padding:4px 7px;font-size:10px}
+  #newsCount,#paperCount{margin-left:0;width:auto;font-size:11px}
+  #eventToolbar{position:fixed;left:0;right:0;z-index:1050;margin:0;padding:5px 8px;gap:4px;border-radius:0;border-left:0;border-right:0;border-bottom:0;box-shadow:0 -4px 18px rgba(20,48,71,.10);display:grid;grid-template-columns:auto 1fr 1fr 72px;grid-template-rows:auto auto}
+  #eventCount{grid-area:1/1;align-self:center;margin:0;width:auto;font-size:11px;white-space:nowrap}
+  #yearFilter{grid-area:1/2}
+  #eventCatFilter{grid-area:1/3}
+  #eventSort{grid-area:1/4}
+  #eventSearch{grid-area:2/1/2/4}
+  #mapToggle{grid-area:2/4;justify-self:stretch;text-align:center;padding:6px 4px;font-size:12px}
+  /* 资讯 / 论文检索区：同样压缩为两行并固定在底部导航之上 */
+  #newsToolbar,#paperToolbar{position:fixed;left:0;right:0;z-index:1050;margin:0;padding:5px 8px;gap:4px;border-radius:0;border-left:0;border-right:0;border-bottom:0;box-shadow:0 -4px 18px rgba(20,48,71,.10)}
+  #view-news .toolbar{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto}
+  #newsChips{grid-column:1/4;display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:2px}
+  #newsChips .chip{flex:0 0 auto;padding:4px 9px;font-size:11px}
+  #newsProvince{grid-column:1/2;width:auto;min-width:0;max-width:96px;padding:7px 4px;font-size:12px}
+  #newsSearch{grid-column:2/3;min-width:0}
+  #newsCount{grid-column:3/4;align-self:center;margin:0;width:auto;font-size:10px;white-space:nowrap}
+  #view-papers .toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:auto auto}
+  #topicChips{grid-column:1/5;display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:2px}
+  #topicChips .chip{flex:0 0 auto;padding:4px 9px;font-size:11px}
+  #paperSort{grid-column:1/2;width:auto;min-width:0;padding:7px 4px}
+  #paperSearch{grid-column:2/3}
+  #paperReadFilter{grid-column:3/4;width:auto;min-width:0;padding:7px 4px;font-size:12px}
+  #paperCount{grid-column:4/5;align-self:center;margin:0;width:auto;font-size:10px;white-space:nowrap}
+  select,input[type=search]{width:100%;min-width:0;padding:5px 7px;font-size:12px;height:32px}
+  .event-layout{display:flex;flex-direction:column;gap:7px}
+  .list-panel{max-height:none}
+  .map-panel{order:-1;position:sticky;top:var(--bar-h,0px);z-index:850;height:40vh;min-height:280px;margin-top:0;display:none;border-radius:0 0 12px 12px}
+  .map-panel.show{display:block}
+  .event-card{display:flex;align-items:center;gap:7px;padding:10px 12px;min-width:0}
+  .ev-top{display:flex;align-items:center;gap:6px;margin:0;flex:0 0 auto}
+  .ev-date{font-size:11px}
+  .ev-name{margin:0;flex:1;min-width:0;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ev-place,.ev-meta{display:none}
+  .tag{font-size:9px;padding:2px 6px}
+  .mobile-only{display:inline-flex}
+  .news-row{grid-template-columns:auto auto 1fr;gap:7px;padding:10px 12px;align-items:center}
+  .news-row .date{font-size:11px;white-space:nowrap}
+  .news-row .cat{justify-self:start;font-size:9px;padding:2px 6px}
+  .news-row .title{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .news-row .src{display:none}
+  .paper-list{display:none}
+  .paper-mobile{display:block;width:calc(100% + 20px);max-width:none;margin:0 -10px;overflow:hidden}
+  .paper-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .paper-card{padding:10px 12px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;border-radius:0;border-right:0}
+  .paper-card .t{font-size:12px;font-weight:600;line-height:1.45;margin-bottom:4px;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  .paper-card .m{display:block;font-size:10.5px;gap:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .paper-card .s{display:none}
+  .paper-group h3{font-size:11px;font-weight:600}
+  .paper-group h3 .n{font-size:9.5px}
+  /* 详情弹窗从浏览区顶部展开，不覆盖标题栏；顶部偏移由 JS 写入 --bar-h */
+  .overlay{padding:0;align-items:flex-start;justify-content:center;top:var(--bar-h,0px)}
+  .modal{width:100%;max-height:calc(100vh - var(--bar-h,0px) - 60px - env(safe-area-inset-bottom, 0px));border-radius:0 0 16px 16px;margin-top:0}
+  .modal-head{padding:12px 16px}
+  .modal-head h3{font-size:15px}
+  .modal-body{padding:14px 16px 22px}
+  .modal-foot{padding:8px 12px}
+  .modal-foot button{padding:6px 10px;font-size:12px}
+  .detail-grid{grid-template-columns:1fr;gap:2px}
+  .detail-grid dd{margin-bottom:9px}
+  .mobile-bar{display:flex;position:fixed;inset:auto 0 0 0;height:calc(60px + env(safe-area-inset-bottom, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);background:#fff;border-top:1px solid var(--line);z-index:1100;box-shadow:0 -4px 18px rgba(20,48,71,.08)}
+  .mobile-bar button{position:relative;flex:1;border:0;background:transparent;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:4px 5px;border-radius:12px;transition:.18s}
+  .mobile-bar button .ico{font-size:17px;line-height:1;transition:.18s}
+  .mobile-bar button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 12px rgba(11,122,158,.28)}
+  .mobile-bar button.active .ico{transform:translateY(-1px)}
+  .mobile-bar button[aria-current="page"]::after{content:'';position:absolute;bottom:3px;width:16px;height:2px;border-radius:2px;background:rgba(255,255,255,.9)}
+}
+@media(max-width:420px){
+  /* 窄屏优先保证“搜索 + 未读筛选”同排完整可见；篇数在方向栏已显示。 */
+  #view-papers .toolbar{grid-template-columns:auto minmax(0,1fr) auto}
+  #topicChips{grid-column:1/4}
+  #paperSort{width:84px}
+  #paperReadFilter{grid-column:3/4}
+  #paperCount{display:none}
+}
+html[lang=en] .nav small{display:none}
+.lang-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel);color:#0b5c78;border-radius:999px;padding:5px 11px;font-size:11px;white-space:nowrap;cursor:pointer}
+.lang-btn:hover{background:#eaf6fb}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark">❄</div>
+      <div><h1 data-i18n="brand.title">冰川信息平台</h1><small data-i18n="brand.sub">GLACIER INFORMATION · ALL GLACIER</small></div>
+    </div>
+    <nav class="nav">
+      <button data-view="events" class="active"><span class="ico">◉</span><span data-i18n="nav.events">冰川事件</span> <small>Events</small></button>
+      <button data-view="news"><span class="ico">▤</span><span data-i18n="nav.news">最新资讯</span> <small>News</small></button>
+      <button data-view="papers"><span class="ico">✦</span><span data-i18n="nav.papers">学术论文</span> <small>Research</small></button>
+      <button data-view="about"><span class="ico">ⓘ</span><span data-i18n="nav.about">关于平台</span> <small>About</small></button>
+    </nav>
+    <div class="side-foot">
+      <span data-i18n="side.kw">关键词 / Keywords</span><br>glacier · 冰川<br>glacier hazard · 冰川灾害<br>GLOF · ice avalanche · cryosphere<br><br>
+      <span data-i18n="side.snapshot">数据快照</span> <span id="sideGen">—</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单" data-i18n-title="menu.aria">☰</button>
+      <div><h2 id="viewTitle" data-i18n="title.events">冰川事件 · Glacier Events</h2><div class="sub" id="viewSub" data-i18n="sub.events">全球冰川相关事件记录与地图分布</div></div>
+      <div class="spacer"></div>
+      <span class="badge" id="topBadge">—</span>
+      <button class="refresh-btn" id="refreshBtn" title="从服务器拉取最新数据" data-i18n-title="refresh.title">⟳<span class="btn-label" data-i18n="refresh.label"> 刷新数据</span></button>
+      <button class="lang-btn" id="langBtn" title="Switch to English">🌐 <span class="btn-label">EN</span></button>
+      <button class="account-btn" id="authBtn" title="登录 / 注册" data-i18n-title="auth.title">👤<span class="btn-label"> 登录</span></button>
+    </div>
+
+    <section class="view active" id="view-events">
+      <div class="toolbar" id="eventToolbar">
+        <label data-i18n="ev.year">年份</label><select id="yearFilter"><option value="all" data-i18n="ev.year.all">全部年份</option></select>
+        <label data-i18n="ev.type">类型</label><select id="eventCatFilter"><option value="" data-i18n="ev.type.all">全部类型</option></select>
+        <input type="search" id="eventSearch" data-i18n-ph="ev.search" placeholder="搜索事件名称、地点、国家…">
+        <label data-i18n="ev.sort">排序</label><select id="eventSort"><option value="latest" data-i18n="ev.sort.latest">最新</option><option value="hot" data-i18n="ev.sort.hot">热度</option></select>
+        <button class="chip mobile-only" id="mapToggle" data-i18n="map.hide">隐藏地图</button>
+        <span class="count" id="eventCount">—</span>
+      </div>
+      <div class="event-layout">
+        <div class="list-panel" id="eventList"></div>
+        <div class="map-panel show" id="mapPanel">
+          <div id="eventMap"></div>
+          <div class="map-quick" id="mapQuick">
+            <button type="button" class="chip on" id="mapGlobalBtn" title="快速缩放到全球视图" data-i18n="map.global" data-i18n-title="map.global.title">🌐 全球</button>
+            <button type="button" class="chip" id="mapHmaBtn" title="快速缩放到 HMA 高亚洲范围" data-i18n-title="map.hma.title">⤢ HMA</button>
+          </div>
+          <div class="map-legend" id="mapLegend">
+            <div class="ml-head"><div class="ml-title" data-i18n="legend.title">图例 · Legend</div><div class="ml-size"><b class="d1"></b><b class="d3"></b><b class="d5"></b><span data-i18n="legend.heat">热度 低 → 高</span></div></div>
+            <div id="mlTypes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-news">
+      <div class="toolbar" id="newsToolbar"><div class="chips" id="newsChips"></div><select id="newsProvince" title="六省区冰川冰湖项目政府招标筛选" style="display:none" data-i18n-title="news.prov.title"><option value="" data-i18n="news.prov.all">全部省区</option></select><input type="search" id="newsSearch" data-i18n-ph="news.search" placeholder="搜索资讯标题、来源、摘要…"><span class="count" id="newsCount">—</span></div>
+      <div class="news-list" id="newsList"></div>
+    </section>
+
+    <section class="view" id="view-papers">
+      <div class="toolbar" id="paperToolbar"><div class="chips" id="topicChips"></div><label data-i18n="paper.sort">排序</label><select id="paperSort" title="全部方向论文按发表时间或文章热度（被引次数）排序" data-i18n-title="paper.sort.title"><option value="date" data-i18n="paper.newest">最新发表</option><option value="hot" data-i18n="paper.hot">文章热度（被引）</option></select><input type="search" id="paperSearch" data-i18n-ph="paper.search" placeholder="搜索论文标题、作者、主题…"><select id="paperReadFilter" title="默认显示未读；已读记录保存在当前浏览器配置中" data-i18n-title="paper.read.title"><option value="unread" data-i18n="paper.unread">未读</option><option value="read" data-i18n="paper.read">已读</option><option value="all" data-i18n="paper.all">全部</option></select><span class="count" id="paperCount">—</span></div>
+      <div id="paperList"></div>
+    </section>
+
+    <section class="view" id="view-about">
+      <div class="about">
+        <h3 data-i18n="about.h1">冰川信息平台 · Glacier Information Platform</h3>
+        <p data-i18n="about.p1">学术论文按冰川学研究方向归类，由 Scholar 以 <b>glacier</b> 通用词检索（非仅 glacier hazards），便于从冰湖水文、冰体稳定性、冰盖物质平衡、遥感监测等分支浏览。</p>
+        <div>
+          <span class="kw">glacier</span><span class="kw">冰川</span><span class="kw">glacier hazard</span><span class="kw">冰川灾害</span>
+          <span class="kw">GLOF</span><span class="kw">ice avalanche</span><span class="kw">cryosphere</span><span class="kw">glaciology</span>
+        </div>
+        <h3 data-i18n="about.data">数据说明</h3>
+        <ul>
+          <li data-i18n="about.li1">事件库：2000–2026 年共 <b id="aboutEvents">—</b> 条，含 2020 年以来实发灾害事件与 2000—2019 年网络报道历史事件回溯。</li>
+          <li data-i18n="about.li2">资讯库：<b id="aboutNews">—</b> 条（以灾害与风险资讯为主），其中研究论文 <b id="aboutPapers">—</b> 条。</li>
+          <li data-i18n="about.li3">学术论文：共 <b id="aboutPapersAll">—</b> 篇，其中 Scholar 以 <b>glacier</b> 通用词检索、按 7 个冰川学方向收录 <b id="aboutScholar">—</b> 篇（含题名、作者、期刊、DOI 与被引次数）。</li>
+          <li data-i18n="about.li4">资讯/事件快照时间：<b id="aboutGen">—</b>；论文检索时间：<b id="aboutPaperGen">—</b>。原灾害平台保持独立运行，本平台为其主题扩展副本。</li>
+        </ul>
+        <h3 data-i18n="about.mapbox">地图底图 · Mapbox</h3>
+        <div class="zset">
+          <h4 data-i18n="about.mapbox.h4">Mapbox Public Access Token</h4>
+          <p data-i18n="about.mapbox.p1">填入 <code>pk.</code> 开头的 Public Token 后，事件地图自动切换为 Mapbox 底图；未填写时继续使用 OpenStreetMap。Token 只保存在当前浏览器 localStorage，不上传本平台服务器。</p>
+          <p data-i18n="about.mapbox.p2">建议使用在 Mapbox 后台限制允许域名的 Public Token。样式默认 <b>satellite-streets-v12</b>，可随时切换。</p>
+          <div class="row">
+            <input type="password" id="mapboxToken" placeholder="pk.eyJ..." autocomplete="off">
+            <select id="mapboxStyle" title="Mapbox 底图样式">
+              <option value="satellite-streets-v12" data-i18n="opt.sat">卫星街道 · satellite-streets-v12</option>
+              <option value="streets-v12" data-i18n="opt.streets">街道 · streets-v12</option>
+              <option value="outdoors-v12" data-i18n="opt.outdoors">户外地形 · outdoors-v12</option>
+              <option value="light-v11" data-i18n="opt.light">浅色 · light-v11</option>
+            </select>
+            <button id="mapboxSave" data-i18n="about.mapbox.save">保存并切换</button>
+            <button class="ghost" id="mapboxClear" data-i18n="about.mapbox.clear">清除（恢复 OSM）</button>
+          </div>
+          <div class="zmsg" id="mapboxMsg" data-i18n="init.mapbox.osm2">当前底图：OpenStreetMap</div>
+        </div>
+        <h3 data-i18n="about.zotero">添加到 Zotero · 跨电脑设置</h3>
+        <div class="zset">
+          <h4 data-i18n="about.zotero.h4">Zotero 云端直连（推荐外网/其他电脑使用）</h4>
+          <p data-i18n="about.zotero.p1">公网页面无法访问你本机 <code>127.0.0.1:8766</code> 的桥接服务。填写 Zotero API Key 后，论文将直接写入你的在线 Zotero 库，再同步到本机客户端。密钥只保存在当前浏览器的 localStorage，不上传本平台服务器。</p>
+          <p data-i18n="about.zotero.p2">在 <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener">Zotero 账户设置 → API Keys</a> 创建一把勾选「Allow writes」的密钥；如需写入指定分类，可同时填写 Collection Key。</p>
+          <div class="row">
+            <input type="password" id="zoteroKey" data-i18n-ph="about.zotero.keyph" placeholder="Zotero API Key（32 位）" autocomplete="off">
+            <input type="text" id="zoteroCollection" data-i18n-ph="about.zotero.colph" placeholder="Collection Key（可选）" style="max-width:200px">
+            <button id="zoteroSave" data-i18n="about.zotero.save">保存并验证</button>
+            <button class="ghost" id="zoteroClear" data-i18n="about.zotero.clear">清除</button>
+          </div>
+          <div class="zmsg" id="zoteroMsg" data-i18n="init.zotero.none">未配置：点击「添加到Zotero」时优先使用本机桥接；桥接不可用则下载 RIS 元信息。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-bar">
+  <button data-view="events" class="active"><span class="ico">◉</span><span data-i18n="mob.events">事件</span></button>
+  <button data-view="news"><span class="ico">▤</span><span data-i18n="mob.news">资讯</span></button>
+  <button data-view="papers"><span class="ico">✦</span><span data-i18n="mob.papers">论文</span></button>
+  <button data-view="about"><span class="ico">ⓘ</span><span data-i18n="mob.about">关于</span></button>
+</nav>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"><div class="modal-head"><h3 id="modalTitle"></h3><button class="modal-close" id="modalClose" aria-label="关闭" data-i18n-title="-modal.close">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"><button type="button" id="prevItem" data-i18n="modal.prev">← 上一条</button><span class="pos" id="navPos">—</span><button type="button" id="nextItem" data-i18n="modal.next">下一条 →</button></div></div></div>
+
+<div class="overlay" id="authOverlay"><div class="auth-modal">
+  <div class="modal-head"><h3 data-i18n="auth.title2">账号登录 / 注册</h3><button class="modal-close" id="authClose" aria-label="关闭" data-i18n-title="-modal.close">×</button></div>
+  <div class="auth-body">
+    <div class="auth-role" id="authRole" data-i18n="auth.role.anon">当前身份：未登录（匿名已读）</div>
+    <label class="auth-label" data-i18n="auth.account">账号</label><input id="authUser" autocomplete="username" data-i18n-ph="auth.user.ph" placeholder="2–24 位字母、数字或中文">
+    <label class="auth-label" data-i18n="auth.pwd">密码</label><input id="authPwd" type="password" autocomplete="current-password" data-i18n-ph="auth.pwd.ph" placeholder="至少 4 位">
+    <div class="auth-msg" id="authMsg"></div>
+    <div class="auth-actions"><button type="button" class="auth-login" id="authLogin" data-i18n="auth.login">登录</button><button type="button" class="auth-reg" id="authRegister" data-i18n="auth.register">注册</button><button type="button" class="auth-out" id="authLogout" style="display:none" data-i18n="auth.logout">退出登录</button></div>
+    <p class="auth-note" data-i18n="auth.note">账号与已读记录保存在本浏览器，按账号隔离；同一浏览器多标签页实时同步，换设备/换浏览器不互通（需服务端账号系统）。</p>
+  </div>
+</div></div>
+
+<script>
+__LEAFLET_JS__
+</script>
+<script>
+/* 安全 localStorage：隐私模式 / 受限 webview 下访问存储可能抛 SecurityError，
+   若顶层初始化直接调用会中断整个 init()，留下空白页面。统一走此封装。 */
+const LS={
+  get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,v);}catch(e){}},
+  del(k){try{localStorage.removeItem(k);}catch(e){}}
+};
+let DATA=__DATA_JSON__;
+let EVENTS=DATA.years||{};
+let NEWS=DATA.news||[];
+let PAPERS=DATA.papers||[];
+let GEN=DATA.generatedAt||'—';
+
+/* 事件类型归并为 4 类：[名称, 颜色]。统一圆点，靠大小体现热度、4 种醒目高对比色区分。 */
+const EVENT_CAT={
+  glof:['冰湖溃决 / GLOF','Glacial Lake Outburst / GLOF','#0b6fb8'],
+  flood:['冰川洪水','Glacial Flood','#7b2cbf'],
+  debris:['冰川泥石流 / 碎屑流','Glacial Debris Flow','#e36b09'],
+  collapse:['冰 / 雪 / 岩崩','Ice / Snow / Rock Avalanche','#d62828']
+};
+/* 原始 8 类 category → 归并后的 4 类 group key（不改动数据本身） */
+const CAT_GROUP={
+  glof:'glof',
+  jokulhlaup:'flood', 'glacier-flood':'flood',
+  debris_flow:'debris', 'glacier-debris-flood':'debris',
+  ice_avalanche:'collapse', snow_avalanche:'collapse', 'ice-rock-avalanche':'collapse'
+};
+function catGroup(e){return CAT_GROUP[e&&e.category]||'glof';}
+const NEWS_CAT={
+  research:['研究论文','Research Paper','#7b4ab5'], policy:['政策工程','Policy & Engineering','#2b8cbe'],
+  assessment:['评估报告','Assessment','#1f9d72'], outlook:['趋势展望','Outlook','#e0a020'],
+  procurement:['政府招标','Government Tender','#c0392b'], watch:['待核实','To Verify','#8e9ba3']
+};
+const PROVINCES=['西藏','新疆','甘肃','四川','云南','青海'];
+const PROVINCES_EN=['Tibet','Xinjiang','Gansu','Sichuan','Yunnan','Qinghai'];
+/* 学术论文按冰川学研究方向归类（primary direction） */
+const TOPICS={
+  dynamics:{cn:'冰川动力学与冰体稳定性',en:'Glacier dynamics & stability',color:'#c0392b'},
+  lakes:{cn:'冰湖与冰川水文',en:'Glacial lakes & hydrology',color:'#2b8cbe'},
+  icesheet:{cn:'冰盖与海平面',en:'Ice sheets & sea level',color:'#16a085'},
+  climate:{cn:'冰冻圈气候与极端事件',en:'Cryosphere climate & extremes',color:'#7b4ab5'},
+  remote:{cn:'冰川遥感与监测',en:'Remote sensing & monitoring',color:'#d35400'},
+  permafrost:{cn:'冻土与山地冰冻圈',en:'Permafrost & mountain cryosphere',color:'#8e6e3c'},
+  risk:{cn:'冰川灾害风险与适应',en:'Hazard risk & adaptation',color:'#0b7a9e'}
+};
+const PAPER_TOPIC={
+  'RN-SCHOLAR-IMJA-BARUN-EWS-20261203':'lakes',
+  'RN-CAM-LAKE-202611':'risk',
+  'RN-KG-ALAARCHA-20261125':'lakes',
+  'RN-SCHOLAR-BLATTEN-FRIC-20260907':'dynamics',
+  'RN-SCHOLAR-BLATTEN-SEIS-2026':'remote',
+  'RN-SCHOLAR-ICEAVAL-RISK-2026':'risk',
+  'RN-SCHOLAR-GYRONG826-YIN-202610':'dynamics',
+  'RN-SCHOLAR-GYRONG826-GUO-2026':'dynamics',
+  'RN-SCHOLAR-GYRONG826-JMS-2026':'dynamics',
+  'RN-SCHOLAR-GYRONG708-ERODEP-202604':'lakes',
+  'RN-SCHOLAR-QGLOF-20260912':'risk',
+  'RN-SCHOLAR-INSAR-GLOF-TP-20260727':'remote',
+  'RN-SCHOLAR-SURGE-HAZARD-REV-202603':'dynamics',
+  'RN-SCHOLAR-ICEDAM-TP-20260105':'lakes',
+  'RN-SCHOLAR-CHIP-HKH-2026':'climate',
+  'RN-SCHOLAR-GYRONG826-POT-20260914':'remote',
+  'RN-SCHOLAR-YANZIGOU-SEIS-20260623':'remote',
+  'RN-SCHOLAR-ZELUNGLUNG-MOB-20260612':'dynamics',
+  'RN-SCHOLAR-BURIEDICE-DEBRIS-20260417':'dynamics',
+  'RN-SCHOLAR-FREEZETHAW-AMNY-20260220':'permafrost',
+  'RN-SCHOLAR-BHUTAN-GLOF-RISK-20260303':'risk',
+  'RN-SCHOLAR-ERL-GLOF-RAIL-202601':'lakes',
+  'RN-SCHOLAR-GEOHAZ-SETCORRIDOR-2026':'risk',
+  'RN-SCHOLAR-TIANSAN-CORRIDOR-20261128':'risk',
+  'RN-SCHOLAR-BADRINATH-HANGING-20261028':'dynamics',
+  'RN-SCHOLAR-KASHMIR-GLOF-20260102':'lakes',
+  'RN-SCHOLAR-HKH-CRYO-REV-20260305':'climate',
+  'RN-SCHOLAR-GLOF-RA-REV-20261012':'risk',
+  'RN-SCHOLAR-GREENLAND-GLOF-FEEDBACK-20261124':'icesheet',
+  'RN-SCHOLAR-SAGARMATHA-SGL-20260717':'lakes',
+  'RN-CN-BAYI-GLACIER-20261129':'climate',
+  'RN-SCHOLAR-GREENLAND-WETMELT-20261205':'icesheet'
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 账号系统（本地实现）：账号、登录会话与已读状态均保存在当前浏览器，按账号隔离；
+   同源多标签页通过 storage 事件实时同步。跨设备同步需服务端，本版本不具备。 */
+const ACC_KEY='glacier_accounts';
+const SESSION_KEY='glacier_session_user';
+const READ_KEY='glacier_read_ids';
+
+/* ---------- Bilingual UI (zh / en) ---------- */
+const I18N={
+'page.title':['冰川信息平台 · Glacier Information Platform','Glacier Information Platform · Glacier Data & Research'],
+'page.desc':['冰川信息平台 · Glacier Information Platform — 冰川事件、冰川资讯与按冰川学研究方向分类的学术论文','Glacier Information Platform — glacier events, news, and scholarly papers by glaciology research direction'],
+'brand.title':['冰川信息平台','Glacier Information Platform'],
+'brand.sub':['GLACIER INFORMATION · ALL GLACIER','GLACIER INFORMATION · ALL GLACIER'],
+'nav.events':['冰川事件','Events'],'nav.news':['最新资讯','News'],'nav.papers':['学术论文','Research'],'nav.about':['关于平台','About'],
+'side.kw':['关键词 / Keywords','Keywords'],'side.snapshot':['数据快照','Data snapshot'],
+'menu.aria':['打开菜单','Open menu'],
+'title.events':['冰川事件 · Glacier Events','Glacier Events'],
+'sub.events':['全球冰川事件地图；当前事件库为灾害类实发事件（来自冰川灾害信息平台）','Global map of glacier events; records are documented hazard events from the Glacier Hazard Information Platform'],
+'title.news':['最新资讯 · Glacier News','Glacier News'],
+'sub.news':['研究、政策、评估与趋势；当前快照以冰川灾害与风险资讯为主','Research, policy, assessments and outlook; snapshot focused on glacier hazards and risk'],
+'title.papers':['学术论文 · Glacier Research','Glacier Research'],
+'sub.papers':['Scholar 以 glacier 通用词检索 · 覆盖 7 个冰川学方向（含非灾害研究）；可按发表时间或文章热度（被引）排序','Scholar-style "glacier" search across 7 glaciology directions (including non-hazard research); sort by date or citations'],
+'title.about':['关于平台 · About','About the Platform'],'sub.about':['','' ],
+'badge.data':['数据 ','Data '],
+'refresh.title':['从服务器拉取最新数据','Fetch latest data from server'],
+'refresh.label':[' 刷新数据',' Refresh'],
+'auth.title':['登录 / 注册','Sign in / Register'],
+'auth.label':['登录','Sign in'],
+'lang.title':['Switch to English','切换到中文'],
+'ev.year':['年份','Year'],'ev.year.all':['全部年份','All years'],
+'ev.type':['类型','Type'],'ev.type.all':['全部类型','All types'],
+'ev.search':['搜索事件名称、地点、国家…','Search event name, place, country…'],
+'ev.sort':['排序','Sort'],'ev.sort.latest':['最新','Latest'],'ev.sort.hot':['热度','Heat'],
+'map.hide':['隐藏地图','Hide map'],'map.show':['显示地图','Show map'],
+'map.global':['🌐 全球','🌐 Global'],'map.global.title':['快速缩放到全球视图','Zoom to global view'],
+'map.hma.title':['快速缩放到 HMA 高亚洲范围','Zoom to High Mountain Asia (HMA)'],
+'legend.title':['图例 · Legend','Legend'],'legend.heat':['热度 低 → 高','Heat low → high'],
+'news.all':['全部','All'],'news.prov.all':['全部省区','All provinces'],
+'news.prov.title':['六省区冰川冰湖项目政府招标筛选','Filter government tenders by province'],
+'news.search':['搜索资讯标题、来源、摘要…','Search news title, source, summary…'],
+'paper.sort':['排序','Sort'],'paper.sort.title':['全部方向论文按发表时间或文章热度（被引次数）排序','Sort papers by publication date or citation count'],
+'paper.newest':['最新发表','Newest'],'paper.hot':['文章热度（被引）','Most cited'],
+'paper.search':['搜索论文标题、作者、主题…','Search title, authors, topic…'],
+'paper.read.title':['默认显示未读；已读记录保存在当前浏览器配置中','Unread by default; read status is stored locally in this browser'],
+'paper.unread':['未读','Unread'],'paper.read':['已读','Read'],'paper.all':['全部','All'],
+'paper.topics.all':['全部方向','All directions'],
+'paper.topics.papers':[' 篇',' papers'],
+'count.events':['共 {n} 条事件','{n} events'],'count.news':['共 {n} 条资讯','{n} news items'],
+'count.papers.all':['共 {n} 篇','{n} papers'],'count.papers.unread':['未读 {n} 篇','{n} unread'],
+'count.papers.read':['已读 {n} 篇','{n} read'],
+'empty.events':['没有符合条件的事件','No matching events'],
+'empty.news':['没有符合条件的资讯','No matching news items'],
+'empty.papers':['没有符合条件的论文','No matching papers'],
+'mob.events':['事件','Events'],'mob.news':['资讯','News'],'mob.papers':['论文','Research'],'mob.about':['关于','About'],
+'-modal.close':['关闭','Close'],'modal.prev':['← 上一条','← Previous'],'modal.next':['下一条 →','Next →'],
+'cat.glof':['冰湖溃决 / GLOF','Glacial Lake Outburst / GLOF'],
+'cat.flood':['冰川洪水','Glacial Flood'],
+'cat.debris':['冰川泥石流 / 碎屑流','Glacial Debris Flow'],
+'cat.collapse':['冰 / 雪 / 岩崩','Ice / Snow / Rock Avalanche'],
+'cat.other':['其他事件','Other Event'],
+'ncat.research':['研究论文','Research Paper'],'ncat.policy':['政策工程','Policy & Engineering'],
+'ncat.assessment':['评估报告','Assessment'],'ncat.outlook':['趋势展望','Outlook'],
+'ncat.procurement':['政府招标','Government Tender'],'ncat.watch':['待核实','To Verify'],
+'ncat.other':['其他','Other'],
+'prov.tibet':['西藏','Tibet'],'prov.xinjiang':['新疆','Xinjiang'],'prov.gansu':['甘肃','Gansu'],
+'prov.sichuan':['四川','Sichuan'],'prov.yunnan':['云南','Yunnan'],'prov.qinghai':['青海','Qinghai'],
+'ev.deaths':['死亡 ','Deaths '],'ev.deaths.na':['死亡?','Deaths ?'],'ev.sources':['源 ','Sources '],
+'ev.date':['日期','Date'],'ev.place':['地点','Location'],'ev.type':['类型','Type'],
+'ev.coord':['坐标','Coordinates'],'ev.casualties':['死亡 / 失联','Fatalities / Missing'],
+'ev.na':['未统计','Not reported'],'ev.indep':['独立来源','Independent sources'],
+'ev.auth':['权威来源','Authoritative source'],'ev.process':['过程机制','Process'],
+'ev.impact':['影响','Impact'],'ev.dedup':['去重说明','Deduplication note'],
+'ev.src':['来源','Sources'],
+'news.date':['日期','Date'],'news.cat':['分类','Category'],'news.prov':['省区','Province'],
+'news.src':['来源','Source'],'news.summary':['摘要','Summary'],'news.rel':['关联事件','Related event'],
+'news.details':['内容详情 / Details','Details'],
+'news.tender':['查看招标公告原文 →','View tender notice →'],
+'news.origin':['查看原文 / DOI →','View original / DOI →'],
+'paper.dir':['研究方向','Research direction'],'paper.pub':['发表日期','Published'],
+'paper.authors':['主要作者','Authors'],'paper.affs':['作者单位','Affiliations'],
+'paper.area':['主要研究区','Study area'],'paper.journal':['期刊 / 来源','Journal / Source'],
+'paper.cites':['被引次数','Citations'],'paper.origin':['检索来源','Index source'],
+'paper.details':['论文详情 / Details','Details'],'paper.note':['论文说明','Note'],
+'pd.studyArea':['研究区 / Study area','Study area'],'pd.authors':['作者 / Authors','Authors'],
+'pd.affiliations':['作者单位 / Affiliations','Affiliations'],
+'pd.methods':['研究方法 / Methods','Methods'],'pd.results':['主要结果 / Results','Results'],
+'pd.conclusion':['研究结论 / Conclusion','Conclusion'],'pd.abstract':['摘要 / Abstract','Abstract'],
+'paper.note.text':['该资讯未提供可用于学术检索的 DOI；论文细节以来源資訊为准。','This item has no DOI for scholarly lookup; see the original source for full details.'],
+'paper.newssum':['资讯摘要','News summary'],'paper.addz':['[添加到Zotero]','[Add to Zotero]'],
+'paper.et':[' 等',' et al.'],'paper.cited':['被引 ','Cited '],
+'auth.title2':['账号登录 / 注册','Sign in / Register'],
+'auth.role.user':['当前身份：普通用户','Status: Signed in'],
+'auth.role.admin':['当前身份：管理员','Status: Administrator'],
+'auth.role.anon':['当前身份：未登录（匿名已读）','Status: Not signed in (anonymous read tracking)'],
+'auth.account':['账号','Account'],'auth.pwd':['密码','Password'],
+'auth.user.ph':['2–24 位字母、数字或中文','2–24 letters, digits or Chinese characters'],
+'auth.pwd.ph':['至少 4 位','At least 4 characters'],
+'auth.login':['登录','Sign in'],'auth.register':['注册','Register'],'auth.logout':['退出登录','Sign out'],
+'auth.note':['账号与已读记录保存在本浏览器，按账号隔离；同一浏览器多标签页实时同步，换设备/换浏览器不互通（需服务端账号系统）。','Accounts and read status are stored locally in this browser and isolated per account; tabs in the same browser sync live, but other devices/browsers do not (requires a server-side account system).'],
+'auth.err.empty':['请输入账号和密码','Please enter account and password'],
+'auth.err.user':['账号需为 2–24 位字母、数字或中文','Account must be 2–24 letters, digits or Chinese characters'],
+'auth.err.pwd':['密码至少 4 位','Password must be at least 4 characters'],
+'auth.err.exists':['该账号已存在，请直接登录','Account already exists; please sign in'],
+'auth.ok.reg':['注册成功，已自动登录','Registered and signed in'],
+'auth.err.bad':['账号或密码不正确','Incorrect account or password'],
+'auth.ok.login':['登录成功','Signed in'],'auth.ok.out':['已退出登录','Signed out'],
+'auth.btn.admin':['（管理员）',' (admin)'],'auth.btn.tip':['当前账号：{u}{a}，点击管理账号','Account: {u}{a}; click to manage'],
+'refresh.ing':['⟳ 拉取中…','⟳ Fetching…'],'refresh.ok.same':['✓ 已是最新','✓ Up to date'],
+'refresh.ok.new':['✓ 已更新','✓ Updated'],'refresh.local':['在线版可刷新','Online only'],
+'refresh.fail':['刷新失败','Refresh failed'],
+'refresh.alert.local':['单文件版通过 file:// 打开时无法读取在线数据。请打开公网在线版，或运行本地构建脚本更新数据。','The standalone file opened via file:// cannot fetch live data. Open the online version or run the local build script to update.'],
+'refresh.alert.fail':['刷新失败：{e}\n请稍后重试，或确认 data.json 已随站点发布。','Refresh failed: {e}\nPlease retry later, or verify data.json was published with the site.'],
+'refresh.err.fmt':['数据格式异常','Invalid data format'],
+'init.mapbox.note':['当前底图：Mapbox · {s}','Basemap: Mapbox · {s}'],
+'init.mapbox.osm':['当前底图：OpenStreetMap（填写 Token 后切换 Mapbox）','Basemap: OpenStreetMap (enter a token to switch to Mapbox)'],
+'init.mapbox.osm2':['当前底图：OpenStreetMap','Basemap: OpenStreetMap'],
+'init.mapbox.bad':['Token 格式不正确：应以 pk. 开头。','Invalid token format: must start with pk.'],
+'init.zotero.cloud':['已配置云端直连（用户 ID {u}）：任何电脑均可直接写入在线 Zotero 库。','Cloud sync configured (user ID {u}): you can write directly to your online Zotero library from any computer.'],
+'init.zotero.pending':['已保存密钥，但尚未验证；点「保存并验证」获取用户 ID。','Key saved but not yet verified; click "Save & Verify" to retrieve your user ID.'],
+'init.zotero.none':['未配置：点击「添加到Zotero」时优先使用本机桥接；桥接不可用则下载 RIS 元信息。','Not configured: "Add to Zotero" tries the local bridge first, then downloads RIS metadata if unavailable.'],
+'init.zotero.cleared':['已清除：点击「添加到Zotero」将优先本机桥接，失败则下载 RIS。','Cleared: "Add to Zotero" tries the local bridge first, then downloads RIS.'],
+'zotero.key.bad':['密钥格式不正确：应为 16–40 位字母数字。','Invalid key: must be 16–40 alphanumeric characters.'],
+'zotero.verify':['正在验证密钥…','Verifying key…'],
+'zotero.verify.bad':['该密钥无写入权限','This key lacks write permission'],
+'zotero.verify.no_uid':['返回中缺少 userID','Response missing userID'],
+'zotero.verify.ok':['验证成功：用户 ID {u}，已保存到本机浏览器。任何电脑打开本页填写同一密钥即可云端导入。','Verified: user ID {u}, saved in this browser. Enter the same key on any computer to sync to Zotero.'],
+'zotero.verify.fail':['验证失败：{e}（密钥不会保存）','Verification failed: {e} (key not saved)'],
+'zotero.write.fail':['写入失败 HTTP {s} {t}','Write failed HTTP {s} {t}'],
+'zotero.no_key':['未返回条目 Key','No item key returned'],
+'zotero.extra.dir':['研究方向: ','Research direction: '],
+'zotero.extra.src':['来源: 冰川信息平台','Source: Glacier Information Platform'],
+'zotero.extra.cites':['被引次数: ','Citations: '],
+'zotero.extra.title':['平台标题: ','Platform title: '],
+'zotero.no_doi':['未找到 DOI，已下载 RIS 元信息','No DOI found; downloaded RIS metadata'],
+'zotero.connect':['正在连接本地 Zotero…','Connecting to local Zotero…'],
+'zotero.exists':['该论文已在 Zotero 中','Already in Zotero'],
+'zotero.pdf':['已添加论文与 PDF 原文到 Zotero','Added paper and PDF to Zotero'],
+'zotero.meta':['已添加论文元信息到 Zotero（无可下载原文）','Added paper metadata to Zotero (no downloadable PDF)'],
+'zotero.cloud.ing':['本地桥接不可用，正在写入在线 Zotero…','Local bridge unavailable; writing to online Zotero…'],
+'zotero.cloud.exists':['该论文已在在线 Zotero 中','Already in online Zotero'],
+'zotero.cloud.pdf':['已添加论文与 PDF 原文到在线 Zotero','Added paper and PDF to online Zotero'],
+'zotero.cloud.meta':['已添加论文元信息到在线 Zotero（原文受跨域限制未上传）','Added paper metadata to online Zotero (PDF blocked by CORS)'],
+'zotero.cloud.fail':['在线写入失败：{e}，已下载 RIS','Online write failed: {e}; downloaded RIS'],
+'zotero.fallback':['本地 Zotero 桥接不可用，未配置云端密钥，已下载 RIS 元信息（可在「关于平台」配置 API Key）','Local Zotero bridge unavailable and no cloud key configured; downloaded RIS metadata (set an API key in "About")'],
+'about.h1':['冰川信息平台 · Glacier Information Platform','Glacier Information Platform'],
+'about.p1':['学术论文按冰川学研究方向归类，由 Scholar 以 <b>glacier</b> 通用词检索（非仅 glacier hazards），便于从冰湖水文、冰体稳定性、冰盖物质平衡、遥感监测等分支浏览。','Scholarly papers are grouped by glaciology research direction using a broad <b>glacier</b> search (not only glacier hazards), covering glacial-lake hydrology, ice stability, ice-sheet mass balance, remote sensing and more.'],
+'about.data':['数据说明','Data Notes'],
+'about.li1':['事件库：2000–2026 年共 <b id="aboutEvents">—</b> 条，含 2020 年以来实发灾害事件与 2000—2019 年网络报道历史事件回溯。','Event catalogue: <b id="aboutEvents">—</b> records for 2000–2026, including documented hazard events since 2020 and historical web-reported events for 2000–2019.'],
+'about.li2':['资讯库：<b id="aboutNews">—</b> 条（以灾害与风险资讯为主），其中研究论文 <b id="aboutPapers">—</b> 条。','News feed: <b id="aboutNews">—</b> items (mainly hazards and risk), including <b id="aboutPapers">—</b> research papers.'],
+'about.li3':['学术论文：共 <b id="aboutPapersAll">—</b> 篇，其中 Scholar 以 <b>glacier</b> 通用词检索、按 7 个冰川学方向收录 <b id="aboutScholar">—</b> 篇（含题名、作者、期刊、DOI 与被引次数）。','Research papers: <b id="aboutPapersAll">—</b> in total, of which <b id="aboutScholar">—</b> were indexed by the broad <b>glacier</b> search across 7 glaciology directions (title, authors, journal, DOI and citations).'],
+'about.li4':['资讯/事件快照时间：<b id="aboutGen">—</b>；论文检索时间：<b id="aboutPaperGen">—</b>。原灾害平台保持独立运行，本平台为其主题扩展副本。','News/event snapshot: <b id="aboutGen">—</b>; literature index: <b id="aboutPaperGen">—</b>. The source hazard platform runs independently; this site is its thematic extension.'],
+'about.mapbox':['地图底图 · Mapbox','Basemap · Mapbox'],
+'about.mapbox.h4':['Mapbox Public Access Token','Mapbox Public Access Token'],
+'about.mapbox.p1':['填入 <code>pk.</code> 开头的 Public Token 后，事件地图自动切换为 Mapbox 底图；未填写时继续使用 OpenStreetMap。Token 只保存在当前浏览器 localStorage，不上传本平台服务器。','Enter a <code>pk.</code> Public Token to switch the event map to Mapbox; without one, OpenStreetMap is used. The token is stored only in this browser\'s localStorage and is never uploaded.'],
+'about.mapbox.p2':['建议使用在 Mapbox 后台限制允许域名的 Public Token。样式默认 <b>satellite-streets-v12</b>，可随时切换。','A Public Token with domain restrictions in Mapbox is recommended. Default style: <b>satellite-streets-v12</b>; switch anytime.'],
+'about.mapbox.save':['保存并切换','Save & Apply'],'about.mapbox.clear':['清除（恢复 OSM）','Clear (use OSM)'],
+'about.zotero':['添加到 Zotero · 跨电脑设置','Add to Zotero · Cross-device Setup'],
+'about.zotero.h4':['Zotero 云端直连（推荐外网/其他电脑使用）','Zotero Cloud Direct (recommended off-network / other computers)'],
+'about.zotero.p1':['公网页面无法访问你本机 <code>127.0.0.1:8766</code> 的桥接服务。填写 Zotero API Key 后，论文将直接写入你的在线 Zotero 库，再同步到本机客户端。密钥只保存在当前浏览器的 localStorage，不上传本平台服务器。','A public page cannot reach your local bridge at <code>127.0.0.1:8766</code>. With a Zotero API Key, papers go straight to your online Zotero library and then sync to your desktop client. The key is stored only in this browser\'s localStorage and is never uploaded.'],
+'about.zotero.p2':['在 <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener">Zotero 账户设置 → API Keys</a> 创建一把勾选「Allow writes」的密钥；如需写入指定分类，可同时填写 Collection Key。','Create a key with "Allow writes" at <a href="https://www.zotero.org/settings/keys" target="_blank" rel="noopener">Zotero Settings → API Keys</a>; optionally add a Collection Key.'],
+'about.zotero.keyph':['Zotero API Key（32 位）','Zotero API Key (32 chars)'],
+'about.zotero.colph':['Collection Key（可选）','Collection Key (optional)'],
+'about.zotero.save':['保存并验证','Save & Verify'],'about.zotero.clear':['清除','Clear'],
+'opt.sat':['卫星街道 · satellite-streets-v12','Satellite Streets · satellite-streets-v12'],
+'opt.streets':['街道 · streets-v12','Streets · streets-v12'],
+'opt.outdoors':['户外地形 · outdoors-v12','Outdoors · outdoors-v12'],
+'opt.light':['浅色 · light-v11','Light · light-v11'],
+};
+const _qlang=new URLSearchParams(location.search).get('lang');
+let LANG=(_qlang==='en'||_qlang==='zh')?_qlang:(LS.get('glacier_lang')==='en'?'en':'zh');
+const t=(k,vars)=>{const p=I18N[k];let s=p?(p[LANG==='en'?1:0]):k;if(vars)for(const a in vars)s=s.replace('{'+a+'}',vars[a]);return s;};
+const catLabel=k=>(EVENT_CAT[k]||[t('cat.other')])[LANG==='en'?1:0];
+const newsCatLabel=k=>(NEWS_CAT[k]||[t('ncat.other')])[LANG==='en'?1:0];
+const topicLabel=k=>(TOPICS[k]||TOPICS.risk)[LANG==='en'?'en':'cn'];
+/* 英文内容层：优先显示 data/content_en.json 的英文译文，中文原文始终保留在数据中 */
+let showOriginal=false, modalKind='', modalId='';
+const txt=(o,f)=>(!showOriginal&&LANG==='en'&&o&&o.en&&o.en[f])?o.en[f]:(o?(o[f]||''):'');
+const srcName=(o,s,i)=>(!showOriginal&&LANG==='en'&&o&&o.en&&Array.isArray(o.en.sources)&&o.en.sources[i])?o.en.sources[i]:(s.name||s.url||'');
+const provName=v=>{if(!v)return '';const i=PROVINCES.indexOf(v);return(LANG==='en'&&i>=0)?PROVINCES_EN[i]:v;};
+const origBar=o=>(LANG==='en'&&o&&o.en)?'<div class="orig-bar"><button type="button" id="origToggleBtn">'+(showOriginal?'Show English translation':'Show original (中文)')+'</button></div>':'';
+function bindOrigToggle(o,kind,id){
+  const b=$('origToggleBtn');if(!b)return;
+  b.addEventListener('click',()=>{showOriginal=!showOriginal;if(kind==='event')showEvent(id,true);else showNews(id);});
+}
+function applyLang(){
+  document.documentElement.lang=LANG==='en'?'en':'zh-CN';
+  document.title=t('page.title');
+  const md=document.querySelector('meta[name=description]');if(md)md.content=t('page.desc');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.title=t(el.dataset.i18nTitle);});
+  const lb=$('langBtn');if(lb){lb.title=t('lang.title');lb.innerHTML=LANG==='en'?'🌐 <span class="btn-label">中文</span>':'🌐 <span class="btn-label">EN</span>';}
+}
+function setLang(l){
+  if(l===LANG)return;
+  LANG=l;showOriginal=false;LS.set('glacier_lang',l);applyLang();
+  refreshMeta(true);switchView(currentView);buildLegend();initNewsChips();initTopicChips();
+  renderEvents();renderNews();renderPapers();syncAuthUI();
+  const mb=$('mapboxMsg');if(mb)mb.textContent=mapboxCfg().token?t('init.mapbox.note',{s:mapboxCfg().style}):t('init.mapbox.osm');
+  const zm=$('zoteroMsg');if(zm){const c=zcfg();zm.textContent=(c.key&&c.uid)?t('init.zotero.cloud',{u:c.uid}):(c.key?t('init.zotero.pending'):t('init.zotero.none'));}
+}
+
+const ADMIN_HASH='h8ea2a4a7'; // liuqiao 的口令经哈希，不以明文落盘
+const readKeyOf=u=>u?('glacier_read_ids__'+u):READ_KEY;
+function hashPwd(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(16);}
+function loadAccounts(){
+  let a={}; try{a=JSON.parse(localStorage.getItem(ACC_KEY)||'{}')||{};}catch(e){}
+  if(!a.liuqiao){a.liuqiao={hash:ADMIN_HASH,role:'admin',name:'liuqiao'};try{localStorage.setItem(ACC_KEY,JSON.stringify(a));}catch(e){}}
+  return a;
+}
+function saveAccounts(a){try{localStorage.setItem(ACC_KEY,JSON.stringify(a));}catch(e){}}
+function currentUser(){try{return localStorage.getItem(SESSION_KEY)||'';}catch(e){return '';}}
+function setCurrentUser(u){try{if(u)localStorage.setItem(SESSION_KEY,u);else localStorage.removeItem(SESSION_KEY);}catch(e){}}
+let READ_IDS=new Set();
+function loadReadIds(){READ_IDS=new Set();try{const raw=localStorage.getItem(readKeyOf(currentUser()));if(raw)JSON.parse(raw).forEach(v=>READ_IDS.add(String(v)));}catch(e){}}
+function saveReadIds(){try{localStorage.setItem(readKeyOf(currentUser()),JSON.stringify([...READ_IDS]));}catch(e){}}
+loadReadIds();
+function isRead(id){return READ_IDS.has(String(id));}
+function markRead(id){
+  id=String(id||''); if(!id||READ_IDS.has(id))return;
+  READ_IDS.add(id);
+  saveReadIds();
+  document.querySelectorAll('.news-row[data-id],.paper-row[data-id],.paper-card[data-id]').forEach(el=>{
+    if(el.dataset.id===id)el.classList.add('is-read');
+  });
+}
+window.addEventListener('storage',e=>{
+  if(!e.key||e.key.indexOf('glacier_')!==0)return;
+  if(e.key===SESSION_KEY)syncAuthUI();
+  loadReadIds(); syncAuthUI(); renderNews(); renderPapers();
+});
+function syncAuthUI(){
+  const btn=$('authBtn'); if(!btn)return;
+  const u=currentUser(), a=loadAccounts();
+  const admin=u&&a[u]&&a[u].role==='admin';
+  btn.innerHTML='👤<span class="btn-label"> '+(u?esc(u)+(admin?' ★':''):t('auth.label'))+'</span>';
+  btn.title=u?t('auth.btn.tip',{u:a[u].name||u,a:admin?t('auth.btn.admin'):''}):t('auth.title');
+  const lo=$('authLogout'); if(lo)lo.style.display=u?'':'none';
+  const role=$('authRole'); if(role)role.textContent=!u?t('auth.role.anon'):(admin?t('auth.role.admin'):t('auth.role.user'));
+}
+function openAuth(){syncAuthUI();$('authMsg').textContent='';$('authOverlay').classList.add('open');}
+function closeAuth(){$('authOverlay').classList.remove('open');}
+function doAuth(register){
+  const u=$('authUser').value.trim(), p=$('authPwd').value, msg=$('authMsg');
+  if(!u||!p){msg.textContent=t('auth.err.empty');return;}
+  if(!/^[\w\u4e00-\u9fa5.-]{2,24}$/.test(u)){msg.textContent=t('auth.err.user');return;}
+  if(p.length<4){msg.textContent=t('auth.err.pwd');return;}
+  const a=loadAccounts();
+  if(register){
+    if(a[u]){msg.textContent=t('auth.err.exists');return;}
+    a[u]={hash:hashPwd(p),role:'user',name:u};saveAccounts(a);
+    setCurrentUser(u);msg.textContent=t('auth.ok.reg');
+  }else{
+    if(!a[u]||a[u].hash!==hashPwd(p)){msg.textContent=t('auth.err.bad');return;}
+    setCurrentUser(u);msg.textContent=t('auth.ok.login');
+  }
+  loadReadIds();syncAuthUI();renderNews();renderPapers();
+  setTimeout(closeAuth,500);
+}
+function doLogout(){setCurrentUser('');$('authUser').value='';$('authPwd').value='';loadReadIds();syncAuthUI();renderNews();renderPapers();$('authMsg').textContent=t('auth.ok.out');}
+const allEvents=()=>Object.entries(EVENTS).flatMap(([y,list])=>list.map(e=>({...e,_year:y})));
+// Research papers = hazard-platform research news + broad Scholar "glacier" search.
+const papers=()=>NEWS.filter(x=>x.category==='research').concat(PAPERS);
+const paperTopic=x=>x.topic||PAPER_TOPIC[x.id]||'risk';
+// 全部方向及各方向分组共用两种排序：发表时间降序（同日按被引）、文章热度（被引）降序（同被引按时间）。
+const paperSorter=()=>$('paperSort').value==='hot'
+  ? (a,b)=>((b.cites||0)-(a.cites||0))||String(b.date||'').localeCompare(String(a.date||''))
+  : (a,b)=>String(b.date||'').localeCompare(String(a.date||''))||((b.cites||0)-(a.cites||0));
+
+let map=null, tileLayer=null, markerLayer=null, eventMarkers={}, currentView='events', programmaticView=false;
+/* 快速视野：默认全球；HMA 范围与灾害平台保持一致
+   全球视野按地图容器实际宽高自适应缩放，避免手机窄屏下 zoom=2 只显示欧洲/非洲 */
+const GLOBAL_CENTER=[18,0], GLOBAL_ZOOM=2;
+const GLOBAL_BOUNDS=L.latLngBounds([[-65,-180],[75,180]]);
+const HMA_VIEW=L.latLngBounds([26.7557,67],[46,104.8]);
+const MBOX_TOKEN='glacier_mapbox_token', MBOX_STYLE='glacier_mapbox_style';
+const mapboxCfg=()=>({token:(LS.get(MBOX_TOKEN)||'').trim(),style:LS.get(MBOX_STYLE)||'satellite-streets-v12'});
+function tileSource(){
+  const c=mapboxCfg();
+  if(c.token)return {url:'https://api.mapbox.com/styles/v1/mapbox/'+c.style+'/tiles/256/{z}/{x}/{y}?access_token='+encodeURIComponent(c.token),
+    opts:{maxZoom:19,attribution:'&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; OpenStreetMap'}};
+  return {url:'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    opts:{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}};
+}
+function applyTileSource(){
+  if(!map)return;
+  const s=tileSource();
+  if(tileLayer)map.removeLayer(tileLayer);
+  tileLayer=L.tileLayer(s.url,s.opts).addTo(map);
+  if(markerLayer)tileLayer.bringToBack();
+}
+function initMapboxSettings(){
+  const c=mapboxCfg(), inp=$('mapboxToken'), sel=$('mapboxStyle'), msg=$('mapboxMsg');
+  if(inp)inp.value=c.token;
+  if(sel)sel.value=c.style;
+  const note=()=>{if(msg)msg.textContent=c.token?t('init.mapbox.note',{s:sel.value}):t('init.mapbox.osm');};
+  note();
+  $('mapboxSave').addEventListener('click',()=>{
+    const token=inp.value.trim(), style=sel.value;
+    if(token&&!/^pk\./.test(token)){msg.textContent=t('init.mapbox.bad');return;}
+    if(token)LS.set(MBOX_TOKEN,token);else LS.del(MBOX_TOKEN);
+    LS.set(MBOX_STYLE,style);
+    c.token=token;c.style=style;
+    applyTileSource();note();
+  });
+  $('mapboxClear').addEventListener('click',()=>{
+    LS.del(MBOX_TOKEN);LS.del(MBOX_STYLE);
+    inp.value='';sel.value='satellite-streets-v12';
+    c.token='';c.style='satellite-streets-v12';
+    applyTileSource();note();
+  });
+}
+
+function refreshMeta(rebuildFilters){
+  $('sideGen').textContent=GEN; $('topBadge').textContent=t('badge.data')+GEN;
+  // keep the compact badge short on small screens (date + time only)
+  if(window.innerWidth<=900)$('topBadge').textContent=GEN.replace(/^\d{4}-/,'');
+  $('aboutGen').textContent=GEN;
+  $('aboutEvents').textContent=allEvents().length;
+  $('aboutNews').textContent=NEWS.length;
+  $('aboutPapers').textContent=NEWS.filter(x=>x.category==='research').length;
+  $('aboutPapersAll').textContent=papers().length;
+  $('aboutScholar').textContent=PAPERS.length;
+  $('aboutPaperGen').textContent=DATA.paperGeneratedAt||'—';
+  if(rebuildFilters){
+    const keepYear=$('yearFilter').value, keepCat=$('eventCatFilter').value;
+    $('yearFilter').innerHTML='<option value="all">'+t('ev.year.all')+'</option>';
+    $('eventCatFilter').innerHTML='<option value="">'+t('ev.type.all')+'</option>';
+    const ys=Object.keys(EVENTS).sort().reverse();
+    ys.forEach(y=>$('yearFilter').insertAdjacentHTML('beforeend','<option value="'+esc(y)+'">'+esc(y)+'</option>'));
+    Object.entries(EVENT_CAT).forEach(([k,v])=>$('eventCatFilter').insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(catLabel(k))+'</option>'));
+    if([...$('yearFilter').options].some(o=>o.value===keepYear))$('yearFilter').value=keepYear;
+    if([...$('eventCatFilter').options].some(o=>o.value===keepCat))$('eventCatFilter').value=keepCat;
+  }
+}
+function applyData(d){
+  DATA=d;
+  EVENTS=d.years||{};
+  NEWS=d.news||[];
+  PAPERS=d.papers||[];
+  GEN=d.generatedAt||GEN;
+  refreshMeta(true);
+  initNewsChips(); initTopicChips();
+  renderEvents(); renderNews(); renderPapers();
+  syncBarHeight();
+}
+async function refreshData(){
+  const btn=$('refreshBtn');
+  if(btn.disabled)return;
+  const old=btn.textContent;
+  btn.disabled=true; btn.textContent=t('refresh.ing'); btn.classList.remove('err');
+  try{
+    // data.json sits next to index.html on the static host. The host requires the
+    // sharecode query param on every asset request, so carry it over from this page.
+    const sc=new URLSearchParams(location.search).get('sharecode');
+    const url='data.json?ts='+Date.now()+(sc?'&sharecode='+encodeURIComponent(sc):'');
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    if(!d||!d.years||!d.news)throw new Error(t('refresh.err.fmt'));
+    const same=GEN===d.generatedAt;
+    applyData(d);
+    btn.textContent=same?t('refresh.ok.same'):t('refresh.ok.new');
+    $('topBadge').textContent=(window.innerWidth<=900?GEN.replace(/^\d{4}-/,''):t('badge.data')+GEN);
+  }catch(e){
+    const local=location.protocol==='file:';
+    btn.classList.add('err');
+    btn.textContent=local?t('refresh.local'):t('refresh.fail');
+    if(local)alert(t('refresh.alert.local'));
+    else alert(t('refresh.alert.fail',{e:e.message}));
+  }finally{
+    setTimeout(()=>{btn.disabled=false;btn.textContent=old;btn.classList.remove('err');},2200);
+  }
+}
+function init(){
+  refreshMeta(false);
+  const ys=Object.keys(EVENTS).sort().reverse();
+  ys.forEach(y=>$('yearFilter').insertAdjacentHTML('beforeend','<option value="'+esc(y)+'">'+y+'</option>'));
+  Object.entries(EVENT_CAT).forEach(([k,v])=>$('eventCatFilter').insertAdjacentHTML('beforeend','<option value="'+esc(k)+'">'+esc(catLabel(k))+'</option>'));
+  document.querySelectorAll('.sidebar .nav button, .mobile-bar button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+  markNav(currentView);
+  $('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+  $('langBtn').addEventListener('click',()=>setLang(LANG==='en'?'zh':'en'));
+  $('refreshBtn').addEventListener('click',refreshData);
+  $('authBtn').addEventListener('click',openAuth);
+  $('authClose').addEventListener('click',closeAuth);
+  $('authOverlay').addEventListener('click',e=>{if(e.target===$('authOverlay'))closeAuth();});
+  $('authLogin').addEventListener('click',()=>doAuth(false));
+  $('authRegister').addEventListener('click',()=>doAuth(true));
+  $('authLogout').addEventListener('click',doLogout);
+  ['authUser','authPwd'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth(false);}));
+  syncAuthUI();
+  $('mapToggle').addEventListener('click',()=>{const p=$('mapPanel');p.classList.toggle('show');$('mapToggle').textContent=p.classList.contains('show')?t('map.hide'):t('map.show');});
+  $('mapGlobalBtn').addEventListener('click',()=>flyGlobal(true));
+  $('mapHmaBtn').addEventListener('click',()=>flyHma(true));
+  $('yearFilter').addEventListener('change',renderEvents);
+  $('eventCatFilter').addEventListener('change',renderEvents);
+  $('eventSearch').addEventListener('input',renderEvents);
+  $('eventSort').addEventListener('change',renderEvents);
+  $('newsSearch').addEventListener('input',renderNews);
+  $('paperSearch').addEventListener('input',renderPapers);
+  $('paperSort').addEventListener('change',renderPapers);
+  // 每次打开页面默认进入未读列表；切换后仅在当前页面会话内保持。
+  $('paperReadFilter').value='unread';
+  $('paperReadFilter').addEventListener('change',renderPapers);
+  $('modalClose').addEventListener('click',closeModal);
+  $('prevItem').addEventListener('click',()=>stepModal(-1));
+  $('nextItem').addEventListener('click',()=>stepModal(1));
+  $('modalBody').addEventListener('click',e=>{const a=e.target.closest('.zotero-add');if(a){e.preventDefault();addToZotero(a.dataset.id,a.dataset.kind);}});
+  initMapboxSettings(); initZoteroSettings();
+  $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal();});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeModal();closeAuth();}
+    if($('overlay').classList.contains('open')){
+      if(e.key==='ArrowLeft'){e.preventDefault();stepModal(-1);}
+      if(e.key==='ArrowRight'){e.preventDefault();stepModal(1);}
+    }
+  });
+  window.addEventListener('resize',()=>{syncBarHeight();positionEventModal();});
+  syncBarHeight();
+  initNewsChips(); initTopicChips();
+  buildLegend();
+  renderEvents(); renderNews(); renderPapers();
+}
+function markNav(v){
+  document.querySelectorAll('.sidebar .nav button, .mobile-bar button').forEach(b=>{
+    const on=b.dataset.view===v;
+    b.classList.toggle('active',on);
+    if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+}
+function switchView(v){
+  currentView=v;
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));
+  markNav(v);
+  $('viewTitle').textContent=t('title.'+v); $('viewSub').textContent=t('sub.'+v);
+  $('sidebar').classList.remove('open');
+  // Mobile: make the selected section unmistakable by returning to its top.
+  window.scrollTo(0,0);
+  setTimeout(syncBarHeight,60);
+  if(v==='events'&&map){setTimeout(()=>map.invalidateSize(),80);}
+}
+function initNewsChips(){
+  const box=$('newsChips'); let html='<button class="chip on" data-cat="">'+t('news.all')+'</button>';
+  Object.entries(NEWS_CAT).forEach(([k,v])=>html+='<button class="chip" data-cat="'+k+'">'+esc(newsCatLabel(k))+'</button>');
+  box.innerHTML=html;
+  box.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+    box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    const isBid=b.dataset.cat==='procurement';
+    const sel=$('newsProvince');
+    if(sel){
+      sel.style.display=isBid?'':'none';
+      if(!isBid)sel.value='';
+      const toolbar=$('newsToolbar');
+      if(toolbar&&getComputedStyle(toolbar).position==='fixed'){
+        $('newsSearch').style.gridColumn=isBid?'2/3':'1/3';
+        setTimeout(syncBarHeight,0);
+      }else{$('newsSearch').style.gridColumn='';}
+    }
+    renderNews();
+  }));
+  const sel=$('newsProvince');
+  if(sel){
+    sel.innerHTML='<option value="">'+t('news.prov.all')+'</option>'+PROVINCES.map((p,i)=>'<option value="'+p+'">'+(LANG==='en'?PROVINCES_EN[i]:p)+'</option>').join('');
+    sel.addEventListener('change',renderNews);
+  }
+}
+function initTopicChips(){
+  const box=$('topicChips'); let html='<button class="chip on" data-topic="">'+t('paper.topics.all')+'</button>';
+  Object.entries(TOPICS).forEach(([k,v])=>html+='<button class="chip" data-topic="'+k+'">'+esc(topicLabel(k))+'</button>');
+  box.innerHTML=html;
+  box.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderPapers();}));
+}
+function filteredEvents(){
+  const y=$('yearFilter').value, c=$('eventCatFilter').value, q=$('eventSearch').value.trim().toLowerCase();
+  let arr=allEvents();
+  if(y!=='all')arr=arr.filter(e=>e._year===y);
+  if(c)arr=arr.filter(e=>catGroup(e)===c);
+  if(q)arr=arr.filter(e=>[e.name,e.place,e.type,e.id,e.countryFull,e.dateText,txt(e,'name'),txt(e,'place'),txt(e,'type')].join(' ').toLowerCase().includes(q));
+  return arr.sort($('eventSort').value==='hot'
+    ? (a,b)=>((b.heat||0)-(a.heat||0))||String(b.date||'').localeCompare(String(a.date||''))
+    : (a,b)=>String(b.date||'').localeCompare(String(a.date||''))||((b.heat||0)-(a.heat||0)));
+}
+function renderEvents(){
+  const arr=filteredEvents();
+  $('eventCount').textContent=t('count.events',{n:arr.length});
+  $('eventList').innerHTML=arr.map(e=>{
+    const meta=[catLabel(catGroup(e)),(EVENT_CAT[catGroup(e)]||['','','#7f8c8d'])[2]];
+    return '<article class="event-card" data-id="'+esc(e.id)+'">'+
+      '<div class="ev-row1"><span class="ev-date">'+esc(e.date||'')+'</span><span class="ev-name">'+esc(txt(e,'name'))+'</span></div>'+
+      '<div class="ev-row2"><span class="tag" style="background:'+meta[1]+'">'+esc(meta[0])+'</span>'+
+      '<span class="ev-place">'+esc(txt(e,'place'))+'</span>'+
+      '<span class="ev-meta"><span>'+(e.deaths!=null?t('ev.deaths')+esc(e.deaths):t('ev.deaths.na'))+'</span><span>'+t('ev.sources')+(e.sourceCount||0)+'</span><span>'+esc(e._year)+'</span></span></div></article>';
+  }).join('')||'<div class="empty">'+t('empty.events')+'</div>';
+  $('eventList').querySelectorAll('.event-card').forEach(el=>el.addEventListener('click',()=>showEvent(el.dataset.id)));
+  renderMap(arr);
+}
+function setQuickView(which){
+  const g=$('mapGlobalBtn'), h=$('mapHmaBtn');
+  if(g)g.classList.toggle('on',which==='global');
+  if(h)h.classList.toggle('on',which==='hma');
+}
+function globalZoom(){
+  if(!map)return GLOBAL_ZOOM;
+  const size=map.getSize();
+  if(!size||size.x<10||size.y<10)return GLOBAL_ZOOM;
+  const ne=map.project(GLOBAL_BOUNDS.getNorthEast(),0), sw=map.project(GLOBAL_BOUNDS.getSouthWest(),0);
+  const bw=Math.abs(ne.x-sw.x), bh=Math.abs(ne.y-sw.y);
+  if(!bw||!bh)return GLOBAL_ZOOM;
+  const z=Math.log(Math.min(size.x/bw,size.y/bh))/Math.LN2;
+  const snap=map.options.zoomSnap||.25;
+  return Math.max(0,Math.min(3,Math.floor(z/snap)*snap));
+}
+function applyGlobal(animate){
+  if(!map)return;
+  programmaticView=true; setQuickView('global');
+  map.flyTo(GLOBAL_CENTER,globalZoom(),{duration:animate?.6:0});
+}
+function flyGlobal(animate){
+  if(!map)return;
+  map.invalidateSize(); applyGlobal(animate);
+}
+function flyHma(animate){
+  if(!map)return;
+  programmaticView=true; setQuickView('hma');
+  map.flyToBounds(HMA_VIEW,{padding:[26,26],duration:animate?.6:0});
+}
+function ensureMap(){
+  if(map)return;
+  map=L.map('eventMap',{zoomControl:true,scrollWheelZoom:true,zoomSnap:.25,zoomDelta:.5}).setView(GLOBAL_CENTER,GLOBAL_ZOOM);
+  map.on('movestart',()=>{if(!programmaticView)setQuickView(null);});
+  map.on('moveend',()=>{programmaticView=false;});
+  map.on('resize',()=>{
+    if($('mapGlobalBtn')&&$('mapGlobalBtn').classList.contains('on')){
+      const z=globalZoom();
+      if(Math.abs(map.getZoom()-z)>.01)applyGlobal(false);
+    }
+  });
+  const s=tileSource();
+  tileLayer=L.tileLayer(s.url,s.opts).addTo(map);
+  markerLayer=L.layerGroup().addTo(map);
+  /* 手机端地图容器为 40vh 窄屏，待尺寸确定后再按全球范围自适应 */
+  setTimeout(()=>{if(map){map.invalidateSize();if($('mapGlobalBtn')&&$('mapGlobalBtn').classList.contains('on'))applyGlobal(false);}},60);
+}
+/* 事件标记：统一圆点，颜色区分类型、半径区分热度；筛选变化不重置视野，保持默认全球 */
+function renderMap(arr){
+  ensureMap(); markerLayer.clearLayers(); eventMarkers={};
+  arr.forEach(e=>{
+    if(typeof e.lat!=='number'||typeof e.lng!=='number')return;
+    const meta=[catLabel(catGroup(e)),(EVENT_CAT[catGroup(e)]||['','','#7f8c8d'])[2]];
+    const r=5+(e.heat||1)*1.6;
+    const m=L.circleMarker([e.lat,e.lng],{radius:r,color:'#fff',weight:1.4,fillColor:meta[1],fillOpacity:.9}).addTo(markerLayer);
+    m.bindTooltip(txt(e,'name'),{direction:'top',opacity:1});
+    m.on('click',()=>showEvent(e.id,true));
+    eventMarkers[e.id]=m;
+  });
+  setTimeout(()=>map.invalidateSize(),60);
+}
+function focusEventOnMap(e){
+  if(!map||typeof e.lat!=='number'||typeof e.lng!=='number')return;
+  const p=$('mapPanel');
+  let justShown=false;
+  if(p&&!p.classList.contains('show')){p.classList.add('show');$('mapToggle').textContent=t('map.hide');justShown=true;}
+  if(justShown)setTimeout(()=>map.invalidateSize(),80);
+  setQuickView(null);
+  programmaticView=true;
+  map.flyTo([e.lat,e.lng],9,{duration:.8});
+  Object.keys(eventMarkers).forEach(k=>{const m=eventMarkers[k];if(m)m.setStyle({weight:1.4,fillOpacity:.9,color:'#fff'});});
+  const m=eventMarkers[e.id];
+  if(m){m.setStyle({weight:3,fillOpacity:1,color:'#0b3d5c'});setTimeout(()=>m.openTooltip(),820);}
+}
+/* 图例：圆点颜色对应事件类型，与地图标记一致；圆点大小对应热度。 */
+function buildLegend(){
+  const box=$('mlTypes'); if(!box)return;
+  box.innerHTML=Object.entries(EVENT_CAT).map(([k,v])=>
+    '<div class="ml-row"><i style="background:'+v[2]+'"></i>'+esc(catLabel(k))+'</div>').join('');
+}
+function showEvent(id,fromMap){
+  const e=allEvents().find(x=>x.id===id); if(!e)return;
+  if(!fromMap)focusEventOnMap(e);
+  const meta=[catLabel(catGroup(e)),(EVENT_CAT[catGroup(e)]||['','','#7f8c8d'])[2]];
+  let src='';
+  if(Array.isArray(e.sources)&&e.sources.length)src='<h4>'+t('ev.src')+'</h4><ul class="src-links">'+e.sources.slice(0,14).map((s,i)=>'<li>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(srcName(e,s,i))+'</a>':esc(srcName(e,s,i)))+'</li>').join('')+'</ul>';
+  const coordNote=txt(e,'coordNote');
+  const rows=[
+    [t('ev.date'),txt(e,'dateText')||e.date],[t('ev.place'),txt(e,'place')],[t('ev.type'),txt(e,'type')],
+    [t('ev.coord'),(e.lat!=null&&e.lng!=null?e.lat+', '+e.lng:'—')+(coordNote?(LANG==='en'?' ('+coordNote+')':'（'+coordNote+'）'):'')],
+    [t('ev.casualties'),e.deaths!=null?e.deaths:t('ev.na')],[t('ev.indep'),e.sourceCount||0],
+    [t('ev.auth'),txt(e,'authority')],[t('ev.process'),txt(e,'process')],[t('ev.impact'),txt(e,'impact')],[t('ev.dedup'),txt(e,'dedupNote')]
+  ].filter(r=>r[1]);
+  modalKind='event';modalId=id;
+  openModal(txt(e,'name'),'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+src+origBar(e),e.id);
+  bindOrigToggle(e,'event',id);
+}
+function filteredNews(){
+  const cat=$('newsChips').querySelector('.chip.on').dataset.cat;
+  const q=$('newsSearch').value.trim().toLowerCase();
+  const prov=cat==='procurement'?($('newsProvince')?$('newsProvince').value:''):'';
+  return NEWS.filter(x=>(!cat||x.category===cat)&&(!prov||x.province===prov)&&(!q||[x.title,x.source,x.summary,x.id,txt(x,'title'),txt(x,'source'),txt(x,'summary')].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+}
+function renderNews(){
+  const arr=filteredNews(); $('newsCount').textContent=t('count.news',{n:arr.length});
+  $('newsList').innerHTML=arr.map(x=>{
+    const c=[newsCatLabel(x.category),(NEWS_CAT[x.category]||['','','#8e9ba3'])[2]];
+    return '<div class="news-row'+(isRead(x.id)?' is-read':'')+'" data-id="'+esc(x.id)+'"><span class="date">'+esc(x.date||'')+'</span><span class="cat" style="background:'+c[1]+'">'+esc(c[0])+'</span><span class="title">'+esc(txt(x,'title'))+'</span><span class="src">'+esc(txt(x,'source'))+'</span></div>';
+  }).join('')||'<div class="empty">'+t('empty.news')+'</div>';
+  $('newsList').querySelectorAll('.news-row').forEach(el=>el.addEventListener('click',()=>{markRead(el.dataset.id);showNews(el.dataset.id);}));
+}
+function showNews(id){
+  const x=NEWS.find(v=>v.id===id); if(!x)return;
+  const c=[newsCatLabel(x.category),(NEWS_CAT[x.category]||['','','#8e9ba3'])[2]];
+  const rows=[[t('news.date'),x.date],[t('news.cat'),c[0]],[t('news.prov'),provName(x.province)],[t('news.src'),txt(x,'source')],[t('news.summary'),txt(x,'summary')],[t('news.rel'),x.relatedEvent]].filter(r=>r[1]);
+  const fullRows=[[t('news.details'),txt(x,'contentDetail')],[t('pd.studyArea'),txt(x,'studyArea')],[t('pd.authors'),txt(x,'authorsPlain')],[t('pd.affiliations'),txt(x,'affiliations')],[t('pd.methods'),txt(x,'methods')],[t('pd.results'),txt(x,'results')],[t('pd.conclusion'),txt(x,'conclusion')],[t('pd.abstract'),txt(x,'abstract')]].filter(r=>r[1]);
+  const detail=fullRows.length?'<h4>'+t('news.details')+'</h4><div class="paper-detail">'+fullRows.map(r=>pdRow(r[0],r[1])).join('')+'</div>':'';
+  const link=x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.category==='procurement'?t('news.tender'):t('news.origin'))+'</a></p>':'';
+  modalKind='news';modalId=id;
+  openModal(txt(x,'title'),'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+link+origBar(x),id);
+  bindOrigToggle(x,'news',id);
+}
+function filteredPapers(){
+  const t=$('topicChips').querySelector('.chip.on').dataset.topic;
+  const q=$('paperSearch').value.trim().toLowerCase();
+  const rf=$('paperReadFilter')?$('paperReadFilter').value:'all';
+  return papers().filter(x=>(!t||paperTopic(x)===t)
+    &&(!q||[x.title,x.source,x.authors,x.summary,x.doi,x.id].join(' ').toLowerCase().includes(q))
+    &&(rf==='all'||(rf==='unread'?!isRead(x.id):isRead(x.id))));
+}
+function renderPapers(){
+  const arr=filteredPapers();
+  const rf=$('paperReadFilter')?$('paperReadFilter').value:'all';
+  $('paperCount').textContent=t('count.papers.'+rf,{n:arr.length});
+  const topic=$('topicChips').querySelector('.chip.on').dataset.topic;
+  // 电脑版与手机版共用同一排序：默认按发表日期降序（最新在前）。
+  const sorted=arr.slice().sort(paperSorter());
+  // 电脑版：与最新资讯一致的行式列表（日期-类别-标题-作者-来源），不分组。
+  const row=x=>{
+    const tp=TOPICS[paperTopic(x)]||TOPICS.risk;
+    return '<div class="paper-row'+(isRead(x.id)?' is-read':'')+'" data-id="'+esc(x.id)+'"><span class="date">'+esc(x.date||'')+'</span><span class="cat" style="background:'+tp.color+'">'+esc(topicLabel(paperTopic(x)))+'</span><span class="title">'+esc(x.title)+'</span><span class="authors">'+esc(x.authors||'')+'</span><span class="src">'+esc(x.source||'')+'</span></div>';
+  };
+  // 手机版：保留原有卡片式单行布局与方向分组。
+  const card=x=>{
+    const tp=TOPICS[paperTopic(x)]||TOPICS.risk;
+    const meta=[x.date||'',(x.source||'').slice(0,72),x.cites!=null?t('paper.cited')+x.cites:''].filter(Boolean).join(' · ');
+    return '<article class="paper-card'+(isRead(x.id)?' is-read':'')+'" data-id="'+esc(x.id)+'" style="border-left-color:'+tp.color+'"><div class="t">'+esc(x.title)+'</div><div class="m"><span>'+esc(meta)+'</span></div><div class="s">'+esc(x.summary||'')+'</div></article>';
+  };
+  let mobile='';
+  if(!topic){
+    mobile='<section class="paper-group"><h3><span class="dot" style="background:#2b8cbe"></span>'+t('paper.topics.all')+'<span class="n">'+arr.length+t('paper.topics.papers')+'</span></h3><div class="paper-grid">'+
+      sorted.map(card).join('')+'</div></section>';
+  }else{
+    const groups={}; arr.forEach(x=>{const k=paperTopic(x);(groups[k]=groups[k]||[]).push(x);});
+    mobile=Object.keys(TOPICS).filter(k=>groups[k]).map(k=>{
+      const tp=TOPICS[k];
+      return '<section class="paper-group"><h3><span class="dot" style="background:'+tp.color+'"></span>'+esc(topicLabel(k))+'<span class="n">'+groups[k].length+t('paper.topics.papers')+'</span></h3><div class="paper-grid">'+
+        groups[k].sort(paperSorter()).map(card).join('')+'</div></section>';
+    }).join('');
+  }
+  $('paperList').innerHTML=arr.length?('<div class="paper-list">'+sorted.map(row).join('')+'</div><div class="paper-mobile">'+mobile+'</div>'):'<div class="empty">'+t('empty.papers')+'</div>';
+  $('paperList').querySelectorAll('.paper-row,.paper-card').forEach(el=>el.addEventListener('click',()=>{
+    // Snapshot the visible list BEFORE marking read, so the detail dialog can
+    // still page through the same unread set after this item is marked read.
+    paperNavSnapshot=filteredPapers().sort(paperSorter()).map(x=>String(x.id));
+    markRead(el.dataset.id);
+    showPaper(el.dataset.id);
+    if(rf==='unread')renderPapers();
+  }));
+}
+function pdRow(label,text){
+  return text?'<div class="pd-row"><b>'+esc(label)+'</b><p>'+esc(text)+'</p></div>':'';
+}
+function doiOf(x){
+  const m=String(x.doi||x.url||x.source||'').match(/10\.\d{4,9}\/[^\s,;）)]+/);
+  return m?m[0].replace(/[.)]$/,''):'';
+}
+function paperLinks(x,kind){
+  return '<p class="paper-links">'+
+    (kind==='scholar'&&x.pdfOk&&x.pdfUrl?'<a href="'+esc(x.pdfUrl)+'" target="_blank" rel="noopener">[PDF]</a>':'')+
+    '<a href="#" class="zotero-add" data-id="'+esc(x.id)+'" data-kind="'+kind+'">'+t('paper.addz')+'</a>'+
+    '</p><div class="zstatus" id="zoteroStatus"></div>';
+}
+/* Zotero exports use the publisher's original title and a plain author list
+   (names only). The page can still show the Chinese news headline. */
+function zoteroTitle(x){return x.originalTitle||x.title||'';}
+function zoteroAuthorNames(x){
+  const raw=String(x.authorsPlain||x.authors||'');
+  return raw.split(/,|，|、/).map(s=>s.trim().replace(/（[^）]*）|\([^)]*\)/g,'').trim())
+    .filter(Boolean).filter(n=>!/^et\s*al\.?$/i.test(n));
+}
+function zoteroCreators(x){
+  return zoteroAuthorNames(x).map(n=>({creatorType:'author',name:n}));
+}
+function downloadRIS(x){
+  const ris=['TY  - JOUR','TI  - '+zoteroTitle(x),'DO  - '+doiOf(x),
+    'PY  - '+String(x.date||'').slice(0,4),'JO  - '+(x.source||''),
+    ...zoteroAuthorNames(x).map(n=>'AU  - '+n),
+    'UR  - '+(x.url||''),'AB  - '+(x.abstract||x.summary||''),'ER  - ',''].join('\n');
+  const blob=new Blob([ris],{type:'application/x-research-info-systems;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(x.id||'paper')+'.ris';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+/* ---------- Zotero integration: local bridge first, cloud API fallback ---------- */
+const ZKEY='glacier_zotero_key', ZUID='glacier_zotero_uid', ZCOL='glacier_zotero_collection';
+const zcfg=()=>({key:(LS.get(ZKEY)||'').trim(),uid:LS.get(ZUID)||'',col:(LS.get(ZCOL)||'').trim()});
+function zHeaders(key){return {'Zotero-API-Key':key,'Zotero-API-Version':'3','Content-Type':'application/json'};}
+function initZoteroSettings(){
+  const c=zcfg(); if($('zoteroKey'))$('zoteroKey').value=c.key; if($('zoteroCollection'))$('zoteroCollection').value=c.col;
+  const msg=$('zoteroMsg');
+  if(msg){if(c.key&&c.uid)msg.textContent=t('init.zotero.cloud',{u:c.uid});else if(c.key)msg.textContent=t('init.zotero.pending');}
+  $('zoteroSave').addEventListener('click',async()=>{
+    const key=$('zoteroKey').value.trim(), col=$('zoteroCollection').value.trim(), m=$('zoteroMsg');
+    if(!/^[A-Za-z0-9]{16,40}$/.test(key)){m.textContent=t('zotero.key.bad');return;}
+    m.textContent=t('zotero.verify');
+    try{
+      const r=await fetch('https://api.zotero.org/keys/'+encodeURIComponent(key),{headers:{'Zotero-API-Key':key,'Zotero-API-Version':'3'}});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const d=await r.json(), uid=d.userID||d.user_id||'';
+      if(!uid)throw new Error(t('zotero.verify.no_uid'));
+      if(d.access&&d.access.user&&d.access.user.write===false)throw new Error(t('zotero.verify.bad'));
+      LS.set(ZKEY,key); LS.set(ZUID,String(uid));
+      if(col)LS.set(ZCOL,col);else LS.del(ZCOL);
+      m.textContent=t('zotero.verify.ok',{u:uid});
+    }catch(e){m.textContent=t('zotero.verify.fail',{e:String(e.message||e)});}
+  });
+  $('zoteroClear').addEventListener('click',()=>{
+    [ZKEY,ZUID,ZCOL].forEach(k=>LS.del(k));
+    $('zoteroKey').value='';$('zoteroCollection').value='';
+    $('zoteroMsg').textContent=t('init.zotero.cleared');
+  });
+}
+function zoteroItemData(x,kind){
+  const doi=doiOf(x), tp=TOPICS[paperTopic(x)]||TOPICS.risk;
+  const creators=zoteroCreators(x);
+  const title=zoteroTitle(x);
+  const extra=[(t('zotero.extra.dir')+tp.cn+' / '+tp.en),(t('zotero.extra.src')),(x.cites!=null?t('zotero.extra.cites')+x.cites:'')];
+  if(x.originalTitle&&x.title&&x.title!==x.originalTitle)extra.push(t('zotero.extra.title')+x.title);
+  const data={itemType:'journalArticle',title,date:String(x.date||'')||'',
+    publicationTitle:String(x.source||'').replace(/,?\s*DOI.*$/i,'').trim(),
+    DOI:doi,url:x.url||'',abstractNote:x.abstract||x.summary||'',
+    extra:extra.filter(Boolean).join('\n')};
+  if(creators.length)data.creators=creators;
+  const col=zcfg().col; if(col)data.collections=[col];
+  return data;
+}
+async function zoteroCloudAdd(x,kind){
+  const cfg=zcfg(), H=zHeaders(cfg.key), base='https://api.zotero.org/users/'+encodeURIComponent(cfg.uid);
+  const doi=doiOf(x);
+  // duplicate check: quick-search everything by DOI, then confirm exact DOI.
+  try{
+    const q=await fetch(base+'/items?format=json&limit=25&q='+encodeURIComponent(doi||zoteroTitle(x))+'&qmode=everything',{headers:H});
+    if(q.ok){const arr=await q.json();if(arr.some(it=>doi&&String((it.data||{}).DOI||'').toLowerCase()===doi.toLowerCase()))return {status:'exists'};}
+  }catch(e){/* duplicate check is best-effort */}
+  const token='gz-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+  const r=await fetch(base+'/items',{method:'POST',headers:Object.assign({},H,{'Zotero-Write-Token':token}),body:JSON.stringify([zoteroItemData(x,kind)])});
+  if(!r.ok){const txt=await r.text().catch(()=> '');throw new Error(t('zotero.write.fail',{s:r.status,t:txt.slice(0,80)}));}
+  const res=await r.json(), key=(res.success&&res.success['0'])||'';
+  if(!key)throw new Error((res.failed&&Object.values(res.failed)[0])||t('zotero.no_key'));
+  let pdfAttached=false;
+  if(kind==='scholar'&&x.pdfOk&&x.pdfUrl){
+    try{pdfAttached=await zoteroCloudPdf(base,H,key,x);}catch(e){pdfAttached=false;}
+  }
+  return {status:'saved',pdfAttached};
+}
+async function zoteroCloudPdf(base,H,parentKey,x){
+  // Browser-side fetch of publisher PDF may be blocked by CORS; when so, add a
+  // valid URL attachment instead so the link is still stored in Zotero.
+  let blob=null;
+  try{
+    const p=await fetch(x.pdfUrl,{mode:'cors'});
+    if(p.ok){const ct=p.headers.get('content-type')||'';if(/pdf|octet-stream/.test(ct))blob=await p.blob();}
+  }catch(e){/* CORS blocked */}
+  const filename=(x.doi||x.id||'paper').replace(/[^A-Za-z0-9._-]+/g,'_')+'.pdf';
+  if(!blob){
+    const token='gza-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+    const r=await fetch(base+'/items',{method:'POST',headers:Object.assign({},H,{'Zotero-Write-Token':token}),
+      body:JSON.stringify([{itemType:'attachment',parentItem:parentKey,linkMode:'linked_url',title:'PDF (online link)',url:x.pdfUrl,contentType:'application/pdf'}])});
+    return r.ok;
+  }
+  const token='gza-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+  const cr=await fetch(base+'/items',{method:'POST',headers:Object.assign({},H,{'Zotero-Write-Token':token}),
+    body:JSON.stringify([{itemType:'attachment',parentItem:parentKey,linkMode:'imported_file',title:'Full Text PDF',contentType:'application/pdf',filename,md5:null,mtime:null}])});
+  if(!cr.ok)return false;
+  const attKey=((await cr.json()).success||{})['0']; if(!attKey)return false;
+  const buf=new Uint8Array(await blob.arrayBuffer());
+  let md5=''; try{md5=await md5Hex(buf);}catch(e){return false;}
+  const form=new URLSearchParams({md5,filename,filesize:String(buf.byteLength),mtime:String(Date.now())});
+  const ar=await fetch(base+'/items/'+attKey+'/file',{method:'POST',headers:Object.assign({},H,{'Content-Type':'application/x-www-form-urlencoded','If-None-Match':'*'}),body:form});
+  if(!ar.ok)return false;
+  const auth=await ar.json(); if(auth.exists)return true;
+  const parts=[auth.prefix,new Blob([buf],{type:'application/pdf'}),auth.suffix];
+  const up=await fetch(auth.url,{method:'POST',headers:{'Content-Type':auth.contentType},body:new Blob(parts,{type:auth.contentType})});
+  if(!up.ok)return false;
+  const reg=await fetch(base+'/items/'+attKey+'/file',{method:'POST',headers:Object.assign({},H,{'Content-Type':'application/x-www-form-urlencoded','If-None-Match':'*'}),body:new URLSearchParams({upload:auth.uploadKey})});
+  return reg.ok;
+}
+async function md5Hex(data){
+  // WebCrypto has no MD5; use a compact pure-JS implementation.
+  const K=[],S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+  for(let i=0;i<64;i++)K.push(Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0);
+  const n=data.length,bits=n*8,pad=(((n+8)>>6)+1)*64,buf=new Uint8Array(pad);buf.set(data);buf[n]=128;
+  const dv=new DataView(buf.buffer);dv.setUint32(pad-8,bits>>>0,true);dv.setUint32(pad-4,Math.floor(bits/4294967296),true);
+  let a0=1732584193,b0=-271733879,c0=-1732584194,d0=271733878;
+  const rot=(v,s)=>((v<<s)|(v>>>(32-s)))>>>0;
+  for(let o=0;o<pad;o+=64){
+    let A=a0,B=b0,C=c0,D=d0;
+    for(let i=0;i<64;i++){
+      let F,G;
+      if(i<16){F=(B&C)|(~B&D);G=i;}
+      else if(i<32){F=(D&B)|(~D&C);G=(5*i+1)%16;}
+      else if(i<48){F=B^C^D;G=(3*i+5)%16;}
+      else{F=C^(B|~D);G=(7*i)%16;}
+      const t=(A+F+K[i]+dv.getUint32(o+G*4,true))>>>0;
+      A=D;D=C;C=B;B=(B+rot(t,S[i]))>>>0;
+    }
+    a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0;
+  }
+  return [a0,b0,c0,d0].map(v=>[0,8,16,24].map(s=>((v>>>s)&255).toString(16).padStart(2,'0')).join('')).join('');
+}
+
+async function addToZotero(id,kind){
+  const x=(kind==='scholar'?PAPERS:NEWS).find(v=>v.id===id); if(!x)return;
+  const st=$('zoteroStatus'), doi=doiOf(x), cfg=zcfg();
+  const say=m=>{if(st)st.textContent=m;};
+  if(!doi){say(t('zotero.no_doi'));downloadRIS(x);return;}
+  // 1) local bridge (only reachable on the machine running zotero_bridge.py)
+  try{
+    say(t('zotero.connect'));
+    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),4000);
+    let r;
+    const zp={id:x.id,title:zoteroTitle(x),originalTitle:zoteroTitle(x),
+      authors:zoteroAuthorNames(x).join(', '),authorsPlain:zoteroAuthorNames(x).join(', '),
+      doi,date:x.date,source:x.source,url:x.url,summary:x.summary||'',
+      abstract:x.abstract||x.summary||'',topic:paperTopic(x),cites:x.cites,
+      pdfUrl:x.pdfUrl,pdfOk:x.pdfOk,affiliations:x.affiliations,studyArea:x.studyArea};
+    try{r=await fetch('http://127.0.0.1:8766/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(zp),signal:ctl.signal});}
+    finally{clearTimeout(timer);}
+    if(r.ok){const d=await r.json();say(d.status==='exists'?(d.message||t('zotero.exists')):(d.pdfAttached?t('zotero.pdf'):t('zotero.meta')));return;}
+  }catch(e){/* bridge unavailable: try cloud */}
+  // 2) cloud Web API (works from any computer)
+  if(cfg.key&&cfg.uid){
+    say(t('zotero.cloud.ing'));
+    try{
+      const d=await zoteroCloudAdd(x,kind);
+      say(d.status==='exists'?t('zotero.cloud.exists'):(d.pdfAttached?t('zotero.cloud.pdf'):t('zotero.cloud.meta')));
+      return;
+    }catch(e){say(t('zotero.cloud.fail',{e:String(e.message||e).slice(0,90)}));downloadRIS(x);return;}
+  }
+  say(t('zotero.fallback'));
+  downloadRIS(x);
+}
+function showResearchNews(id){
+  const x=NEWS.find(v=>v.id===id); if(!x)return;
+  const tp=TOPICS[paperTopic(x)]||TOPICS.risk;
+  const affs=Array.isArray(x.affiliations)?x.affiliations:(x.affiliations?String(x.affiliations).split(/[；、,]/):[]);
+  const rows=[[t('paper.dir'),tp.cn+' / '+tp.en],[t('paper.pub'),x.date],[t('paper.authors'),x.authors],
+    [t('paper.affs'),affs.slice(0,6).join('；')+(affs.length>6?t('paper.et'):'')],[t('paper.area'),x.studyArea],
+    [t('paper.journal'),x.source],['DOI',doiOf(x)]].filter(r=>r[1]);
+  let detail='<h4>'+t('paper.details')+'</h4><div class="paper-detail">'+
+    pdRow(t('pd.methods'),x.methods)+pdRow(t('pd.results'),x.results)+
+    pdRow(t('pd.conclusion'),x.conclusion)+pdRow(t('pd.abstract'),x.abstract)+
+    pdRow(t('paper.newssum'),x.summary)+pdRow(t('news.rel'),x.relatedEvent);
+  if(!x.methods&&!x.results&&!x.conclusion&&!x.abstract)detail+=pdRow(t('paper.note'),t('paper.note.text'));
+  detail+='</div>';
+  openModal(x.title,'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t('news.origin')+'</a></p>':'')+paperLinks(x,'news'),id);
+}
+function showPaper(id){
+  const x=PAPERS.find(v=>v.id===id);
+  if(!x){showResearchNews(id);return;}
+  const tp=TOPICS[x.topic]||TOPICS.risk;
+  const affs=x.affiliations||[];
+  const aff=affs.slice(0,6).join('；')+(affs.length>6?t('paper.et'):'');
+  const rows=[[t('paper.dir'),tp.cn+' / '+tp.en],[t('paper.pub'),x.date],[t('paper.authors'),x.authors],[t('paper.affs'),aff],[t('paper.area'),x.studyArea],[t('paper.journal'),x.source],[t('paper.cites'),x.cites!=null?x.cites:'—'],['DOI',x.doi],[t('paper.origin'),x.origin]].filter(r=>r[1]||r[1]===0);
+  let detail='<h4>'+t('paper.details')+'</h4><div class="paper-detail">'+
+    pdRow(t('pd.methods'),x.methods)+pdRow(t('pd.results'),x.results)+pdRow(t('pd.conclusion'),x.conclusion)+pdRow(t('pd.abstract'),x.abstract);
+  if(!x.methods&&!x.results&&!x.conclusion&&!x.abstract)detail+=pdRow(t('paper.note'),x.summary);
+  detail+='</div>';
+  openModal(x.title,'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t('news.origin')+'</a></p>':'')+paperLinks(x,'scholar'),id);
+}
+function syncBarHeight(){
+  // Sticky topbar height on mobile: used by the map (sticky) and the detail sheet.
+  // Rely on the CSS media query (computed position) rather than innerWidth, which
+  // can be unreliable under device emulation / zoom.
+  const bar=document.querySelector('.topbar');
+  const mobile=bar&&getComputedStyle(bar).position==='sticky';
+  const barH=mobile?Math.round(bar.getBoundingClientRect().height):0;
+  document.documentElement.style.setProperty('--bar-h',barH+'px');
+  positionToolbars(mobile);
+}
+function positionToolbars(mobile){
+  // Pin the three filter bars just above the bottom nav using the true viewport
+  // height. CSS vh / bottom can be inflated by very tall content on mobile, so
+  // set an explicit pixel top here and refresh it whenever the layout changes.
+  // Detect mobile here as well so callers that omit the flag cannot reset the
+  // fixed toolbars back to the top of the document.
+  if(mobile===undefined){
+    const bar=document.querySelector('.topbar');
+    mobile=!!(bar&&getComputedStyle(bar).position==='sticky');
+  }
+  const ids=['eventToolbar','newsToolbar','paperToolbar'];
+  // visualViewport.height stays the true viewport size even when innerHeight
+  // is inflated by very tall content (e.g. the 214-paper list) on mobile.
+  const vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+  const nav=document.querySelector('.mobile-bar');
+  if(nav){
+    if(mobile){nav.style.top=Math.round(vh-60)+'px';nav.style.bottom='auto';}
+    else{nav.style.top='';nav.style.bottom='';}
+  }
+  ids.forEach(id=>{
+    const el=$(id); if(!el)return;
+    if(!mobile){el.style.top='';return;}
+    const h=Math.round(el.getBoundingClientRect().height)||80;
+    el.style.top=Math.round(vh-60-h)+'px';
+  });
+}
+let modalNav={kind:'',ids:[],index:-1};
+let paperNavSnapshot=null;
+function navListFor(kind){
+  if(kind==='events')return filteredEvents();
+  if(kind==='news')return filteredNews();
+  if(kind==='papers')return filteredPapers().sort(paperSorter());
+  return [];
+}
+function setModalNav(id){
+  const kind=currentView;
+  let list=navListFor(kind);
+  // In the unread view, an opened paper leaves the filtered list as soon as it
+  // is marked read. Keep the list captured at click time for this dialog.
+  if(kind==='papers'&&paperNavSnapshot&&paperNavSnapshot.indexOf(String(id))>=0){
+    const byId=new Map(papers().map(x=>[String(x.id),x]));
+    list=paperNavSnapshot.map(k=>byId.get(k)).filter(Boolean);
+  }
+  const ids=list.map(x=>String(x.id));
+  modalNav={kind,ids,index:ids.indexOf(String(id))};
+  updateModalNav();
+}
+function updateModalNav(){
+  const foot=$('modalFoot'); if(!foot)return;
+  const ok=modalNav.index>=0&&modalNav.ids.length>1;
+  foot.style.display=ok?'flex':'none';
+  $('prevItem').disabled=modalNav.index<=0;
+  $('nextItem').disabled=modalNav.index>=modalNav.ids.length-1;
+  $('navPos').textContent=ok?((modalNav.index+1)+' / '+modalNav.ids.length):'';
+}
+function stepModal(delta){
+  const i=modalNav.index+delta;
+  if(i<0||i>=modalNav.ids.length)return;
+  const id=modalNav.ids[i];
+  if(modalNav.kind==='news'){markRead(id);showNews(id);}
+  else if(modalNav.kind==='papers'){
+    markRead(id);showPaper(id);
+    if($('paperReadFilter').value==='unread')renderPapers();
+  }
+  else if(modalNav.kind==='events'){showEvent(id,false);}
+}
+// On desktop, the event detail dialog is pinned over the left list panel so it
+// never covers the map on the right. Its size/position track the list panel
+// exactly. On mobile (<=900px) we clear these inline styles and fall back to the
+// full-width sheet defined in the media query.
+function positionEventModal(){
+  const modal=$('modal'); if(!modal)return;
+  modal.style.position='';modal.style.left='';modal.style.top='';
+  modal.style.width='';modal.style.maxHeight='';modal.style.margin='';
+  if(!$('overlay').classList.contains('open'))return;
+  if(modalNav.kind!=='events'||window.innerWidth<=900)return;
+  const list=$('eventList'); if(!list)return;
+  const r=list.getBoundingClientRect(); if(!r.width)return;
+  modal.style.position='fixed';
+  modal.style.left=Math.round(r.left)+'px';
+  modal.style.top=Math.round(r.top)+'px';
+  modal.style.width=Math.round(r.width)+'px';
+  modal.style.maxHeight=Math.round(r.height)+'px';
+}
+function openModal(title,html,id){
+  syncBarHeight();
+  $('modalTitle').textContent=title;$('modalBody').innerHTML=html;
+  setModalNav(id);
+  $('modalBody').scrollTop=0;
+  $('overlay').classList.add('open');document.body.style.overflow='hidden';
+  positionEventModal();
+}
+function closeModal(){
+  $('overlay').classList.remove('open');document.body.style.overflow='';
+  positionEventModal();
+  paperNavSnapshot=null;
+  if(currentView==='papers'&&$('paperReadFilter').value==='unread')renderPapers();
+}
+/* 应急渲染：万一 init() 中途抛错（受限存储、缺失节点等），也保证首屏有内容，
+   不再出现“首次打开空白、刷新才恢复”的空壳页面。 */
+function emergencyRender(err){
+  try{
+    if(window.console&&console.warn)console.warn('[glacier] init failed, emergency render:',err);
+    refreshMeta(false);
+    const ys=Object.keys(EVENTS).sort().reverse();
+    $('yearFilter').innerHTML='<option value="all">'+t('ev.year.all')+'</option>'+ys.map(y=>'<option value="'+esc(y)+'">'+esc(y)+'</option>').join('');
+    $('eventCatFilter').innerHTML='<option value="">'+t('ev.type.all')+'</option>'+Object.entries(EVENT_CAT).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(catLabel(k))+'</option>').join('');
+    initNewsChips(); initTopicChips();
+    renderEvents(); renderNews(); renderPapers();
+    syncBarHeight();
+  }catch(e2){if(window.console&&console.error)console.error('[glacier] emergency render failed:',e2);}
+}
+function boot(){
+  applyLang();
+  try{init();}
+  catch(err){
+    emergencyRender(err);
+    // 某些环境首次事件时序异常，延后重试一次以补回事件绑定。
+    setTimeout(()=>{try{init();}catch(e){/* 已应急渲染，静默 */}},400);
+  }
+}
+// Bootstrap robustly: when the parser reaches this inline script the document
+// may still be "loading", but on bfcache restore / prerender / host injection
+// DOMContentLoaded can already have fired, which would otherwise leave the
+// page an empty shell until the user manually refreshes.
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
+else boot();
+// bfcache 恢复：若恢复出的是尚未渲染的空壳，补一次应急渲染。
+window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return;
+  setTimeout(()=>{if(!document.querySelector('.event-card[data-id]'))emergencyRender('bfcache restore');},0);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+name: Glacier Info Platform - Cloud Refresh
+
+on:
+  schedule:
+    # UTC 12:00 / 22:00 = Beijing 20:00 / 06:00
+    - cron: '0 12,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: glacier-info-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run cloud refresh pipeline
+        env:
+          GMAIL_BRIDGE_URL: ${{ secrets.GMAIL_BRIDGE_URL }}
+          GMAIL_BRIDGE_KEY: ${{ secrets.GMAIL_BRIDGE_KEY }}
+        run: python tools/cloud_refresh.py
+
+      - name: Commit refreshed data snapshots
+        run: |
+          git config user.name "glacier-cloud-bot"
+          git config user.email "glacier-cloud-bot@users.noreply.github.com"
+          git add data/input data/scholar_papers.json data/content_en.json \
+                  data/procurement_notices.json data/news_paper_details.json \
+                  data/gmail_bridge_state.json
+          if git diff --cached --quiet; then
+            echo "No data snapshot changes"
+          else
+            git commit -m "chore: cloud data refresh $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
