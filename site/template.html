@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="description" content="Glacier Information Platform — glacier events, news, and scholarly papers by glaciology research direction">
-<title>冰川信息平台 · Glacier Information Platform</title>
+<meta name="description" content="GlacierInfo — glacier events, news, and scholarly papers by glaciology research direction">
+<title>GlacierInfo · 冰川信息平台</title>
 <style>
 __LEAFLET_CSS__
 :root{
@@ -300,7 +300,7 @@ html[lang=en] .nav small{display:none}
 <div class="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="mark">❄</div>
+      <div class="mark"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Glacier"><path d="M4.6 4.8C6.6 9.5 7.1 15.5 8.4 24.5M27.4 5.2C25.2 9.8 24.9 16.5 25.6 24.2" stroke="rgba(255,255,255,.42)" stroke-width="1.15" stroke-linecap="round"/><path d="M13.2 4.3C16.5 3.7 19.4 5.2 20.3 7.9C21.1 10.4 20.4 13 19.5 15.4C20.8 17.8 21.4 20.6 20.8 23.1C20.4 25.1 18.8 26.4 16.8 26.4C14.7 26.4 13.4 24.9 13.5 22.9C13.6 20.7 14.4 18.4 14.2 16C12.3 14.3 11 11.7 11 8.9C11 6.7 11.6 4.8 13.2 4.3Z" fill="#DFF2FF" stroke="rgba(255,255,255,.7)" stroke-width=".65"/><path d="M8.6 8.2C9.6 9.6 10.8 11.1 12 12.3L10.5 14.4C8.5 13.1 7 11.4 6.4 9.5Z" fill="#DFF2FF" stroke="rgba(255,255,255,.65)" stroke-width=".6"/><path d="M12.2 10.3Q16 9.2 19.7 10.8M13.7 14.9Q16.8 14 19.7 15.1M13.8 19.2Q17.4 18.3 20.6 19.6M13.7 22.9Q17.3 22.2 20.6 23.2" stroke="#6BB6E0" stroke-width=".85" stroke-linecap="round"/><path d="M12.3 25.6Q16.7 27.6 21.1 25.4" stroke="rgba(255,255,255,.85)" stroke-width="1" stroke-linecap="round"/></svg></div>
       <div><h1 data-i18n="brand.title">冰川信息平台</h1><small data-i18n="brand.sub">GLACIER INFORMATION · ALL GLACIER</small></div>
     </div>
     <nav class="nav">
@@ -363,7 +363,7 @@ html[lang=en] .nav small{display:none}
 
     <section class="view" id="view-about">
       <div class="about">
-        <h3 data-i18n="about.h1">冰川信息平台 · Glacier Information Platform</h3>
+        <h3 data-i18n="about.h1">GlacierInfo · 冰川信息平台</h3>
         <p data-i18n="about.p1">学术论文按冰川学研究方向归类，由 Scholar 以 <b>glacier</b> 通用词检索（非仅 glacier hazards），便于从冰湖水文、冰体稳定性、冰盖物质平衡、遥感监测等分支浏览。</p>
         <div>
           <span class="kw">glacier</span><span class="kw">冰川</span><span class="kw">glacier hazard</span><span class="kw">冰川灾害</span>
@@ -527,9 +527,9 @@ const READ_KEY='glacier_read_ids';
 
 /* ---------- Bilingual UI (zh / en) ---------- */
 const I18N={
-'page.title':['冰川信息平台 · Glacier Information Platform','Glacier Information Platform · Glacier Data & Research'],
-'page.desc':['冰川信息平台 · Glacier Information Platform — 冰川事件、冰川资讯与按冰川学研究方向分类的学术论文','Glacier Information Platform — glacier events, news, and scholarly papers by glaciology research direction'],
-'brand.title':['冰川信息平台','Glacier Information Platform'],
+'page.title':['GlacierInfo · 冰川信息平台','GlacierInfo · Glacier Data & Research'],
+'page.desc':['GlacierInfo · 冰川信息平台 — 冰川事件、冰川资讯与按冰川学研究方向分类的学术论文','GlacierInfo — glacier events, news, and scholarly papers by glaciology research direction'],
+'brand.title':['GlacierInfo','GlacierInfo'],
 'brand.sub':['GLACIER INFORMATION · ALL GLACIER','GLACIER INFORMATION · ALL GLACIER'],
 'nav.events':['冰川事件','Events'],'nav.news':['最新资讯','News'],'nav.papers':['学术论文','Research'],'nav.about':['关于平台','About'],
 'side.kw':['关键词 / Keywords','Keywords'],'side.snapshot':['数据快照','Data snapshot'],
@@ -648,7 +648,7 @@ const I18N={
 'zotero.write.fail':['写入失败 HTTP {s} {t}','Write failed HTTP {s} {t}'],
 'zotero.no_key':['未返回条目 Key','No item key returned'],
 'zotero.extra.dir':['研究方向: ','Research direction: '],
-'zotero.extra.src':['来源: 冰川信息平台','Source: Glacier Information Platform'],
+'zotero.extra.src':['来源: GlacierInfo','Source: GlacierInfo'],
 'zotero.extra.cites':['被引次数: ','Citations: '],
 'zotero.extra.title':['平台标题: ','Platform title: '],
 'zotero.no_doi':['未找到 DOI，已下载 RIS 元信息','No DOI found; downloaded RIS metadata'],
@@ -662,7 +662,7 @@ const I18N={
 'zotero.cloud.meta':['已添加论文元信息到在线 Zotero（原文受跨域限制未上传）','Added paper metadata to online Zotero (PDF blocked by CORS)'],
 'zotero.cloud.fail':['在线写入失败：{e}，已下载 RIS','Online write failed: {e}; downloaded RIS'],
 'zotero.fallback':['本地 Zotero 桥接不可用，未配置云端密钥，已下载 RIS 元信息（可在「关于平台」配置 API Key）','Local Zotero bridge unavailable and no cloud key configured; downloaded RIS metadata (set an API key in "About")'],
-'about.h1':['冰川信息平台 · Glacier Information Platform','Glacier Information Platform'],
+'about.h1':['GlacierInfo · 冰川信息平台','GlacierInfo'],
 'about.p1':['学术论文按冰川学研究方向归类，由 Scholar 以 <b>glacier</b> 通用词检索（非仅 glacier hazards），便于从冰湖水文、冰体稳定性、冰盖物质平衡、遥感监测等分支浏览。','Scholarly papers are grouped by glaciology research direction using a broad <b>glacier</b> search (not only glacier hazards), covering glacial-lake hydrology, ice stability, ice-sheet mass balance, remote sensing and more.'],
 'about.data':['数据说明','Data Notes'],
 'about.li1':['事件库：2000–2026 年共 <b id="aboutEvents">—</b> 条，含 2020 年以来实发灾害事件与 2000—2019 年网络报道历史事件回溯。','Event catalogue: <b id="aboutEvents">—</b> records for 2000–2026, including documented hazard events since 2020 and historical web-reported events for 2000–2019.'],
