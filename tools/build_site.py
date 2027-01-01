@@ -15,6 +15,8 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, "site", "template.html")
 DATA = os.path.join(ROOT, "data", "platform_data.json")
+PUBLIC_DATA = os.path.join(ROOT, "data", "public_data.json")
+ENDPOINT_FILE = os.path.join(ROOT, "api_endpoint.json")
 VENDOR = os.environ.get("GLACIER_VENDOR_DIR") or os.path.join(ROOT, "vendor")
 OUT = os.path.join(ROOT, "dist", "index.html")
 STANDALONE = os.path.join(ROOT, "dist", "冰川信息平台_单文件版.html")
@@ -78,9 +80,21 @@ def sync_to_onedrive(src):
 
 
 def main():
+    # 云端只构建公开列表数据；详情永不进入 GitHub 仓库或 Pages。
+    import subprocess
+    import sys
+    if not os.path.exists(PUBLIC_DATA) or os.path.getmtime(PUBLIC_DATA) < os.path.getmtime(DATA):
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "split_details.py"),
+                        DATA, PUBLIC_DATA, "-"], check=True)
+    endpoint = ""
+    if os.path.exists(ENDPOINT_FILE):
+        try:
+            endpoint = json.load(open(ENDPOINT_FILE, encoding="utf-8")).get("endpoint", "")
+        except Exception:
+            endpoint = ""
     with open(TEMPLATE, encoding="utf-8") as f:
         html = f.read()
-    with open(DATA, encoding="utf-8") as f:
+    with open(PUBLIC_DATA, encoding="utf-8") as f:
         data = json.load(f)
     # Avoid closing the inline <script> tag from any data payload.
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
@@ -89,7 +103,8 @@ def main():
         css = inline_icons(f.read())
     with open(os.path.join(VENDOR, "leaflet.js"), encoding="utf-8") as f:
         js = f.read()
-    html = html.replace("__LEAFLET_CSS__", css).replace("__LEAFLET_JS__", js).replace("__DATA_JSON__", blob)
+    html = (html.replace("__LEAFLET_CSS__", css).replace("__LEAFLET_JS__", js)
+                .replace("__DATA_JSON__", blob).replace("__AUTH_API__", json.dumps(endpoint)))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)

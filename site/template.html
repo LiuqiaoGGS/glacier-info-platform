@@ -180,6 +180,10 @@ input[type=search]{flex:1;min-width:180px}
 .auth-reg{background:#eaf6fb;color:#0b5c78}
 .auth-out{background:#fbeee9;color:#a3432a}
 .auth-note{font-size:11px;line-height:1.6;color:var(--muted);margin:6px 0 0}
+.auth-reg-only{display:none}.auth-mode-reg .auth-reg-only{display:block}
+.auth-loc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-loc-row .auth-label{margin-top:2px}
+@media(max-width:460px){.auth-loc-row{grid-template-columns:1fr}}
 .detail-grid{display:grid;grid-template-columns:120px 1fr;gap:9px 16px;font-size:13px}
 .detail-grid dt{color:var(--muted)}
 .detail-grid dd{margin:0;white-space:pre-wrap}
@@ -424,12 +428,20 @@ html[lang=en] .nav small{display:none}
 <div class="overlay" id="authOverlay"><div class="auth-modal">
   <div class="modal-head"><h3 data-i18n="auth.title2">账号登录 / 注册</h3><button class="modal-close" id="authClose" aria-label="关闭" data-i18n-title="-modal.close">×</button></div>
   <div class="auth-body">
-    <div class="auth-role" id="authRole" data-i18n="auth.role.anon">当前身份：未登录（匿名已读）</div>
-    <label class="auth-label" data-i18n="auth.account">账号</label><input id="authUser" autocomplete="username" data-i18n-ph="auth.user.ph" placeholder="2–24 位字母、数字或中文">
-    <label class="auth-label" data-i18n="auth.pwd">密码</label><input id="authPwd" type="password" autocomplete="current-password" data-i18n-ph="auth.pwd.ph" placeholder="至少 4 位">
+    <div class="auth-role" id="authRole" data-i18n="auth.role.anon">当前身份：未登录（登录后可查看条目详情）</div>
+    <label class="auth-label" data-i18n="auth.email">邮箱</label><input id="authEmail" type="email" autocomplete="email" data-i18n-ph="auth.email.ph" placeholder="name@example.com">
+    <div class="auth-reg-only">
+      <label class="auth-label" data-i18n="auth.nickname">昵称（可留空）</label><input id="authUser" autocomplete="nickname" data-i18n-ph="auth.user.ph" placeholder="2–24 个字符">
+      <div class="auth-loc-row">
+        <div><label class="auth-label" data-i18n="auth.country">国家 / 地区 *</label><input id="authCountry" autocomplete="country-name" data-i18n-ph="auth.country.ph" placeholder="如：中国"></div>
+        <div><label class="auth-label" data-i18n="auth.city">城市 *</label><input id="authCity" autocomplete="address-level2" data-i18n-ph="auth.city.ph" placeholder="如：兰州"></div>
+      </div>
+      <label class="auth-label" data-i18n="auth.org">工作单位（选填）</label><input id="authOrg" autocomplete="organization" data-i18n-ph="auth.org.ph" placeholder="如：中国科学院西北生态环境资源研究院">
+    </div>
+    <label class="auth-label" data-i18n="auth.pwd">密码</label><input id="authPwd" type="password" autocomplete="current-password" data-i18n-ph="auth.pwd.ph" placeholder="至少 6 位">
     <div class="auth-msg" id="authMsg"></div>
     <div class="auth-actions"><button type="button" class="auth-login" id="authLogin" data-i18n="auth.login">登录</button><button type="button" class="auth-reg" id="authRegister" data-i18n="auth.register">注册</button><button type="button" class="auth-out" id="authLogout" style="display:none" data-i18n="auth.logout">退出登录</button></div>
-    <p class="auth-note" data-i18n="auth.note">账号与已读记录保存在本浏览器，按账号隔离；同一浏览器多标签页实时同步，换设备/换浏览器不互通（需服务端账号系统）。</p>
+    <p class="auth-note" data-i18n="auth.note">两版注册用户统一汇总到本机统计管理；登录后才能查看事件、资讯与论文详情。</p>
   </div>
 </div></div>
 
@@ -519,11 +531,15 @@ const PAPER_TOPIC={
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* 账号系统（本地实现）：账号、登录会话与已读状态均保存在当前浏览器，按账号隔离；
-   同源多标签页通过 storage 事件实时同步。跨设备同步需服务端，本版本不具备。 */
-const ACC_KEY='glacier_accounts';
-const SESSION_KEY='glacier_session_user';
+/* 统一认证：两版共用本机认证服务；详情不内联在静态页面，登录后按条目下发 */
+const AUTH_API_DEFAULT = __AUTH_API__;
+const ENDPOINT_DISCOVERY = 'https://raw.githubusercontent.com/LiuqiaoGGS/glacier-info-platform/main/api_endpoint.json';
+const TOKEN_KEY='glacier_auth_token';
+const USER_KEY='glacier_auth_user';
 const READ_KEY='glacier_read_ids';
+let AUTH_API = AUTH_API_DEFAULT || '';
+let AUTH_USER = null;
+let pendingDetail = null;
 
 /* ---------- Bilingual UI (zh / en) ---------- */
 const I18N={
@@ -611,18 +627,27 @@ const I18N={
 'auth.title2':['账号登录 / 注册','Sign in / Register'],
 'auth.role.user':['当前身份：普通用户','Status: Signed in'],
 'auth.role.admin':['当前身份：管理员','Status: Administrator'],
-'auth.role.anon':['当前身份：未登录（匿名已读）','Status: Not signed in (anonymous read tracking)'],
-'auth.account':['账号','Account'],'auth.pwd':['密码','Password'],
-'auth.user.ph':['2–24 位字母、数字或中文','2–24 letters, digits or Chinese characters'],
-'auth.pwd.ph':['至少 4 位','At least 4 characters'],
+'auth.role.anon':['当前身份：未登录（登录后可查看条目详情）','Status: Not signed in (sign in to view details)'],
+'auth.email':['邮箱','Email'],'auth.email.ph':['name@example.com','name@example.com'],
+'auth.nickname':['昵称（可留空）','Display name (optional)'],
+'auth.country':['国家 / 地区 *','Country / Region *'],'auth.country.ph':['如：中国','e.g. China'],
+'auth.city':['城市 *','City *'],'auth.city.ph':['如：兰州','e.g. Lanzhou'],
+'auth.org':['工作单位（选填）','Affiliation (optional)'],'auth.org.ph':['如：大学 / 研究所 / 机构','e.g. University / Institute / Organization'],
+'auth.account':['昵称','Display name'],'auth.pwd':['密码','Password'],
+'auth.user.ph':['2–24 个字符','2–24 characters'],
+'auth.pwd.ph':['至少 6 位','At least 6 characters'],
 'auth.login':['登录','Sign in'],'auth.register':['注册','Register'],'auth.logout':['退出登录','Sign out'],
-'auth.note':['账号与已读记录保存在本浏览器，按账号隔离；同一浏览器多标签页实时同步，换设备/换浏览器不互通（需服务端账号系统）。','Accounts and read status are stored locally in this browser and isolated per account; tabs in the same browser sync live, but other devices/browsers do not (requires a server-side account system).'],
-'auth.err.empty':['请输入账号和密码','Please enter account and password'],
-'auth.err.user':['账号需为 2–24 位字母、数字或中文','Account must be 2–24 letters, digits or Chinese characters'],
-'auth.err.pwd':['密码至少 4 位','Password must be at least 4 characters'],
-'auth.err.exists':['该账号已存在，请直接登录','Account already exists; please sign in'],
+'auth.note':['两版注册用户统一汇总到本机统计管理；登录后才能查看事件、资讯与论文详情。','Accounts from both sites are unified in local statistics; sign in to view event, news and paper details.'],
+'auth.need':['登录后才能查看条目详情，请登录或注册。','Sign in or register to view item details.'],
+'auth.offline':['认证服务暂不可用，请稍后重试。','Authentication service is temporarily unavailable; please retry later.'],
+'auth.err.empty':['请输入邮箱和密码','Please enter email and password'],
+'auth.err.email':['请输入有效邮箱地址','Please enter a valid email address'],
+'auth.err.user':['昵称需为 2–24 个字符','Display name must be 2–24 characters'],
+'auth.err.geo':['请填写所在国家/地区与城市','Please enter your country/region and city'],
+'auth.err.pwd':['密码需至少 6 位','Password must be at least 6 characters'],
+'auth.err.exists':['该邮箱已注册，请直接登录','Email already registered; please sign in'],
 'auth.ok.reg':['注册成功，已自动登录','Registered and signed in'],
-'auth.err.bad':['账号或密码不正确','Incorrect account or password'],
+'auth.err.bad':['邮箱或密码不正确','Incorrect email or password'],
 'auth.ok.login':['登录成功','Signed in'],'auth.ok.out':['已退出登录','Signed out'],
 'auth.btn.admin':['（管理员）',' (admin)'],'auth.btn.tip':['当前账号：{u}{a}，点击管理账号','Account: {u}{a}; click to manage'],
 'refresh.ing':['⟳ 拉取中…','⟳ Fetching…'],'refresh.ok.same':['✓ 已是最新','✓ Up to date'],
@@ -720,17 +745,60 @@ function setLang(l){
   const zm=$('zoteroMsg');if(zm){const c=zcfg();zm.textContent=(c.key&&c.uid)?t('init.zotero.cloud',{u:c.uid}):(c.key?t('init.zotero.pending'):t('init.zotero.none'));}
 }
 
-const ADMIN_HASH='h8ea2a4a7'; // liuqiao 的口令经哈希，不以明文落盘
-const readKeyOf=u=>u?('glacier_read_ids__'+u):READ_KEY;
-function hashPwd(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(16);}
-function loadAccounts(){
-  let a={}; try{a=JSON.parse(localStorage.getItem(ACC_KEY)||'{}')||{};}catch(e){}
-  if(!a.liuqiao){a.liuqiao={hash:ADMIN_HASH,role:'admin',name:'liuqiao'};try{localStorage.setItem(ACC_KEY,JSON.stringify(a));}catch(e){}}
-  return a;
+/* ---------- Unified auth API (local server + public tunnel) ---------- */
+async function probeApi(base){
+  if(!base)return false;
+  try{
+    const c=new AbortController(), tm=setTimeout(()=>c.abort(),4000);
+    const r=await fetch(String(base).replace(/\/$/,'')+'/auth/health',{signal:c.signal,cache:'no-store'});
+    clearTimeout(tm);
+    return r.ok&&(await r.json()).ok;
+  }catch(e){return false;}
 }
-function saveAccounts(a){try{localStorage.setItem(ACC_KEY,JSON.stringify(a));}catch(e){}}
-function currentUser(){try{return localStorage.getItem(SESSION_KEY)||'';}catch(e){return '';}}
-function setCurrentUser(u){try{if(u)localStorage.setItem(SESSION_KEY,u);else localStorage.removeItem(SESSION_KEY);}catch(e){}}
+async function resolveAuthApi(force){
+  if(!force&&AUTH_API&&await probeApi(AUTH_API))return AUTH_API;
+  const list=[];
+  try{const c=localStorage.getItem('glacier_auth_endpoint');if(c)list.push(c);}catch(e){}
+  if(AUTH_API_DEFAULT)list.push(AUTH_API_DEFAULT);
+  list.push(ENDPOINT_DISCOVERY);
+  for(const u of list){
+    try{
+      const c=new AbortController(), tm=setTimeout(()=>c.abort(),5000);
+      const r=await fetch(u,{signal:c.signal,cache:'no-store'});clearTimeout(tm);
+      if(!r.ok)continue;
+      const d=await r.json();
+      const ep=d.endpoint||d.authApi||'';
+      if(ep&&await probeApi(ep)){
+        AUTH_API=ep;
+        try{localStorage.setItem('glacier_auth_endpoint',ep);}catch(e){}
+        return ep;
+      }
+    }catch(e){}
+  }
+  return AUTH_API;
+}
+async function apiFetch(path,opts){
+  if(!AUTH_API)await resolveAuthApi();
+  if(!AUTH_API)throw new Error('no_endpoint');
+  const r=await fetch(AUTH_API.replace(/\/$/,'')+path,Object.assign({cache:'no-store'},opts||{}));
+  let d={}; try{d=await r.json();}catch(e){}
+  return {ok:r.ok,status:r.status,data:d};
+}
+function authToken(){try{return localStorage.getItem(TOKEN_KEY)||'';}catch(e){return '';}}
+function currentUser(){return AUTH_USER?(AUTH_USER.email||''):'';}
+function setAuth(user,token){
+  AUTH_USER=user||null;
+  try{
+    if(user&&token){localStorage.setItem(TOKEN_KEY,token);localStorage.setItem(USER_KEY,JSON.stringify(user));}
+    else{localStorage.removeItem(TOKEN_KEY);localStorage.removeItem(USER_KEY);}
+  }catch(e){}
+  loadReadIds();syncAuthUI();renderNews();renderPapers();
+}
+try{
+  const saved=localStorage.getItem(USER_KEY);
+  if(saved&&authToken())AUTH_USER=JSON.parse(saved);
+}catch(e){}
+const readKeyOf=u=>u?('glacier_read_ids__'+u):READ_KEY;
 let READ_IDS=new Set();
 function loadReadIds(){READ_IDS=new Set();try{const raw=localStorage.getItem(readKeyOf(currentUser()));if(raw)JSON.parse(raw).forEach(v=>READ_IDS.add(String(v)));}catch(e){}}
 function saveReadIds(){try{localStorage.setItem(readKeyOf(currentUser()),JSON.stringify([...READ_IDS]));}catch(e){}}
@@ -746,38 +814,75 @@ function markRead(id){
 }
 window.addEventListener('storage',e=>{
   if(!e.key||e.key.indexOf('glacier_')!==0)return;
-  if(e.key===SESSION_KEY)syncAuthUI();
+  if(e.key===USER_KEY||e.key===TOKEN_KEY)syncAuthUI();
   loadReadIds(); syncAuthUI(); renderNews(); renderPapers();
 });
 function syncAuthUI(){
   const btn=$('authBtn'); if(!btn)return;
-  const u=currentUser(), a=loadAccounts();
-  const admin=u&&a[u]&&a[u].role==='admin';
-  btn.innerHTML='👤<span class="btn-label"> '+(u?esc(u)+(admin?' ★':''):t('auth.label'))+'</span>';
-  btn.title=u?t('auth.btn.tip',{u:a[u].name||u,a:admin?t('auth.btn.admin'):''}):t('auth.title');
+  const u=AUTH_USER;
+  btn.innerHTML='👤<span class="btn-label"> '+(u?esc(u.username||u.email):t('auth.label'))+'</span>';
+  btn.title=u?t('auth.btn.tip',{u:u.username||u.email,a:u.role==='admin'?t('auth.btn.admin'):''}):t('auth.title');
   const lo=$('authLogout'); if(lo)lo.style.display=u?'':'none';
-  const role=$('authRole'); if(role)role.textContent=!u?t('auth.role.anon'):(admin?t('auth.role.admin'):t('auth.role.user'));
+  const role=$('authRole'); if(role)role.textContent=!u?t('auth.role.anon'):
+    (u.role==='admin'?t('auth.role.admin'):t('auth.role.user')+([u.country,u.city].filter(Boolean).join(' / ')?' · '+[u.country,u.city].filter(Boolean).join(' / '):''));
 }
-function openAuth(){syncAuthUI();$('authMsg').textContent='';$('authOverlay').classList.add('open');}
+function openAuth(mode,msg){
+  const box=$('authOverlay'); if(!box)return;
+  box.classList.toggle('auth-mode-reg',mode==='register');
+  $('authMsg').textContent=msg||'';
+  syncAuthUI();box.classList.add('open');
+}
 function closeAuth(){$('authOverlay').classList.remove('open');}
-function doAuth(register){
-  const u=$('authUser').value.trim(), p=$('authPwd').value, msg=$('authMsg');
-  if(!u||!p){msg.textContent=t('auth.err.empty');return;}
-  if(!/^[\w\u4e00-\u9fa5.-]{2,24}$/.test(u)){msg.textContent=t('auth.err.user');return;}
-  if(p.length<4){msg.textContent=t('auth.err.pwd');return;}
-  const a=loadAccounts();
+async function doAuth(register){
+  const email=$('authEmail').value.trim(), pwd=$('authPwd').value, msg=$('authMsg');
+  const username=$('authUser').value.trim(), country=$('authCountry').value.trim(), city=$('authCity').value.trim(), organization=$('authOrg').value.trim();
+  if(!email||!pwd){msg.textContent=t('auth.err.empty');return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent=t('auth.err.email');return;}
   if(register){
-    if(a[u]){msg.textContent=t('auth.err.exists');return;}
-    a[u]={hash:hashPwd(p),role:'user',name:u};saveAccounts(a);
-    setCurrentUser(u);msg.textContent=t('auth.ok.reg');
-  }else{
-    if(!a[u]||a[u].hash!==hashPwd(p)){msg.textContent=t('auth.err.bad');return;}
-    setCurrentUser(u);msg.textContent=t('auth.ok.login');
+    if(username&&(username.length<2||username.length>24)){msg.textContent=t('auth.err.user');return;}
+    if(!country||!city){msg.textContent=t('auth.err.geo');return;}
+    if(pwd.length<6){msg.textContent=t('auth.err.pwd');return;}
   }
-  loadReadIds();syncAuthUI();renderNews();renderPapers();
-  setTimeout(closeAuth,500);
+  msg.textContent='…';
+  try{
+    const r=await apiFetch(register?'/auth/register':'/auth/login',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(register?{email,username,password:pwd,country,city,organization}:{email,password:pwd})
+    });
+    if(!r.ok){msg.textContent=r.data.error||t('auth.err.bad');return;}
+    setAuth(r.data.user,r.data.token);
+    msg.textContent=register?t('auth.ok.reg'):t('auth.ok.login');
+    setTimeout(()=>{
+      closeAuth();
+      if(pendingDetail){const p=pendingDetail;pendingDetail=null;openDetailByKind(p);}
+    },350);
+  }catch(e){msg.textContent=t('auth.offline');}
 }
-function doLogout(){setCurrentUser('');$('authUser').value='';$('authPwd').value='';loadReadIds();syncAuthUI();renderNews();renderPapers();$('authMsg').textContent=t('auth.ok.out');}
+async function doLogout(){
+  try{await apiFetch('/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:authToken()})});}catch(e){}
+  setAuth(null,null);
+  $('authPwd').value='';$('authMsg').textContent=t('auth.ok.out');
+}
+async function fetchDetail(kind,id){
+  if(!authToken()){pendingDetail={kind,id};openAuth('login',t('auth.need'));return null;}
+  try{
+    const r=await apiFetch('/auth/detail?token='+encodeURIComponent(authToken())+
+      '&kind='+encodeURIComponent(kind)+'&id='+encodeURIComponent(id));
+    if(r.ok)return r.data.detail;
+    if(r.status===401||r.status===403){
+      setAuth(null,null);pendingDetail={kind,id};openAuth('login',r.data.error||t('auth.need'));
+    }else{$('authMsg').textContent=r.data.error||t('auth.offline');}
+  }catch(e){openAuth('login',t('auth.offline'));}
+  return null;
+}
+function mergeDetail(base,detail){
+  return Object.assign({},base,detail,{en:Object.assign({},base.en||{},(detail&&detail.en)||{})});
+}
+function openDetailByKind(p){
+  if(p.kind==='event')showEvent(p.id,p.fromMap);
+  else if(p.kind==='news')showNews(p.id);
+  else showPaper(p.id);
+}
 const allEvents=()=>Object.entries(EVENTS).flatMap(([y,list])=>list.map(e=>({...e,_year:y})));
 // Research papers = hazard-platform research news + broad Scholar "glacier" search.
 const papers=()=>NEWS.filter(x=>x.category==='research').concat(PAPERS);
@@ -902,14 +1007,23 @@ function init(){
   $('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
   $('langBtn').addEventListener('click',()=>setLang(LANG==='en'?'zh':'en'));
   $('refreshBtn').addEventListener('click',refreshData);
-  $('authBtn').addEventListener('click',openAuth);
+  $('authBtn').addEventListener('click',()=>openAuth('login',''));
   $('authClose').addEventListener('click',closeAuth);
   $('authOverlay').addEventListener('click',e=>{if(e.target===$('authOverlay'))closeAuth();});
-  $('authLogin').addEventListener('click',()=>doAuth(false));
-  $('authRegister').addEventListener('click',()=>doAuth(true));
+  $('authLogin').addEventListener('click',()=>{$('authOverlay').classList.remove('auth-mode-reg');doAuth(false);});
+  $('authRegister').addEventListener('click',()=>{$('authOverlay').classList.add('auth-mode-reg');doAuth(true);});
   $('authLogout').addEventListener('click',doLogout);
-  ['authUser','authPwd'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth(false);}));
+  ['authEmail','authPwd','authUser','authCountry','authCity','authOrg'].forEach(id=>$(id).addEventListener('keydown',e=>{
+    if(e.key==='Enter')doAuth($('authOverlay').classList.contains('auth-mode-reg'));
+  }));
   syncAuthUI();
+  resolveAuthApi().then(()=>{
+    if(!authToken())return;
+    apiFetch('/auth/me?token='+encodeURIComponent(authToken())).then(r=>{
+      if(r.ok)setAuth(r.data.user,authToken());
+      else setAuth(null,null);
+    }).catch(()=>{});
+  }).catch(()=>{});
   $('mapToggle').addEventListener('click',()=>{const p=$('mapPanel');p.classList.toggle('show');$('mapToggle').textContent=p.classList.contains('show')?t('map.hide'):t('map.show');});
   $('mapGlobalBtn').addEventListener('click',()=>flyGlobal(true));
   $('mapHmaBtn').addEventListener('click',()=>flyHma(true));
@@ -1095,9 +1209,11 @@ function buildLegend(){
   box.innerHTML=Object.entries(EVENT_CAT).map(([k,v])=>
     '<div class="ml-row"><i style="background:'+v[2]+'"></i>'+esc(catLabel(k))+'</div>').join('');
 }
-function showEvent(id,fromMap){
-  const e=allEvents().find(x=>x.id===id); if(!e)return;
-  if(!fromMap)focusEventOnMap(e);
+async function showEvent(id,fromMap){
+  const base=allEvents().find(x=>x.id===id); if(!base)return;
+  if(!fromMap)focusEventOnMap(base);
+  const d=await fetchDetail('event',id); if(!d)return;
+  const e=mergeDetail(base,d);
   const meta=[catLabel(catGroup(e)),(EVENT_CAT[catGroup(e)]||['','','#7f8c8d'])[2]];
   let src='';
   if(Array.isArray(e.sources)&&e.sources.length)src='<h4>'+t('ev.src')+'</h4><ul class="src-links">'+e.sources.slice(0,14).map((s,i)=>'<li>'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(srcName(e,s,i))+'</a>':esc(srcName(e,s,i)))+'</li>').join('')+'</ul>';
@@ -1127,8 +1243,10 @@ function renderNews(){
   }).join('')||'<div class="empty">'+t('empty.news')+'</div>';
   $('newsList').querySelectorAll('.news-row').forEach(el=>el.addEventListener('click',()=>{markRead(el.dataset.id);showNews(el.dataset.id);}));
 }
-function showNews(id){
-  const x=NEWS.find(v=>v.id===id); if(!x)return;
+async function showNews(id){
+  const base=NEWS.find(v=>v.id===id); if(!base)return;
+  const d=await fetchDetail('news',id); if(!d)return;
+  const x=mergeDetail(base,d);
   const c=[newsCatLabel(x.category),(NEWS_CAT[x.category]||['','','#8e9ba3'])[2]];
   const rows=[[t('news.date'),x.date],[t('news.cat'),c[0]],[t('news.prov'),provName(x.province)],[t('news.src'),txt(x,'source')],[t('news.summary'),txt(x,'summary')],[t('news.rel'),x.relatedEvent]].filter(r=>r[1]);
   const fullRows=[[t('news.details'),txt(x,'contentDetail')],[t('pd.studyArea'),txt(x,'studyArea')],[t('pd.authors'),txt(x,'authorsPlain')],[t('pd.affiliations'),txt(x,'affiliations')],[t('pd.methods'),txt(x,'methods')],[t('pd.results'),txt(x,'results')],[t('pd.conclusion'),txt(x,'conclusion')],[t('pd.abstract'),txt(x,'abstract')]].filter(r=>r[1]);
@@ -1369,8 +1487,10 @@ async function addToZotero(id,kind){
   say(t('zotero.fallback'));
   downloadRIS(x);
 }
-function showResearchNews(id){
-  const x=NEWS.find(v=>v.id===id); if(!x)return;
+async function showResearchNews(id){
+  const base=NEWS.find(v=>v.id===id); if(!base)return;
+  const d=await fetchDetail('news',id); if(!d)return;
+  const x=mergeDetail(base,d);
   const tp=TOPICS[paperTopic(x)]||TOPICS.risk;
   const affRaw=txt(x,'affiliations');
   const affs=Array.isArray(affRaw)?affRaw:(affRaw?String(affRaw).split(/[；、,]/):[]);
@@ -1386,9 +1506,11 @@ function showResearchNews(id){
   openModal(txt(x,'title'),'<dl class="detail-grid">'+rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+detail+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+t('news.origin')+'</a></p>':'')+paperLinks(x,'news')+origBar(x),id);
   bindOrigToggle(x,'news',id);
 }
-function showPaper(id){
-  const x=PAPERS.find(v=>v.id===id);
-  if(!x){showResearchNews(id);return;}
+async function showPaper(id){
+  const base=PAPERS.find(v=>v.id===id);
+  if(!base){showResearchNews(id);return;}
+  const d=await fetchDetail('paper',id); if(!d)return;
+  const x=mergeDetail(base,d);
   const tp=TOPICS[x.topic]||TOPICS.risk;
   const affRaw=txt(x,'affiliations');
   const affs=Array.isArray(affRaw)?affRaw:(affRaw?String(affRaw).split(/[；、,]/):[]);
