@@ -418,12 +418,12 @@ window.GLACIER_EVENTS_2026 = {
       type: "强降雪积雪型大规模雪板雪崩 → 掩埋村庄民居与军方设施",
       category: "snow_avalanche",
       process: "12 月 25—28 日接连西风扰动袭击印控克什米尔，印度气象局（IMD）记录 Gurez 3—4 天降雪 302—306 cm（近 10 英尺）、Sonamarg 274 cm、Gulmarg 137 cm，为 36 年来 12 月最强雨雪过程；新雪叠在 12 月前期积雪上形成 12—13 英尺不稳定雪层，且 72—96 小时持续补给使雪层来不及固结。国防地理信息研究机构（DGRE）于 12-27 17 时对 Bandipora 2,400 m 以上发布 5 级（最高级）雪崩预警。约 12-27 夜间，大规模积雪型雪崩自村周山坡冲下，掩埋 Gund Gul Sheikh 全村多栋民居及一处印度军方设施；Razdan Top 山口积雪 15—16 英尺、通往 Gurez 道路 6—7 英尺积雪，通信塔损毁致灾情延误数日。12-30 晚一名幸存者徒步约 3 km 抵达有手机信号高处向 Gurez 议员 Nazir Ahmad Gurezi 报信，12-31 方为外界知晓。Gurez MLA 称雪崩或发生于 12-26，中央社引法新社称 12-27 晚，Hindustan Times 称 12-27/28 夜，印度国务部长 Jitendra Singh 称『约两三日前』，本条以 12-27 夜为近似日期并保留多源差异。",
-      impact: "伤亡数字经历明显演进：12-31 早间 PTI/AP/The Hindu 与副首席部长 Surinder Choudhary 通报 28 人死亡、63 人失踪（用户所附微信公众号《突发：印控克什米尔地区发生大规模雪崩，『已造成28人死亡』》即此早期口径）；当日午後印度总理办公室国务部长 Jitendra Singh 向 ANI/路透表示『逾 65 人遇难、遗体搜寻困难』，首席部长 Omar Abdullah 亦称迹象指向约 60 人；J&K 警方现场通报已寻获 31 具遗体、25 人仍失踪、1 名儿童 Suhail 生还，15 人受伤。印度空军成立救援特遣队、截至 12-31 14 时已从 Gurez 转移 36 人，NDRF、陆军、BRO 与警方联合搜救；因持续降雪及直升机旋翼下洗气流可能诱发二次雪崩，空运一度暂停。总理莫迪宣布每名遇难者近亲属 20 万卢比、伤者 5 万卢比补助。本条死亡主值取 65（最新权威口径），并注明 28 死为早期确认数。",
-      deaths: 65,
-      sourceCount: 10,
+      impact: "伤亡数字经历明显演进：12-31 早间 PTI/AP/The Hindu 与副首席部长 Surinder Choudhary 通报 28 人死亡、63 人失踪（用户所附微信公众号《突发：印控克什米尔地区发生大规模雪崩，『已造成28人死亡』》即此早期口径）；当日午後印度总理办公室国务部长 Jitendra Singh 向 ANI/路透表示『逾 65 人遇难、遗体搜寻困难』，首席部长 Omar Abdullah 亦称迹象指向约 60 人；J&K 警方现场通报已寻获 31 具遗体、25 人仍失踪、1 名儿童 Suhail 生还，15 人受伤。印度空军成立救援特遣队、截至 12-31 14 时已从 Gurez 转移 36 人，NDRF、陆军、BRO 与警方联合搜救；因持续降雪及直升机旋翼下洗气流可能诱发二次雪崩，空运一度暂停。总理莫迪宣布每名遇难者近亲属 20 万卢比、伤者 5 万卢比补助。2027-01-01 晚 J&K 警方发布五处点位最终分解通报：Gurez/Tulail 全区累计寻获 72 具遗体、10 人仍失踪；其中 GG Sheikh 村寻获 47 具遗体、8 人失踪（新印度快报引军方称 01-01 当日新增 17 具、累计 47 具；India Today 另报 59 死；12-31 部长『逾 65 人』为遗体尚未核实时的遇难估计数）。陆军于 01-01 凌晨徒步 10 小时抵达，救出被埋 5 天的少年 Umar 与 12 岁 Suhail；当日 120 名平民撤离，政府就防雪崩挡墙（pit plates）延误下令调查。本条死亡主值取警方核实的 47 具遗体，并保留 28 死（12-31 早间）→ >65 死（12-31 部长估计）→ 47 具遗体确认（01-01 警方最终分解，另 8 人失踪）的口径演进；全区 72 死另含 Abdulahan 13 死与 Tulail 其余村落 12 死，分别计独立条目。",
+      deaths: 47,
+      sourceCount: 15,
       heat: 5,
-      authority: "印度总理办公室国务部长 Jitendra Singh、J&K 首席部长 Omar Abdullah、副首席部长 Surinder Choudhary、J&K 警方、印度空军（IAF）、印度气象局（IMD）/国防地理信息研究机构（DGRE）；新华社、AP、路透、The Hindu、The Indian Express、India Today、Hindustan Times、Firstpost、半岛电视台、中央社、微信公众号",
-      dedupNote: "新事件，按地点+日期+机制去重：2017-01-25 印控克什米尔 Gurez 谷连续雪崩（IN-GUREZ-20170125，24 死）为九年前不同事件；本轮 12-26—30 Gurez/Tulail 谷其他村落雪崩（IN-GUREZ-TULAIL-20261226）、拉达克 Minamarg（IN-MINAMARG-20261226）与 Kupwara Machil 哨所（IN-MACHIL-20261228）为同轮西风扰动下的不同地点、不同事件，伤亡分开统计。28 死 / 63 失踪为 12-31 早间早期确认数，>65 死为当日午後印度中央部级官员口径，按既有规则采权威最终口径并保留演进记录。GG Sheikh、Gund Gul Sheikh、GiGi Sheikh、Gigi Sheikh 为同一村的拼写变体，合并计 1 起。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      authority: "J&K 警方（01-01 晚五处点位分解通报）、印度陆军 Chinar Corps、印度空军（IAF）、印度总理办公室国务部长 Jitendra Singh、J&K 首席部长 Omar Abdullah、副首席部长 Surinder Choudhary、印度气象局（IMD）/国防地理信息研究机构（DGRE）；新华社、AP、路透、BBC、AFP、The Hindu、The Indian Express、India Today、Hindustan Times、Firstpost、半岛电视台、NDTV、The Wire、Straits Times、中央社、微信公众号",
+      dedupNote: "新事件，按地点+日期+机制去重：2017-01-25 印控克什米尔 Gurez 谷连续雪崩（IN-GUREZ-20170125，24 死）为九年前不同事件；本轮 12-25—30 Gurez/Tulail 谷其他村落雪崩（IN-GUREZ-TULAIL-20261226，12 死）、Abdulahan 村雪崩（IN-GUREZ-ABDULAHAN-20261225，13 死）、拉达克 Minamarg（IN-MINAMARG-20261226）与 Kupwara Machil 哨所（IN-MACHIL-20261228）为同轮西风扰动下的不同地点、不同事件，伤亡分开统计。28 死 / 63 失踪为 12-31 早间早期确认数，>65 死为当日午後印度中央部级官员估计数，47 具遗体 + 8 失踪为 01-01 晚警方最终分解口径，按既有规则采权威最终口径并保留演进记录。GG Sheikh、Gund Gul Sheikh、GiGi Sheikh、Gigi Sheikh 为同一村的拼写变体，合并计 1 起。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
       sources: [
         {name: "微信公众号《突发：印控克什米尔地区发生大规模雪崩，\"已造成28人死亡\"》（12-31 早期口径）", url: "https://mp.weixin.qq.com/s/vu7YQTPTTQtmytVBc19dcw"},
         {name: "新华社英文（12-31）：Over 65 killed as massive avalanche struck Indian-controlled Kashmir", url: "https://english.news.cn/20261231/07588220bd8944689c06e3ec91e6655d/c.html"},
@@ -434,7 +434,12 @@ window.GLACIER_EVENTS_2026 = {
         {name: "India Today（12-31）：Over 65 dead in Gurez avalanche（31 具遗体、25 失踪、1 儿童生还）", url: "https://www.indiatoday.in/india/story/jammu-and-kashmir-gurez-avalanche-buries-tulail-valley-village-army-base-several-feared-missing-signal-cut-one-of-the-biggest-3072479-2026-12-31"},
         {name: "Hindustan Times（12-31）：Nearly 10 feet in 4 days: The storm behind Kashmir's avalanches（302 cm 降雪、DGRE 5 级预警）", url: "https://www.hindustantimes.com/india-news/nearly-10-feet-in-4-days-the-storm-behind-kashmirs-avalanches-101798727224311.html"},
         {name: "Hindustan Times（12-31 LIVE）：31 bodies recovered, 1 child rescued alive（J&K 警方遗体名单、4 级红色预警）", url: "https://www.hindustantimes.com/india-news/jammu-kashmir-gurez-avalanche-live-rescue-operations-bandipora-omar-abdullah-101798703904337.html"},
-        {name: "Firstpost（12-31）：Over 65 feared dead in Gurez avalanche（发生日 12-26 说法、Razdan Top 积雪、救援细节）", url: "https://www.firstpost.com/explainers/over-65-feared-dead-in-gurez-avalanche-kashmirs-history-of-devastating-snow-disasters-14070235.html"}
+        {name: "Firstpost（12-31）：Over 65 feared dead in Gurez avalanche（发生日 12-26 说法、Razdan Top 积雪、救援细节）", url: "https://www.firstpost.com/explainers/over-65-feared-dead-in-gurez-avalanche-kashmirs-history-of-devastating-snow-disasters-14070235.html"},
+        {name: "NDTV（01-01）：72 Killed in Avalanches in J&K's Gurez, At Least 10 Still Missing（警方五处点位分解：GG Sheikh 47 死 8 失踪）", url: "https://www.ndtv.com/india-news/abdulahan-village-casualties-feared-as-another-avalanche-strikes-jammu-and-kashmirs-gurez-12538653"},
+        {name: "The Wire（01-01）：Thirteen Killed in Fresh Kashmir Avalanche as Gurez Toll Hits 72（警方分村明细、120 人撤离）", url: "https://m.thewire.in/article/environment/thirteen-killed-in-fresh-kashmir-avalanche-as-gurez-toll-hits-72"},
+        {name: "The New Indian Express（01-01）：Miracle in Gurez（陆军当日新增 17 具、累计 47 具、5 天生还少年 Umar）", url: "https://www.newindianexpress.com/india/2027/Jan/01/miracle-in-gurez-after-5-days-under-snow-youth-pulled-out-alive-from-avalanche-site-120-airlifted"},
+        {name: "Straits Times/AFP（01-01）：Indian Kashmir avalanche death toll rises to 72, with 10 missing", url: "https://www.straitstimes.com/asia/south-asia/indian-kashmir-avalanche-death-toll-rises-to-72-with-10-missing"},
+        {name: "中央社（01-02）：印度克什米尔雪崩死亡人数增至72人 另有10人失踪", url: "https://www.cna.com.tw/news/aopl/202701020004.aspx"}
       ]
     },
     {
@@ -449,18 +454,50 @@ window.GLACIER_EVENTS_2026 = {
       type: "强降雪积雪型雪崩群 → 掩埋民居、阻断道路",
       category: "snow_avalanche",
       process: "12-25—28 持续强降雪期间，Gurez/Tulail 谷多个村庄接连发生积雪型雪崩：12-26 Tulail 谷一处村庄遭雪崩袭击，3 人死亡（含一名妇女与幼童）、8 栋房屋受损，至少 15 人获救；同日 Angaiekoot 村雪崩致 3 人死亡（含 5 岁 Azan Khan、21 岁 Nazeera Banoo、35 岁 Ashaya Begum），7 岁女童 Shuguftta 被埋 4 天后于 12-29/30 寻获遗体；12-27 与 12-28 Budugam、Majgund 一带雪崩再致 4 人死亡（含 21 岁 Usman Amir 与 17 岁 Shazia 兄妹、24 岁 Arifia Begum 等）；12-30 Namrat Achoora 村再遭雪崩。当地副县长 Indu Kanwal 称图莱尔、布杜加姆、尼鲁、曼兹贡德等地接连发生破坏性雪崩。",
-      impact: "Bandipora 县/Gurez 谷本轮（不含 Gund Gul Sheikh 村）累计 11—12 人死亡：ET Now 与 National Herald 均记 Gurez 11 死（含 Budugam 5 人、Angaiekoot 3 人等），腾讯新闻引副县长口径记 Bandipora 县 12 死（其中 1 例为屋顶滑雪压塌，非雪崩），故本条取雪崩致死 11 人。印度空军与陆军向图莱尔等村空投救援物资，28 名滞留 Dawar 村民（含 8 名妇女与 1 名危重病人）经直升机撤离，26 名古雷斯居民空运至 Bandipora 救治。",
-      deaths: 11,
-      sourceCount: 5,
+      impact: "Bandipora 县/Gurez 谷本轮（不含 Gund Gul Sheikh 与 Abdulahan 两村）累计 11—12 人死亡：ET Now 与 National Herald 均记 Gurez 11 死（含 Budugam 5 人、Angaiekoot 3 人等），腾讯新闻引副县长口径记 Bandipora 县 12 死（其中 1 例为屋顶滑雪压塌，非雪崩）。2027-01-01 晚 J&K 警方发布五处点位最终分解通报：除 GG Sheikh 47 具、Abdulahan 13 具外，Badogam 6 具、Angaikot 4 具、Mazgund 2 具，合计 12 具（另 Kutrintal 1 人失踪）；本条据警方最终分解取雪崩致死 12 人，并保留早期 11 人确认数。印度空军与陆军向图莱尔等村空投救援物资，28 名滞留 Dawar 村民（含 8 名妇女与 1 名危重病人）经直升机撤离，26 名古雷斯居民空运至 Bandipora 救治。",
+      deaths: 12,
+      sourceCount: 8,
       heat: 3,
-      authority: "Bandipora 县副县长 Indu Kanwal、J&K 警方、印度空军/陆军；Free Press Journal、National Herald、ET Now、Firstpost、腾讯新闻（PTI/UNI 汇总）",
-      dedupNote: "新事件，按地点+日期+机制合并：Tulail、Angaiekoot、Budugam、Majgund、Namrat Achoora 同属 Gurez/Tulail 谷 12-25—28 同一强降雪过程下的多村雪崩群，合并计 1 起；与同谷 Gund Gul Sheikh 村大规模掩埋事件（IN-GUREZ-GGSHEIKH-20261227，≥65 死）为不同村落与独立伤亡统计，不合并。与 2017-01-25 Gurez 雪崩（IN-GUREZ-20170125）年份不同。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      authority: "J&K 警方（01-01 晚五处点位分解通报）、Bandipora 县副县长 Indu Kanwal、印度空军/陆军；Free Press Journal、National Herald、ET Now、Firstpost、NDTV、The Wire、Deccan Chronicle、腾讯新闻（PTI/UNI 汇总）",
+      dedupNote: "新事件，按地点+日期+机制合并：Tulail、Angaiekoot、Budugam（Badogam）、Majgund（Mazgund）、Namrat Achoora 同属 Gurez/Tulail 谷 12-25—28 同一强降雪过程下的多村雪崩群，合并计 1 起；与同谷 Gund Gul Sheikh 村大规模掩埋事件（IN-GUREZ-GGSHEIKH-20261227，47 具遗体确认）及 Abdulahan 村雪崩（IN-GUREZ-ABDULAHAN-20261225，13 死）为不同村落与独立伤亡统计，不合并。与 2017-01-25 Gurez 雪崩（IN-GUREZ-20170125）年份不同。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
       sources: [
         {name: "Free Press Journal（12-31）：Massive Avalanche Strikes J&K's Gurez（12-26/27/28/30 各村雪崩时间线）", url: "https://www.freepressjournal.in/india/massive-avalanche-strikes-jks-gurez-heaviest-snowfall-in-valley-in-decades-kills-25-within-days"},
         {name: "National Herald（12-30）：Snow toll climbs to 28 across hill states（Gurez 11 死、Budugam 与 Angaiekoot 遇难者名单）", url: "https://www.nationalheraldindia.com/opinion/national/snowfall-deaths-kashmir-ladakh-himachal-minimarg-driver-rescued"},
         {name: "ET Now（12-30）：Help from skies（26 死统计、Gurez 11 死、Dawar 28 人直升机撤离）", url: "https://www.etnownews.com/news/help-from-skies-army-iaf-launch-rescue-operations-in-kashmir-ladakh-amid-snow-fury-463-tourists-evacuated-from-sonamarg-26-dead-in-weather-related-incidents-article-156740212/amp"},
         {name: "腾讯新闻（12-30）：克什米尔暴雪致24人遇难（PTI/UNI，Bandipora 副县长 Indu Kanwal、Angaiekoot 与 Budugam 细节）", url: "https://news.qq.com/rain/a/20261230A055NP00"},
-        {name: "Firstpost（12-31）：Gurez avalanche 背景与 12-26 起雪崩序列", url: "https://www.firstpost.com/explainers/over-65-feared-dead-in-gurez-avalanche-kashmirs-history-of-devastating-snow-disasters-14070235.html"}
+        {name: "Firstpost（12-31）：Gurez avalanche 背景与 12-26 起雪崩序列", url: "https://www.firstpost.com/explainers/over-65-feared-dead-in-gurez-avalanche-kashmirs-history-of-devastating-snow-disasters-14070235.html"},
+        {name: "NDTV（01-01）：72 Killed in Avalanches in J&K's Gurez（警方五处点位分解：Badogam 6、Angaikot 4、Mazgund 2）", url: "https://www.ndtv.com/india-news/abdulahan-village-casualties-feared-as-another-avalanche-strikes-jammu-and-kashmirs-gurez-12538653"},
+        {name: "The Wire（01-01）：Thirteen Killed in Fresh Kashmir Avalanche as Gurez Toll Hits 72（警方分村明细）", url: "https://m.thewire.in/article/environment/thirteen-killed-in-fresh-kashmir-avalanche-as-gurez-toll-hits-72"},
+        {name: "Deccan Chronicle（01-01）：72 Killed in Avalanches in Kashmir's Gurez Over Past Week, 10 Still Missing", url: "https://deccanchronicle.com/nation/current-affairs/gurez-avalanche-death-toll-rises-to-47-eight-still-missing-2019173"}
+      ]
+    },
+    {
+      id: "IN-GUREZ-ABDULAHAN-20261225",
+      date: "2026-12-25",
+      dateText: "2026-12-24 至 12-26 间（确切发生日未确认；自 12-25 晚失联，2027-01-01 由军方与搬运工小队抵达后确认）",
+      name: "印控克什米尔 Gurez 谷 Abdulahan 村雪崩掩埋民居",
+      place: "印控克什米尔（印度查谟和克什米尔）Bandipora 县 Gurez 谷 Tulail 分区 Abdulahan（Abdulhan）村，位于 Chakwali 与 Gujran 之间、近印巴实际控制线（LoC），距 Gund Gul Sheikh 村约数公里（AFP 称约 30 km）",
+      country: "印度",
+      lat: 34.720, lng: 74.740,
+      coordNote: "Abdulahan 村近似坐标；公开报道未给出精确经纬度，位于 Gund Gul Sheikh 村以北的 Tulail 分区，误差可达数公里",
+      type: "强降雪积雪型雪崩 → 掩埋村庄民居与军方设施",
+      category: "snow_avalanche",
+      process: "12 月下旬克什米尔遭遇 1990 年以来最强冬季风暴，Gurez/Tulail 谷连续 75 小时以上强降雪、局地积雪深达 3.7—4.3 m（12—14 英尺），新雪未固结形成极不稳定雪层，印度气象局与 DGRE 对 Bandipora 2,200 m 以上连日发布 4—5 级雪崩预警。Abdulahan 村（约 500 人）地处雪崩易发坡脚与 LoC 沿线，自 12-25 傍晚起通信完全中断；中央社引 India Today 称雪崩发生于 12-24，J&K 警方称确切发生日期尚未确认、失联始于 12-25 晚，Al Jazeera 与 The Wire 亦记 12-25 晚起失联。2027-01-01 由印度陆军小队携当地搬运工徒步抵达，确认该村亦遭雪崩掩埋数间民房与一处军方基地，并寻获 13 具遗体。",
+      impact: "J&K 警方 2027-01-01 晚通报：Abdulahan 村寻获 13 具遗体，另有 1 名妇女失踪，遇难者均为平民；该村与 GG Sheikh（47 具）等共构成 Gurez/Tulail 谷本轮雪崩 72 具遗体、10 人失踪的官方统计。1 月 1 日全区域 120 名平民安全撤离（Gurez 70、Niru 41、GG Sheikh 9），军方出动支奴干、ALH、Cheetah 直升机与专业雪崩救援队、搜救犬，An-32 运输机在清雪后降落运送物资。因持续降雪与道路阻断，搜救于 01-01 傍晚暂停，01-02 视天气恢复。",
+      deaths: 13,
+      sourceCount: 8,
+      heat: 4,
+      authority: "J&K 警方（01-01 晚五处点位分解通报）、印度陆军 Chinar Corps、J&K 首席部长 Omar Abdullah；半岛电视台、The Wire、NDTV、India Today、Deccan Chronicle、Straits Times/AFP、中央社、央视新闻/腾讯新闻",
+      dedupNote: "新事件，按地点+日期+机制去重：与同轮同谷 Gund Gul Sheikh 村（IN-GUREZ-GGSHEIKH-20261227，47 具遗体确认）及 Tulail 多村雪崩群（IN-GUREZ-TULAIL-20261226，12 死）为不同村落与独立伤亡统计，J&K 警方 01-01 通报分别列计，不合并；与 2017-01-25 Gurez 雪崩（IN-GUREZ-20170125）年份不同。中央社 01-01 引 India Today 称 Abdulahan 12-24 雪崩『51 死』系将 GG Sheikh 村遇难数误植于 Abdulahan，本条以 J&K 警方分村通报的 13 死为准。按 2026-12-31 放宽后的口径（纳入纯积雪型雪崩）收录。",
+      sources: [
+        {name: "半岛电视台（01-01）：Rescues continue as 72 die in two avalanches in Indian-administered Kashmir（Abdulahan 13 死 1 失踪）", url: "https://www.aljazeera.com/news/2027/1/1/rescues-continue-as-72-die-in-two-avalanches-in-indian-administered-kashmir"},
+        {name: "The Wire（01-01）：Thirteen Killed in Fresh Kashmir Avalanche as Gurez Toll Hits 72（12-25 晚失联、警方搬运工确认）", url: "https://m.thewire.in/article/environment/thirteen-killed-in-fresh-kashmir-avalanche-as-gurez-toll-hits-72"},
+        {name: "NDTV（01-01）：72 Dead In Avalanches In J&K's Gurez, At Least 10 Still Missing（Abdulahan 村人口 500、LoC 位置）", url: "https://www.ndtv.com/india-news/abdulahan-village-casualties-feared-as-another-avalanche-strikes-jammu-and-kashmirs-gurez-12538653"},
+        {name: "India Today（01-01）：Villages swallowed by snow, homes crushed: Deadly avalanches ravage J&K's Gurez, 72 killed", url: "https://www.indiatoday.in/india/story/jammu-kashmir-gurez-valley-avalanches-64-dead-23-missing-3073323-2027-01-01"},
+        {name: "Straits Times/AFP（01-01）：Indian Kashmir avalanche death toll rises to 72, with 10 missing", url: "https://www.straitstimes.com/asia/south-asia/indian-kashmir-avalanche-death-toll-rises-to-72-with-10-missing"},
+        {name: "Deccan Chronicle（01-01）：72 Killed in Avalanches in Kashmir's Gurez Over Past Week, 10 Still Missing", url: "https://deccanchronicle.com/nation/current-affairs/gurez-avalanche-death-toll-rises-to-47-eight-still-missing-2019173"},
+        {name: "中央社（01-01）：印控克什米尔近40年最严重雪崩 救灾究责同步进行", url: "https://www.cna.com.tw/news/aopl/202701010227.aspx"},
+        {name: "央视新闻/腾讯新闻（01-01）：印控克什米尔地区发生雪崩 至少13人死亡", url: "https://news.qq.com/rain/a/20270101A0GZRS00"}
       ]
     },
     {
@@ -658,6 +695,7 @@ window.GLACIER_EVENTS_2026 = {
     }
   ],
   contextNotes: [
+    "2027-01-02 06:00 档（A–H 八区 + 1b 站点定向，freshness=d2）：新增 1 起独立点位 IN-GUREZ-ABDULAHAN-20261225（Abdulahan 村 13 死 1 失踪，01-01 陆军/搬运工抵达后确认）；按 J&K 警方 01-01 晚五处点位最终分解通报修订同轮伤亡口径——IN-GUREZ-GGSHEIKH-20261227 由 65（12-31 部长遇难估计数）改为警方核实的 47 具遗体 + 8 失踪，IN-GUREZ-TULAIL-20261226 由 11 改为 12（Badogam 6、Angaikot 4、Mazgund 2），全区合计 47+13+12=72 具遗体、10 人失踪，与警方通报一致。排除项：中央气象台 01-01《全球灾害性天气监测预报快讯》（暴雪与雪崩风险预报，非实发点位）、秘鲁 Puno 12-21 强降雨型泥石流（非冰川机制）、学习时报 01-01《科学应对冰川退缩带来的影响》与 ICIMOD 冬季展望（综述/政策类入资讯库）、Nepal Today《The Cryosphere Divide》（12-24 旧稿与 8·26 早期伤亡口径）、Bhaskar English 喜马偕尔冰湖评估（4 个月前旧稿）、The Diplomat Nepal 气候融资评论（11-26 旧稿）。",
     "2026 年瑞士冰川体积减少约 5.5%，为有记录以来第二高；过去五年阿尔卑斯山冰量减少近 20%（Glacier Monitoring Switzerland / BBC）——属趋势背景，非单点灾害事件。",
     "欧洲阿尔卑斯 2026 年冬季发生多起雪崩（意大利、法国、瑞士、奥地利等），主要为人迹活动区的积雪型雪崩，此前按旧口径未计入本数据集（11-14 奥地利 Stubai 冰川冰缘致死事故因发生在冰川区而例外收录）；2026-12-31 起口径已放宽纳入纯积雪型雪崩，欧洲阿尔卑斯冬季雪崩待按同口径回溯补录。",
     "安第斯山 2026 年 8 月的智利、秘鲁、玻利维亚灾害以极端降雨与泥石流为主，未明确由冰川/冰湖失稳触发，未计入本数据集。",
