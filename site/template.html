@@ -438,7 +438,7 @@ html[lang=en] .nav small{display:none}
       </div>
       <label class="auth-label" data-i18n="auth.org">工作单位（选填）</label><input id="authOrg" autocomplete="organization" data-i18n-ph="auth.org.ph" placeholder="如：中国科学院西北生态环境资源研究院">
     </div>
-    <label class="auth-label" data-i18n="auth.pwd">密码</label><input id="authPwd" type="password" autocomplete="current-password" data-i18n-ph="auth.pwd.ph" placeholder="至少 6 位">
+    <label class="auth-label" data-i18n="auth.pwd">密码</label><input id="authPwd" type="password" autocomplete="current-password" data-i18n-ph="auth.pwd.ph" placeholder="至少 4 位">
     <div class="auth-msg" id="authMsg"></div>
     <div class="auth-actions"><button type="button" class="auth-login" id="authLogin" data-i18n="auth.login">登录</button><button type="button" class="auth-reg" id="authRegister" data-i18n="auth.register">注册</button><button type="button" class="auth-out" id="authLogout" style="display:none" data-i18n="auth.logout">退出登录</button></div>
     <p class="auth-note" data-i18n="auth.note">两版注册用户统一汇总到本机统计管理；登录后才能查看事件、资讯与论文详情。</p>
@@ -635,7 +635,7 @@ const I18N={
 'auth.org':['工作单位（选填）','Affiliation (optional)'],'auth.org.ph':['如：大学 / 研究所 / 机构','e.g. University / Institute / Organization'],
 'auth.account':['昵称','Display name'],'auth.pwd':['密码','Password'],
 'auth.user.ph':['2–24 个字符','2–24 characters'],
-'auth.pwd.ph':['至少 6 位','At least 6 characters'],
+'auth.pwd.ph':['至少 4 位','At least 4 characters'],
 'auth.login':['登录','Sign in'],'auth.register':['注册','Register'],'auth.logout':['退出登录','Sign out'],
 'auth.note':['两版注册用户统一汇总到本机统计管理；登录后才能查看事件、资讯与论文详情。','Accounts from both sites are unified in local statistics; sign in to view event, news and paper details.'],
 'auth.need':['登录后才能查看条目详情，请登录或注册。','Sign in or register to view item details.'],
@@ -644,7 +644,7 @@ const I18N={
 'auth.err.email':['请输入有效邮箱地址','Please enter a valid email address'],
 'auth.err.user':['昵称需为 2–24 个字符','Display name must be 2–24 characters'],
 'auth.err.geo':['请填写所在国家/地区与城市','Please enter your country/region and city'],
-'auth.err.pwd':['密码需至少 6 位','Password must be at least 6 characters'],
+'auth.err.pwd':['密码需至少 4 位','Password must be at least 4 characters'],
 'auth.err.exists':['该邮箱已注册，请直接登录','Email already registered; please sign in'],
 'auth.ok.reg':['注册成功，已自动登录','Registered and signed in'],
 'auth.err.bad':['邮箱或密码不正确','Incorrect email or password'],
@@ -841,7 +841,7 @@ async function doAuth(register){
   if(register){
     if(username&&(username.length<2||username.length>24)){msg.textContent=t('auth.err.user');return;}
     if(!country||!city){msg.textContent=t('auth.err.geo');return;}
-    if(pwd.length<6){msg.textContent=t('auth.err.pwd');return;}
+    if(pwd.length<4){msg.textContent=t('auth.err.pwd');return;}
   }
   msg.textContent='…';
   try{
