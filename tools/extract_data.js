@@ -5,7 +5,7 @@ const path = require('path');
 const vm = require('vm');
 const crypto = require('crypto');
 
-const SRC = 'C:/Users/DELL/WorkBuddy/冰川灾害信息/data';
+const SRC = process.env.GLACIER_SRC_DATA || path.join(__dirname, '..', 'data', 'input');
 const OUT = path.join(__dirname, '..', 'data', 'platform_data.json');
 
 function loadJs(file) {
