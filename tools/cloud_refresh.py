@@ -45,6 +45,7 @@ def run(label, cmd, best_effort=False):
 def main():
     py = sys.executable
     run("gmail", [py, os.path.join(TOOLS, "cloud_gmail_sync.py"), "--days", "7"], best_effort=True)
+    run("news_watch", [py, os.path.join(TOOLS, "news_watch.py")], best_effort=True)
     run("papers", [py, os.path.join(TOOLS, "refresh_recent_papers.py")], best_effort=True)
     # First extract populates platform_data.json so the incremental translator
     # can see any newly added Chinese items; second extract attaches fresh en layer.

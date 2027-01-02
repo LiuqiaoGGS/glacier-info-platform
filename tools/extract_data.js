@@ -5,7 +5,7 @@ const path = require('path');
 const vm = require('vm');
 const crypto = require('crypto');
 
-const SRC = process.env.GLACIER_SRC_DATA || path.join(__dirname, '..', 'data', 'input');
+const SRC = 'C:/Users/DELL/WorkBuddy/冰川灾害信息/data';
 const OUT = path.join(__dirname, '..', 'data', 'platform_data.json');
 
 function loadJs(file) {
@@ -65,21 +65,24 @@ const newsItems = (news.items || []).map(x => {
     contentDetail: details[x.id].contentDetail || '',
   }) : base;
 });
-// 本平台独立维护的补充资讯（如 BBS / bestbhutan 专题更新），不被灾害平台同步覆盖。
+// 本平台独立维护的补充资讯（如 BBS / bestbhutan 专题更新）与自动检索发现，不被灾害平台同步覆盖。
 const extraNewsPath = path.join(__dirname, '..', 'data', 'extra_news.json');
+const watchNewsPath = path.join(__dirname, '..', 'data', 'news_watch.json');
 const extraNews = fs.existsSync(extraNewsPath)
   ? JSON.parse(fs.readFileSync(extraNewsPath, 'utf8')) : { items: [] };
-const extraItems = (extraNews.items || []).map(x => {
+const watchNews = fs.existsSync(watchNewsPath)
+  ? JSON.parse(fs.readFileSync(watchNewsPath, 'utf8')) : { items: [] };
+const extraItems = (extraNews.items || []).concat(watchNews.items || []).map(x => {
   const base = Object.assign({}, x);
   delete base.note;
   return base;
 });
 
-// 招标与补充资讯条目并入资讯；按 id 与 URL 去重，避免与灾害平台条目冲突。
+// 招标与补充资讯条目并入资讯；按 id 与 URL 去重，页面更新提示（watchUpdate）允许同 URL 不同 id。
 const knownIds = new Set(newsItems.map(x => String(x.id)));
 const knownUrls = new Set(newsItems.map(x => String(x.url || '').toLowerCase()).filter(Boolean));
 const uniqueExtra = extraItems.filter(x => !knownIds.has(String(x.id))
-  && !(x.url && knownUrls.has(String(x.url).toLowerCase())));
+  && (x.watchUpdate || !(x.url && knownUrls.has(String(x.url).toLowerCase()))));
 uniqueExtra.forEach(x => { knownIds.add(String(x.id)); if (x.url) knownUrls.add(String(x.url).toLowerCase()); });
 const allNews = newsItems.concat(procurementItems.filter(x => !knownIds.has(String(x.id))), uniqueExtra);
 

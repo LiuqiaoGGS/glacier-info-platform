@@ -31,10 +31,16 @@ INFO = ROOT
 NEWS_JSON = os.path.join(ROOT, "data", "input", "glacier_related_news.json")
 SCHOLAR_JSON = os.path.join(ROOT, "data", "scholar_papers.json")
 
+# Widened keyword list (mirrored in tools/news_watch.py).
+# Suggested extra Google Alert queries:
+#   "Thorthormi OR siphon OR lake lowering", "site:bbs.bt \"glacial lake\"",
+#   "site:kuenselonline.com GLOF", "冰湖溃决 OR 冰川 冰崩"
 GLACIER_KW = re.compile(
     r"glacier|glacial|ice\s*avalanche|ice-rock|GLOF|lake\s*outburst|j[oö]kulhlaup|"
     r"cryosphere|permafrost|moraine|serac|ice\s*dam|ice\s*sheet|snow\s*avalanche|"
-    r"冰川|冰湖|冰崩|冰岩崩|冰碛|冰缘|冰冻圈|雪崩", re.I)
+    r"siphon|lake\s*lowering|drawdown|bathymetric|icefall|Thorthormi|Thorthomi|"
+    r"Tsho|Lunana|Sintaphu|Rapstreng|Punakha|"
+    r"冰川|冰湖|冰崩|冰岩崩|冰碛|冰缘|冰冻圈|雪崩|虹吸|溃决|降水位|融雪洪水", re.I)
 GOOGLE_SKIP = re.compile(r"google\.com|googleusercontent|gstatic|googleapis|schema\.org|w3\.org", re.I)
 
 
