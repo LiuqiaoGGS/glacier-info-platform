@@ -1,4 +1,18 @@
 {
- "generatedAt": "2027-01-02 03:04:03",
- "items": []
+ "generatedAt": "2027-01-02 14:21:28",
+ "items": [
+  {
+   "id": "RN-WATCH-52B7CF08A2",
+   "date": "2026-12-30",
+   "title": "Glacial+lake+outburst+flood+(glof)",
+   "category": "watch",
+   "source": "Google News · ET Infra",
+   "summary": "Glacial+lake+outburst+flood+(glof) ET Infra",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONklOQ01lZDJ4OEVtWkpSaVU5U2lXaVNXRm80UjNCakpVdzFkeGh6WnQtejdWeE92VE5YcWwtRUp3RHhRbXJpTGhaVkZwZklsUWNsV2RVbWZXamNLOV9PeE9sQXB0WnllbFhMQVc0VFhrNUlRMUMxVnRNN0stZTJxWGZhSUtjQjZM?oc=5",
+   "relatedEvent": "",
+   "location": {},
+   "watchChannel": "全球英文 7d",
+   "note": "news_watch 自动检索发现（全球英文 7d）；按扩展关键词与去重规则筛选，待人工复核。"
+  }
+ ]
 }

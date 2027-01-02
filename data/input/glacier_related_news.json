@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02 02:30:34",
+ "generatedAt": "2027-01-02 14:20:04",
  "scope": "2026 年 glacier hazards 检索中判定为「非灾害事件」的相关资讯：研究论文、政策/工程项目、评估报告、趋势综述与待核实线索。与 data/glacier_hazards_2026.js 的事件条目互斥。研究论文板块自 2026-11-28 起以 Google Scholar 检索最新学术成果（同行评议论文/权威综述），通过 relatedEvent 关联到事件库中的对应事件。",
  "categories": {
   "research": "研究论文",
@@ -1690,6 +1690,40 @@
    "url": "https://risingnepaldaily.com/news/89030?fbclid=IwdGRjcAV0Y95jbGNrBXRjNGV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMM",
    "note": "Google Alert（as-it-happens）经 Apps Script 桥接自动接入；按现有口径去重。",
    "location": {}
+  },
+  {
+   "id": "RN-CAD-TOP10-DISASTERS-2026-20270102",
+   "date": "2027-01-02",
+   "title": "中国灾害防御协会《2026年度国际十大自然灾害事件》：喜马拉雅冰岩崩链式灾害列第 2 位，尼泊尔 4,568 死、中国 562 死（EM-DAT）",
+   "category": "assessment",
+   "source": "中国灾害防御协会（2027-01-02，灾协）；联合应急管理部—教育部减灾与应急管理研究院、北京师范大学国家安全与应急管理学院、IRDR，基于 GDDAT 与 EM-DAT 等数据库遴选",
+   "summary": "年度十大国际自然灾害（不含国内）中，第 2 项为「喜马拉雅冰岩崩链式灾害」：2026-08-26 上午尼泊尔北部拉苏瓦县伦德河（Lhende Khola）流域冰岩崩塌堵河后溃决，形成高含沙洪水泥石流沿波特科西河、特里苏里河—纳拉亚尼河下泄，尼泊尔拉苏瓦、努瓦科特、达丁等 6 县受灾，并越境冲入中国西藏日喀则市吉隆县吉隆口岸。截至 12-24，EM-DAT 口径尼泊尔一侧 4,568 人死亡、59 人失踪，中国一侧 562 人死亡；尼泊尔国家计划委员会灾后需求评估初步结果称破坏与损失合计 4,726.6 亿尼泊尔卢比（约 31.8 亿美元），恢复重建需求约 7,066.5 亿卢比（约 47.6 亿美元）。评选指出 2026 年地震巨灾与复合型灾害链效应突出，呼吁健全多源数据融合监测预警与信息共享协同机制。属年度灾害盘点且含明确冰川灾害独立段落，按口径仅入资讯库。",
+   "url": "http://www.zaihai.cn/html/xinwenzixun/jianzaibolan/yanjiujigou/20270102/6b38494553cacc59c08f2217.html",
+   "relatedEvent": "NP-RASUWA-20260826",
+   "note": "B/C 区与 1b 定向 d2 检索命中；年度盘点含明确冰川灾害段落，与 Sentinel Assam 12-30 盘点为不同机构与不同 EM-DAT 量化口径，按口径仅入资讯库、不新增事件。",
+   "location": {
+    "lat": 28.3,
+    "lng": 85.62,
+    "zoom": 7,
+    "label": "尼泊尔拉苏瓦—中国西藏吉隆 / 喜马拉雅"
+   }
+  },
+  {
+   "id": "RN-THEHINDU-KASHMIR-EWS-INQUIRY-20270102",
+   "date": "2027-01-02",
+   "title": "印控克什米尔 Gurez 雪崩灾后问责与预警体系检讨：7 日调查防护栅栏滞后、DGRE 高山观测覆盖不足",
+   "category": "policy",
+   "source": "The Hindu 社论（2027-01-02 00:40 IST，Deadly slide）；Hindustan Times（2027-01-02，Another Jammu and Kashmir hamlet found buried in snow）；引 DGRE、IMD、ICIMOD 与 J&K 政府通报",
+   "summary": "Gurez/Tulail 雪崩死亡升至 72 人、10 人失踪（警方 01-01 晚五点位分解：GG Sheikh 47、Abdulahan 13、Badogam 6、Angaikot 4、Mazgund 2；另有 Kutrintal 1 人失踪），J&K 与拉达克自 12-26 起雪崩、滑坡及相关冰雪事故累计 91 死。灾后问责：J&K 政府就 Gund Gul Sheikh 村 8 月拨款却迟未安装雪崩防护栅栏（pit plates / 雪板）下令开展 7 日调查，并调离 Bandipora 区林业官；ICIMOD 冰冻圈专家 Mohd Farooq Azam 指出雪崩可通过强降雪预报建立预警，但需增设高海拔自动气象站与易雪崩坡面清单。The Hindu 社论指出，截至 2025-03 DGRE 在全喜马拉雅仅运行约 72 个雪气象观测站与 45 个自动气象站，覆盖面不足；需将预报与危险度图结合、按阈值主动疏散聚落，并补强 2026-05 启用的全国手机广播系统在灾时的通信韧性。议会内政常设委员会 2026-08 报告亦曾指出 Bandipora、Kupwara、Kishtwar 预警「最后一公里」存在重大缺口。属灾后治理与预警政策评估，仅入资讯库、不新增点位。",
+   "url": "https://www.thehindu.com/opinion/editorial/deadly-slide-on-the-avalanches-in-kashmir/article71880531.ece",
+   "relatedEvent": "IN-GUREZ-GGSHEIKH-20261227",
+   "note": "A 区与 1b 定向 d2 检索命中；合并 The Hindu 01-02 社论与 Hindustan Times 01-02 问责报道，属政策/预警评估，与既有 12-31 雪崩机理解释条目不重复。",
+   "location": {
+    "lat": 34.7,
+    "lng": 74.7,
+    "zoom": 8,
+    "label": "印控克什米尔 Gurez / Tulail / Bandipora"
+   }
   }
  ]
 }
