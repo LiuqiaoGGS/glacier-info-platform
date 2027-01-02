@@ -144,8 +144,15 @@ def proxy_opener():
 OP = proxy_opener()
 
 
-def get(url, timeout=20):
-    return OP.open(urllib.request.Request(url, headers=UA), timeout=timeout)
+def get(url, timeout=20, retries=2):
+    for i in range(retries + 1):
+        try:
+            return OP.open(urllib.request.Request(url, headers=UA), timeout=timeout)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and i < retries:
+                time.sleep(1.5 * (i + 1))
+                continue
+            raise
 
 
 def clean(s):
