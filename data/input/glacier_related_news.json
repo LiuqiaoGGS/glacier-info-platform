@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02 14:20:04",
+ "generatedAt": "2027-01-02 11:43:06",
  "scope": "2026 年 glacier hazards 检索中判定为「非灾害事件」的相关资讯：研究论文、政策/工程项目、评估报告、趋势综述与待核实线索。与 data/glacier_hazards_2026.js 的事件条目互斥。研究论文板块自 2026-11-28 起以 Google Scholar 检索最新学术成果（同行评议论文/权威综述），通过 relatedEvent 关联到事件库中的对应事件。",
  "categories": {
   "research": "研究论文",
@@ -1724,6 +1724,17 @@
     "zoom": 8,
     "label": "印控克什米尔 Gurez / Tulail / Bandipora"
    }
+  },
+  {
+   "id": "RN-GALERT-671E1F52ED",
+   "date": "2027-01-02",
+   "title": "The Hindu Kush-Himalaya from Environmental Hazard to Security Threat Artical Su",
+   "category": "assessment",
+   "source": "Google Alert · Google Alert - glacier hazards",
+   "summary": "\"padding:18px 0px 12px 0px;vertical-align:top;font-family:Arial\"> The Hindu Kush-Himalaya from Environmental Hazard to Security Threat Artical Su futureuae.com ... glacier -related disasters",
+   "url": "https://www.futureuae.com/en-US/Mainpage/Report/11388",
+   "note": "Google Alert（as-it-happens）经 Apps Script 桥接自动接入；按现有口径去重。",
+   "location": {}
   }
  ]
 }
