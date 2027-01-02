@@ -65,9 +65,23 @@ const newsItems = (news.items || []).map(x => {
     contentDetail: details[x.id].contentDetail || '',
   }) : base;
 });
-// 招标条目并入资讯；按 id 去重，避免与灾害平台条目冲突。
+// 本平台独立维护的补充资讯（如 BBS / bestbhutan 专题更新），不被灾害平台同步覆盖。
+const extraNewsPath = path.join(__dirname, '..', 'data', 'extra_news.json');
+const extraNews = fs.existsSync(extraNewsPath)
+  ? JSON.parse(fs.readFileSync(extraNewsPath, 'utf8')) : { items: [] };
+const extraItems = (extraNews.items || []).map(x => {
+  const base = Object.assign({}, x);
+  delete base.note;
+  return base;
+});
+
+// 招标与补充资讯条目并入资讯；按 id 与 URL 去重，避免与灾害平台条目冲突。
 const knownIds = new Set(newsItems.map(x => String(x.id)));
-const allNews = newsItems.concat(procurementItems.filter(x => !knownIds.has(String(x.id))));
+const knownUrls = new Set(newsItems.map(x => String(x.url || '').toLowerCase()).filter(Boolean));
+const uniqueExtra = extraItems.filter(x => !knownIds.has(String(x.id))
+  && !(x.url && knownUrls.has(String(x.url).toLowerCase())));
+uniqueExtra.forEach(x => { knownIds.add(String(x.id)); if (x.url) knownUrls.add(String(x.url).toLowerCase()); });
+const allNews = newsItems.concat(procurementItems.filter(x => !knownIds.has(String(x.id))), uniqueExtra);
 
 // 英文内容翻译层（data/content_en.json）：只挂载 en 子对象，中文原文字段完整保留，便于溯源与切换。
 const enPath = path.join(__dirname, '..', 'data', 'content_en.json');
